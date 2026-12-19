@@ -202,7 +202,7 @@
     <span id="toastText"></span>
   </div>
 
-  <!-- منطق اپلیکیشن + همگام‌سازی واقعی ابری Supabase و پشتیبان محلی -->
+  <!-- منطق اپلیکیشن + تقویم شمسی زنده به وقت ایران + همگام‌سازی واقعی ابری Supabase -->
   <script>
     /* =========================================================================
        تنظیمات پیش‌فرض Supabase (متصل به پروژه واقعی با کلید Publishable جدید)
@@ -211,6 +211,7 @@
     const DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_K6M9OUmtLjNI1jasfeowUg_fLvhLyCS";
     const LOCAL_STORAGE_KEY = "mivi_konkoor_1406_state_v2";
     const SUPABASE_CONFIG_KEY = "mivi_konkoor_1406_sb_cfg";
+    const IRAN_TZ = "Asia/Tehran";
 
     /* =========================================================================
        ۱. سیستم آیکون‌های خطی SVG یکپارچه (1.75px stroke، بدون ایموجی)
@@ -229,6 +230,7 @@
       award: `<svg width="16" height="16" viewBox="0 0 24 24" ${S}><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`,
       archive: `<svg width="14" height="14" viewBox="0 0 24 24" ${S}><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>`,
       trash: `<svg width="13" height="13" viewBox="0 0 24 24" ${S}><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>`,
+      school: `<svg width="14" height="14" viewBox="0 0 24 24" ${S}><path d="m4 6 8-4 8 4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M14 22v-4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v4"/><path d="M18 5v17"/><path d="M6 5v17"/></svg>`,
 
       // ناوبری ۳ تب خلوت میوی
       navToday: `<svg width="20" height="20" viewBox="0 0 24 24" ${S}><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>`,
@@ -271,7 +273,7 @@
     };
 
     /* =========================================================================
-       ۲. ثابت‌ها و ۶ کتاب کامل عمومی دوازدهم با زیرپارت‌های ۴۵ دقیقه‌ای واقعی (۸۴ واحد)
+       ۲. ثابت‌ها، تقویم کامل قلم‌چی ۱۴۰۵-۱۴۰۶، برنامه مدرسه صفورا و ۶ کتاب عمومی
        ========================================================================= */
     const SUBJECTS = [
       { key: 'hesaban', label: 'حسابان' },
@@ -306,30 +308,43 @@
       { val: 1, label: 'خیلی خسته', icon: ICONS.mood1 }
     ];
 
+    /* برنامه راهبردی قلم‌چی ۱۴۰۵-۱۴۰۶ با تاریخ میلادی دقیق برای شمارش معکوس زنده */
     const QALAMCHI_EXAMS = [
-      { id: '17mehr', title: 'آزمون ۱۷ مهر', date: '۱۷ مهر ۱۴۰۵', daysLeft: 0, stationIdx: 0 },
-      { id: '1aban', title: 'آزمون ۱ آبان', date: '۱ آبان ۱۴۰۵', daysLeft: 0, stationIdx: 0 },
-      { id: '15aban', title: 'آزمون ۱۵ آبان', date: '۱۵ آبان ۱۴۰۵', daysLeft: 3, stationIdx: 0 },
-      { id: '29aban', title: 'آزمون ۲۹ آبان', date: '۲۹ آبان ۱۴۰۵', daysLeft: 17, stationIdx: 0 },
-      { id: '13azar', title: 'آزمون ۱۳ آذر', date: '۱۳ آذر ۱۴۰۵', daysLeft: 31, stationIdx: 0 },
-      { id: '20azar', title: 'جمع‌بندی ۲۰ آذر', date: '۲۰ آذر ۱۴۰۵', daysLeft: 38, stationIdx: 0 },
-      { id: '4dey', title: 'مشابه نهایی ۴ و ۱۱ دی', date: '۴ و ۱۱ دی ۱۴۰۵', daysLeft: 52, stationIdx: 1 },
-      { id: '25dey', title: 'جمع‌بندی ۲۵ دی', date: '۲۵ دی ۱۴۰۵', daysLeft: 73, stationIdx: 1 },
-      { id: '2bahman', title: 'جمع‌بندی پایه ۲ بهمن', date: '۲ بهمن ۱۴۰۵', daysLeft: 80, stationIdx: 1 },
-      { id: '9bahman', title: 'آزمون ۹ بهمن', date: '۹ بهمن ۱۴۰۵', daysLeft: 87, stationIdx: 2 },
-      { id: '23bahman', title: 'آزمون ۲۳ بهمن', date: '۲۳ بهمن ۱۴۰۵', daysLeft: 101, stationIdx: 2 },
-      { id: '7esfand', title: 'آزمون ۷ اسفند', date: '۷ اسفند ۱۴۰۵', daysLeft: 115, stationIdx: 2 },
-      { id: '21esfand', title: 'آزمون ۲۱ اسفند', date: '۲۱ اسفند ۱۴۰۵', daysLeft: 129, stationIdx: 2 },
-      { id: '7farvardin', title: 'جمع‌بندی ۷ فروردین', date: '۷ فروردین ۱۴۰۶', daysLeft: 144, stationIdx: 2 },
-      { id: '20farvardin', title: 'جمع‌بندی ۲۰ فروردین', date: '۲۰ فروردین ۱۴۰۶', daysLeft: 157, stationIdx: 2 },
-      { id: '13ordibehesht', title: 'آزمون ۱۳ اردیبهشت', date: '۱۳ اردیبهشت ۱۴۰۶', daysLeft: 180, stationIdx: 3 },
-      { id: '27ordibehesht', title: 'آزمون ۲۷ اردیبهشت', date: '۲۷ اردیبهشت ۱۴۰۶', daysLeft: 194, stationIdx: 3 },
-      { id: '31ordibehesht', title: 'جمع‌بندی ۳۱ اردیبهشت', date: '۳۱ اردیبهشت ۱۴۰۶', daysLeft: 198, stationIdx: 3 },
-      { id: '7khordad', title: 'شبیه‌ساز نهایی ۷ و ۱۴ خرداد', date: '۷ و ۱۴ خرداد ۱۴۰۶', daysLeft: 205, stationIdx: 3 },
-      { id: '21khordad', title: 'شبیه‌ساز کنکور ۲۱ و ۲۸ خرداد و ۴ تیر', date: '۲۱ خرداد تا ۴ تیر ۱۴۰۶', daysLeft: 219, stationIdx: 4 }
+      { id: '17mehr', title: 'آزمون ۱۷ مهر', date: '۱۷ مهر ۱۴۰۵', isoDate: '2026-10-09', stationIdx: 0 },
+      { id: '1aban', title: 'آزمون ۱ آبان', date: '۱ آبان ۱۴۰۵', isoDate: '2026-10-23', stationIdx: 0 },
+      { id: '15aban', title: 'آزمون ۱۵ آبان', date: '۱۵ آبان ۱۴۰۵', isoDate: '2026-11-06', stationIdx: 0 },
+      { id: '29aban', title: 'آزمون ۲۹ آبان', date: '۲۹ آبان ۱۴۰۵', isoDate: '2026-11-20', stationIdx: 0 },
+      { id: '13azar', title: 'آزمون ۱۳ آذر', date: '۱۳ آذر ۱۴۰۵', isoDate: '2026-12-04', stationIdx: 0 },
+      { id: '20azar', title: 'جمع‌بندی ۲۰ آذر', date: '۲۰ آذر ۱۴۰۵', isoDate: '2026-12-11', stationIdx: 0 },
+      { id: '4dey', title: 'مشابه نهایی ۴ دی', date: '۴ دی ۱۴۰۵', isoDate: '2026-12-25', stationIdx: 1 },
+      { id: '11dey', title: 'مشابه نهایی ۱۱ دی', date: '۱۱ دی ۱۴۰۵', isoDate: '2027-01-01', stationIdx: 1 },
+      { id: '25dey', title: 'جمع‌بندی نیم‌سال اول ۲۵ دی', date: '۲۵ دی ۱۴۰۵', isoDate: '2027-01-15', stationIdx: 1 },
+      { id: '2bahman', title: 'جمع‌بندی پایه ۲ بهمن', date: '۲ بهمن ۱۴۰۵', isoDate: '2027-01-22', stationIdx: 1 },
+      { id: '9bahman', title: 'شروع نیم‌سال دوم ۹ بهمن', date: '۹ بهمن ۱۴۰۵', isoDate: '2027-01-29', stationIdx: 2 },
+      { id: '23bahman', title: 'آزمون ۲۳ بهمن', date: '۲۳ بهمن ۱۴۰۵', isoDate: '2027-02-12', stationIdx: 2 },
+      { id: '7esfand', title: 'آزمون ۷ اسفند', date: '۷ اسفند ۱۴۰۵', isoDate: '2027-02-26', stationIdx: 2 },
+      { id: '21esfand', title: 'آزمون ۲۱ اسفند', date: '۲۱ اسفند ۱۴۰۵', isoDate: '2027-03-12', stationIdx: 2 },
+      { id: '7farvardin', title: 'جمع‌بندی ۷ فروردین', date: '۷ فروردین ۱۴۰۶', isoDate: '2027-03-27', stationIdx: 2 },
+      { id: '20farvardin', title: 'جمع‌بندی ۲۰ فروردین', date: '۲۰ فروردین ۱۴۰۶', isoDate: '2027-04-09', stationIdx: 2 },
+      { id: '13ordibehesht', title: 'آزمون ۱۳ اردیبهشت', date: '۱۳ اردیبهشت ۱۴۰۶', isoDate: '2027-05-03', stationIdx: 3 },
+      { id: '27ordibehesht', title: 'آزمون ۲۷ اردیبهشت', date: '۲۷ اردیبهشت ۱۴۰۶', isoDate: '2027-05-17', stationIdx: 3 },
+      { id: '31ordibehesht', title: 'جمع‌بندی ۳۱ اردیبهشت', date: '۳۱ اردیبهشت ۱۴۰۶', isoDate: '2027-05-21', stationIdx: 3 },
+      { id: '7khordad', title: 'شبیه‌ساز نهایی ۷ و ۱۴ خرداد', date: '۷ و ۱۴ خرداد ۱۴۰۶', isoDate: '2027-05-28', stationIdx: 3 },
+      { id: '21khordad', title: 'شبیه‌ساز کنکور ۲۱ خرداد تا ۴ تیر', date: '۲۱ خرداد تا ۴ تیر ۱۴۰۶', isoDate: '2027-06-11', stationIdx: 4 }
     ];
 
-    /* ساخت ۶ کتاب واقعی عمومی با شکستن دروس سنگین (فارسی، عربی، زبان) به ۲ پارت ۴۵ دقیقه‌ای */
+    /* برنامه واقعی مدرسه دبیرستان صفورا (دوازدهم ریاضی ۱۴۰۵-۱۴۰۶) با احتساب ۴۵ دقیقه مسیر برگشت */
+    const DEFAULT_SCHOOL_COMMITMENTS = {
+      saturday: ['مدرسه ۰۷:۳۰ تا ۱۴:۲۰ • رسیدن به خانه ۱۵:۰۵', 'کلاس‌ها: دینی، نگارش، علوم اجتماعی، ورزش'],
+      sunday: ['مدرسه ۰۷:۳۰ تا ۱۲:۳۰ • رسیدن به خانه ۱۳:۱۵', 'کلاس‌ها: زبان، فیزیک، هندسه'],
+      monday: ['مدرسه ۰۷:۳۰ تا ۱۴:۲۰ • رسیدن به خانه ۱۵:۰۵', 'کلاس‌ها: فیزیک، حسابان، فارسی، حسابان'],
+      tuesday: ['مدرسه ۰۷:۳۰ تا ۱۲:۳۰ • رسیدن به خانه ۱۳:۱۵', 'کلاس‌ها: شیمی، سلامت و بهداشت، زبان'],
+      wednesday: ['مدرسه ۰۷:۳۰ تا ۱۴:۲۰ • رسیدن به خانه ۱۵:۰۵', 'کلاس‌ها: ریاضیات گسسته، گسسته، شیمی، عربی'],
+      thursday: ['تورق نشان‌دارها و آزمون مشابه پارسال'],
+      friday: ['آزمون قلم‌چی ۰۸:۰۰ تا ۱۱:۰۰']
+    };
+
+    /* ساخت ۶ کتاب واقعی عمومی با شکستن دروس سنگین (فارسی، عربی، زبان) به ۲ پارت ۴۵ دقیقه‌ای (۸۴ واحد) */
     function buildWeightedGeneralBooks() {
       const farsiNames = [
         'درس ۱: شکر نعمت', 'درس ۲: مست و هشیار', 'درس ۳: آزادی', 'درس ۴: درس آزاد بومی ۱',
@@ -340,8 +355,8 @@
       ];
       const farsiUnits = [];
       farsiNames.forEach((name, idx) => {
-        farsiUnits.push({ id: `fa_${idx + 1}_a`, title: `${name} (بخش الف: متن، لغت و آرایه)`, done: idx < 2 });
-        farsiUnits.push({ id: `fa_${idx + 1}_b`, title: `${name} (بخش ب: دستور و کارگاه متن‌پژوهی)`, done: idx < 1 });
+        farsiUnits.push({ id: `fa_${idx+1}_a`, title: `${name} (بخش الف: متن، لغت و آرایه)`, done: idx < 2 });
+        farsiUnits.push({ id: `fa_${idx+1}_b`, title: `${name} (بخش ب: دستور و کارگاه متن‌پژوهی)`, done: idx < 1 });
       });
 
       const arabiNames = [
@@ -352,8 +367,8 @@
       ];
       const arabiUnits = [];
       arabiNames.forEach((name, idx) => {
-        arabiUnits.push({ id: `ar_${idx + 1}_a`, title: `${name} — بخش الف: متن و ترجمه`, done: idx === 0 });
-        arabiUnits.push({ id: `ar_${idx + 1}_b`, title: `${name} — بخش ب: قواعد و تمرین`, done: false });
+        arabiUnits.push({ id: `ar_${idx+1}_a`, title: `${name} — بخش الف: متن و ترجمه`, done: idx === 0 });
+        arabiUnits.push({ id: `ar_${idx+1}_b`, title: `${name} — بخش ب: قواعد و تمرین`, done: false });
       });
 
       const zabanNames = [
@@ -363,8 +378,8 @@
       ];
       const zabanUnits = [];
       zabanNames.forEach((name, idx) => {
-        zabanUnits.push({ id: `en_${idx + 1}_a`, title: `${name} — بخش الف: لغت و ریدینگ`, done: false });
-        zabanUnits.push({ id: `en_${idx + 1}_b`, title: `${name} — بخش ب: گرامر و رایتینگ`, done: false });
+        zabanUnits.push({ id: `en_${idx+1}_a`, title: `${name} — بخش الف: لغت و ریدینگ`, done: false });
+        zabanUnits.push({ id: `en_${idx+1}_b`, title: `${name} — بخش ب: گرامر و رایتینگ`, done: false });
       });
 
       return [
@@ -375,7 +390,7 @@
             'درس ۱: هستی‌بخش', 'درس ۲: یگانه بی‌همتا', 'درس ۳: توحید و سبک زندگی', 'درس ۴: فقط برای تو',
             'درس ۵: قدرت پرواز', 'درس ۶: سنت‌های خداوند در زندگی', 'درس ۷: بازگشت',
             'درس ۸: زندگی در دنیای امروز و عمل به احکام الهی', 'درس ۹: پایه‌های استوار', 'درس ۱۰: تمدن جدید و مسئولیت ما'
-          ].map((t, i) => ({ id: `di_${i + 1}`, title: t, done: i < 2 }))
+          ].map((t, i) => ({ id: `di_${i+1}`, title: t, done: i < 2 }))
         },
         { id: 'gb_arabi', title: 'عربی، زبان قرآن ۳', subtitle: '۴ درس در ۸ پارت ۴۵ دقیقه‌ای', lessons: arabiUnits },
         { id: 'gb_zaban', title: 'زبان انگلیسی ۳', subtitle: '۳ درس در ۶ پارت ۴۵ دقیقه‌ای', lessons: zabanUnits },
@@ -386,7 +401,7 @@
             'درس ۵: ایمنی مواد غذایی', 'درس ۶: بیماری‌های غیرواگیر', 'درس ۷: بیماری‌های واگیردار', 'درس ۸: بهداشت فردی',
             'درس ۹: بهداشت ازدواج و فرزندآوری', 'درس ۱۰: بهداشت روان', 'درس ۱۱: مصرف دخانیات و الکل',
             'درس ۱۲: اعتیاد و عوارض آن', 'درس ۱۳: اختلالات اسکلتی-عضلانی', 'درس ۱۴: حوادث خانگی'
-          ].map((t, i) => ({ id: `sa_${i + 1}`, title: t, done: false }))
+          ].map((t, i) => ({ id: `sa_${i+1}`, title: t, done: false }))
         },
         {
           id: 'gb_hoviyat', title: 'هویت اجتماعی', subtitle: '۱۰ درس در ۱۰ پارت ۴۵ دقیقه‌ای',
@@ -394,51 +409,56 @@
             'درس ۱: کنش‌های ما', 'درس ۲: پدیده‌های اجتماعی', 'درس ۳: جامعه و فرهنگ', 'درس ۴: ارزیابی فرهنگ‌ها',
             'درس ۵: هویت', 'درس ۶: بازتولید هویت اجتماعی', 'درس ۷: تحولات هویتی جامعه',
             'درس ۸: بعد فرهنگی هویت ایران', 'درس ۹: بعد سیاسی هویت ایران', 'درس ۱۰: ابعاد جمعیتی و اقتصادی هویت ایران'
-          ].map((t, i) => ({ id: `ho_${i + 1}`, title: t, done: false }))
+          ].map((t, i) => ({ id: `ho_${i+1}`, title: t, done: false }))
         }
       ];
     }
 
     const MASTER_AI_PROMPT = `تو یک تیم مشاوره فوق‌حرفه‌ای کنکور ریاضی ۱۴۰۶ هستی و به برنامه راهبردی قلم‌چی ۱۴۰۵-۱۴۰۶ و امتحانات نهایی خرداد ۱۴۰۶ مسلطی.
 من در پیام بعدی فهرست کتاب‌های تست میوی و فصل‌های جا‌مانده را به تو می‌دهم.
+
+برنامه ثابت مدرسه میوی (دبیرستان صفورا — دوازدهم ریاضی ۱۴۰۵-۱۴۰۶، با احتساب ۴۵ دقیقه مسیر برگشت):
+- روزهای زوج (شنبه، دوشنبه، چهارشنبه): مدرسه ۰۷:۳۰ تا ۱۴:۲۰ ← رسیدن به خانه ۱۵:۰۵
+  * شنبه: دینی، نگارش، علوم اجتماعی، ورزش
+  * دوشنبه: فیزیک، حسابان، فارسی، حسابان
+  * چهارشنبه: ریاضیات گسسته، گسسته، شیمی، عربی
+- روزهای فرد (یکشنبه، سه‌شنبه): مدرسه ۰۷:۳۰ تا ۱۲:۳۰ ← رسیدن به خانه ۱۳:۱۵ (پنجره مطالعه بیشتر!)
+  * یکشنبه: زبان، فیزیک، هندسه
+  * سه‌شنبه: شیمی، سلامت و بهداشت، زبان
+
+پنجره طلایی جبران فعلی (دی تا بهمن):
+- از ۴ دی تا ۹ بهمن ۱۴۰۵ هیچ مبحث جدیدی به بودجه قلم‌چی اضافه نمی‌شود (ایستگاه‌های مشابه نهایی ۴ و ۱۱ دی، جمع‌بندی ۲۵ دی و ۲ بهمن). این بهترین فرصت برای بستن عقب‌ماندگی‌های نیم‌سال اول هم‌زمان با امتحانات دی است.
+
 لطفاً با رعایت این ۵ قانون:
-۱) قانون دو ریل ۷۰/۳۰: حدود ۷۰٪ زمان هفته روی ریل آزمون (rail: "exam") و ۳۰٪ روی ریل جبران از صفر (rail: "catchup").
+۱) قانون دو ریل ۷۰/۳۰ (و در پنجره دی‌ماه افزایش سهم جبران و تشریحی متناسب با امتحانات): تفکیک دقیق rail: "exam" و rail: "catchup".
 ۲) ریتم قلم‌چی: پنج‌شنبه هفته دوم برای تورق نشان‌دارها و آزمون مشابه پارسال، جمعه هفته دوم سبک و بازیابی انرژی.
-۳) قانون پیش‌نیاز ریاضی + مضرب‌زنی هوشمند (فردها / مضرب ۳) برای سرعت جبران.
+۳) قانون پیش‌نیاز ریاضی + مضرب‌زنی هوشمند (فردها / مضرب ۳) برای سرعت جبران و تناسب حجم برنامه با ساعت رسیدن به خانه (۱۵:۰۵ روزهای زوج / ۱۳:۱۵ روزهای فرد).
 ۴) روتین ۴۵ دقیقه‌ای دروس عمومی با زیرپارت‌های وزنی (بخش الف/ب برای فارسی، عربی و زبان).
 ۵) تعیین ۲ تا ۳ پارت اولویت حتمی (isStarred: true) در هر روز بدون تگ صبح/عصر.
 
 خروجی را فقط به فرمت JSON معتبر مطابق اسکیمای زیر تولید کن تا با حالت امن Smart Merge (بدون پاک شدن تیک‌ها و سوابق میوی) در اپ تزریق شود:
 {
-  "meta": { "activeExamId": "15aban", "weekPhase": "week2", "zojKetab": "dahom", "finalExamTarget": "خرداد ۱۴۰۶", "counselorNote": "..." },
-  "fixedCommitments": { "saturday": ["مدرسه ۰۷:۳۰ تا ۱۴:۰۰"], "sunday": [], "monday": [], "tuesday": [], "wednesday": [], "thursday": [], "friday": [] },
+  "meta": { "activeExamId": "4dey", "weekPhase": "week2", "zojKetab": "dahom", "finalExamTarget": "خرداد ۱۴۰۶", "counselorNote": "..." },
+  "fixedCommitments": { "saturday": ["مدرسه ۰۷:۳۰ تا ۱۴:۲۰ • رسیدن به خانه ۱۵:۰۵", "کلاس‌ها: دینی، نگارش، علوم اجتماعی، ورزش"], "sunday": ["مدرسه ۰۷:۳۰ تا ۱۲:۳۰ • رسیدن به خانه ۱۳:۱۵", "کلاس‌ها: زبان، فیزیک، هندسه"], "monday": ["مدرسه ۰۷:۳۰ تا ۱۴:۲۰ • رسیدن به خانه ۱۵:۰۵", "کلاس‌ها: فیزیک، حسابان، فارسی، حسابان"], "tuesday": ["مدرسه ۰۷:۳۰ تا ۱۲:۳۰ • رسیدن به خانه ۱۳:۱۵", "کلاس‌ها: شیمی، سلامت و بهداشت، زبان"], "wednesday": ["مدرسه ۰۷:۳۰ تا ۱۴:۲۰ • رسیدن به خانه ۱۵:۰۵", "کلاس‌ها: ریاضیات گسسته، گسسته، شیمی، عربی"], "thursday": ["تورق نشان‌دارها و آزمون مشابه پارسال"], "friday": ["آزمون قلم‌چی ۰۸:۰۰ تا ۱۱:۰۰"] },
   "books": [{ "id": "bk_1", "subject": "hesaban|hendese|gosaste|fizik|shimi", "title": "...", "role": "primary|secondary", "chapters": [{ "id": "ch_1", "title": "...", "isExamActive": true, "subsections": [{ "id": "sub_1", "title": "...", "totalTests": 64, "doneTests": 0, "lastTestNumber": 0, "markedTests": [], "masteredTests": [] }] }] }],
   "catchupTopics": [{ "id": "cu_1", "subject": "hesaban", "title": "حسابان ۲ • فصل ۱: تابع", "donePct": 40, "activeThisWeek": true }],
   "weeklyPlan": { "saturday": [{ "id": "t_1", "subject": "hesaban", "title": "...", "bookId": "bk_1", "chapterId": "ch_1", "subsectionId": "sub_1", "testRange": "تست ۱ تا ۴۵ فردها", "multiplier": "فقط فردها", "targetTests": 23, "targetMinutes": 90, "studyType": "learn|timed|nahayi|review", "rail": "exam|catchup", "isStarred": true }], "sunday": [], "monday": [], "tuesday": [], "wednesday": [], "thursday": [], "friday": [] }
 }`;
 
     /* =========================================================================
-       ۳. داده‌های پیش‌فرض واقع‌گرایانه
+       ۳. داده‌های پیش‌فرض واقع‌گرایانه (تنظیم‌شده روی ایستگاه ۴ دی و برنامه دبیرستان صفورا)
        ========================================================================= */
     const DEFAULT_STATE = {
       counselorPin: '1406',
       streakDays: 8,
       meta: {
-        activeExamId: '15aban',
+        activeExamId: '4dey',
         weekPhase: 'week2',
         zojKetab: 'dahom',
         finalExamTarget: 'خرداد ۱۴۰۶',
-        counselorNote: 'میوی جان، این هفته روی تثبیت و مرور نشان‌دارها تمرکز کن. پنج‌شنبه فقط تورق سبک و آزمون مشابه داریم و جمعه وقت استراحت و ثبت کارنامه است.'
+        counselorNote: 'میوی جان، از امروز تا ۹ بهمن هیچ مبحث جدیدی به قلم‌چی اضافه نمی‌شود. با آرامش روی امتحانات دی و بستن عقب‌ماندگی‌های نیم‌سال اول تمرکز کن.'
       },
-      fixedCommitments: {
-        saturday: ['مدرسه ۰۷:۳۰ تا ۱۴:۰۰'],
-        sunday: ['مدرسه ۰۷:۳۰ تا ۱۴:۰۰', 'کلاس فیزیک ۱۷:۰۰ تا ۱۸:۳۰'],
-        monday: ['مدرسه ۰۷:۳۰ تا ۱۴:۰۰'],
-        tuesday: ['مدرسه ۰۷:۳۰ تا ۱۴:۰۰', 'کلاس حسابان ۱۷:۳۰ تا ۱۹:۰۰'],
-        wednesday: ['مدرسه ۰۷:۳۰ تا ۱۴:۰۰'],
-        thursday: ['آزمون مشابه پارسال ۰۹:۰۰ تا ۱۲:۰۰'],
-        friday: ['آزمون قلم‌چی ۰۸:۰۰ تا ۱۱:۰۰']
-      },
+      fixedCommitments: JSON.parse(JSON.stringify(DEFAULT_SCHOOL_COMMITMENTS)),
       books: [
         {
           id: 'bk_hesaban_1', subject: 'hesaban', title: 'خیلی سبز حسابان ۲', role: 'primary',
@@ -630,7 +650,7 @@
       ],
       exams: [
         {
-          id: 'ex_2', title: 'آزمون ۱ آبان', date: '۱ آبان ۱۴۰۵', taraz: 6340,
+          id: 'ex_2', title: 'آزمون ۲۰ آذر', date: '۲۰ آذر ۱۴۰۵', taraz: 6340,
           subjects: {
             hesaban: { actual: 62, target: 65 },
             hendese: { actual: 54, target: 55 },
@@ -640,7 +660,7 @@
           }
         },
         {
-          id: 'ex_1', title: 'آزمون ۱۷ مهر', date: '۱۷ مهر ۱۴۰۵', taraz: 6080,
+          id: 'ex_1', title: 'آزمون ۱۳ آذر', date: '۱۳ آذر ۱۴۰۵', taraz: 6080,
           subjects: {
             hesaban: { actual: 55, target: 60 },
             hendese: { actual: 48, target: 50 },
@@ -652,11 +672,11 @@
       ],
       checkins: [
         {
-          id: 'ck_2', dateLabel: 'پنج‌شنبه ۱۴ آبان', mood: 4, wake: '07:15', sleep: '23:30',
+          id: 'ck_2', dateLabel: 'جمعه ۲۷ آذر ۱۴۰۵', mood: 4, wake: '07:15', sleep: '23:30',
           studyMinutes: 315, testsSolved: 68, starredDone: 2, starredTotal: 2
         },
         {
-          id: 'ck_1', dateLabel: 'چهارشنبه ۱۳ آبان', mood: 3, wake: '07:30', sleep: '23:50',
+          id: 'ck_1', dateLabel: 'پنج‌شنبه ۲۶ آذر ۱۴۰۵', mood: 3, wake: '07:30', sleep: '23:50',
           studyMinutes: 260, testsSolved: 52, starredDone: 1, starredTotal: 2
         }
       ],
@@ -667,13 +687,81 @@
     };
 
     /* =========================================================================
-       ۴. وضعیت رابط کاربری و همگام‌سازی واقعی ابری Supabase
+       ۴. توابع زنده تقویم شمسی (Jalali) به وقت تهران (Asia/Tehran)
        ========================================================================= */
-    function getTodayDayKey() {
-      const idx = (new Date().getDay() + 1) % 7;
-      return DAYS[idx].key;
+    function toFa(val) {
+      if (val === null || val === undefined) return '';
+      const d = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(val).replace(/\d/g, x => d[x]);
     }
 
+    function toEn(str) {
+      return String(str || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+    }
+
+    function getIranNowParts() {
+      const now = new Date();
+      let weekdayKey = 'saturday';
+      let persianWeekday = 'شنبه';
+      let formattedDate = '';
+      let isoDate = '';
+      let clockHHMM = '';
+
+      try {
+        const enWd = new Intl.DateTimeFormat('en-US', { timeZone: IRAN_TZ, weekday: 'long' }).format(now).toLowerCase();
+        if (DAYS.some(d => d.key === enWd)) weekdayKey = enWd;
+
+        const faParts = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+          timeZone: IRAN_TZ, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        }).formatToParts(now);
+        const faMap = Object.fromEntries(faParts.map(p => [p.type, p.value]));
+        persianWeekday = faMap.weekday || DAY_LABEL[weekdayKey];
+        formattedDate = toFa(`${persianWeekday} ${faMap.day || ''} ${faMap.month || ''} ${faMap.year || ''}`.replace(/\s+/g, ' ').trim());
+
+        const isoParts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: IRAN_TZ, year: 'numeric', month: '2-digit', day: '2-digit'
+        }).formatToParts(now);
+        const isoMap = Object.fromEntries(isoParts.map(p => [p.type, p.value]));
+        isoDate = `${isoMap.year}-${isoMap.month}-${isoMap.day}`;
+
+        const clkParts = new Intl.DateTimeFormat('en-GB', {
+          timeZone: IRAN_TZ, hour: '2-digit', minute: '2-digit', hour12: false
+        }).formatToParts(now);
+        const clkMap = Object.fromEntries(clkParts.map(p => [p.type, p.value]));
+        clockHHMM = toFa(`${clkMap.hour || '00'}:${clkMap.minute || '00'}`);
+      } catch (e) {
+        const idx = (now.getDay() + 1) % 7;
+        weekdayKey = DAYS[idx].key;
+        persianWeekday = DAYS[idx].label;
+        formattedDate = persianWeekday;
+        isoDate = now.toISOString().slice(0, 10);
+        clockHHMM = toFa(`${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`);
+      }
+
+      return { weekdayKey, persianWeekday, formattedDate, isoDate, clockHHMM };
+    }
+
+    function getTodayDayKey() {
+      return getIranNowParts().weekdayKey;
+    }
+
+    function getDaysUntil(targetIsoDate) {
+      if (!targetIsoDate) return 0;
+      const todayIso = getIranNowParts().isoDate;
+      const [ty, tm, td] = todayIso.split('-').map(Number);
+      const [ey, em, ed] = targetIsoDate.split('-').map(Number);
+      const todayUtc = Date.UTC(ty, tm - 1, td);
+      const targetUtc = Date.UTC(ey, em - 1, ed);
+      return Math.max(0, Math.round((targetUtc - todayUtc) / 86400000));
+    }
+
+    function getKonkurDaysLeft() {
+      return getDaysUntil('2027-07-02');
+    }
+
+    /* =========================================================================
+       ۵. وضعیت رابط کاربری و موتور همگام‌سازی واقعی ابری Supabase
+       ========================================================================= */
     let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
     let ui = {
       theme: 'light',
@@ -693,7 +781,7 @@
       aiSmartMerge: true,
       aiPreview: null,
       builder: {
-        day: 'saturday', subject: 'hesaban', bookId: 'bk_hesaban_1', chapterId: 'ch_h_3', subsectionId: 'sub_h_4',
+        day: getTodayDayKey(), subject: 'hesaban', bookId: 'bk_hesaban_1', chapterId: 'ch_h_3', subsectionId: 'sub_h_4',
         startNum: 37, endNum: 60, multiplier: 'فقط فردها', targetTests: 12, targetMinutes: 60,
         studyType: 'timed', rail: 'exam', isStarred: true
       }
@@ -716,6 +804,13 @@
         headers['Authorization'] = `Bearer ${key}`;
       }
       return headers;
+    }
+
+    function isUserTyping() {
+      const el = document.activeElement;
+      if (!el) return false;
+      const tag = el.tagName;
+      return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
     }
 
     function loadLocalState() {
@@ -741,8 +836,7 @@
     }
 
     function stampSyncTime() {
-      const now = new Date();
-      ui.lastSyncTime = `${toFa(String(now.getHours()).padStart(2, '0'))}:${toFa(String(now.getMinutes()).padStart(2, '0'))}`;
+      ui.lastSyncTime = getIranNowParts().clockHHMM;
     }
 
     async function pullFromSupabase(silent = true) {
@@ -769,7 +863,8 @@
 
         if (rows && rows.length > 0 && rows[0].payload) {
           const remoteTs = rows[0].updated_at || null;
-          if (!silent || remoteTs !== lastRemoteUpdatedAt) {
+          /* جلوگیری از رندر اضافه و پریدن فوکوس تایپ در صورت عدم تغییر داده ابری */
+          if (!silent || (remoteTs !== lastRemoteUpdatedAt && !isUserTyping())) {
             const runningLocalTimer = state.activeTimer && state.activeTimer.running
               ? JSON.parse(JSON.stringify(state.activeTimer))
               : null;
@@ -884,18 +979,8 @@
     }
 
     /* =========================================================================
-       ۵. توابع کمکی
+       ۶. توابع کمکی عمومی
        ========================================================================= */
-    function toFa(val) {
-      if (val === null || val === undefined) return '';
-      const d = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
-      return String(val).replace(/\d/g, x => d[x]);
-    }
-
-    function toEn(str) {
-      return String(str || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
-    }
-
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -906,7 +991,7 @@
       toastTimer = setTimeout(() => {
         el.classList.add('hidden');
         el.classList.remove('flex');
-      }, 2500);
+      }, 2600);
     }
 
     function copyToClipboard(text, msg) {
@@ -925,13 +1010,8 @@
       }
     }
 
-    function getKonkurDaysLeft() {
-      const target = new Date('2027-07-02T08:00:00');
-      return Math.max(0, Math.ceil((target - new Date()) / (1000 * 60 * 60 * 24)));
-    }
-
     function getActiveExam() {
-      return QALAMCHI_EXAMS.find(e => e.id === state.meta.activeExamId) || QALAMCHI_EXAMS[2];
+      return QALAMCHI_EXAMS.find(e => e.id === state.meta.activeExamId) || QALAMCHI_EXAMS.find(e => e.id === '4dey') || QALAMCHI_EXAMS[0];
     }
 
     function findBookName(bookId) {
@@ -1006,7 +1086,7 @@
     }
 
     /* =========================================================================
-       ۶. موتور تایمر دقیق مبتنی بر Date.now() (بدون صدای باران)
+       ۷. موتور تایمر دقیق مبتنی بر Date.now() (بدون صدای باران)
        ========================================================================= */
     let timerTickHandle = null;
 
@@ -1180,7 +1260,7 @@
     }
 
     /* =========================================================================
-       ۷. ورود مخفی مشاور (۵ ضربه سریع روی «مسیر میوی» یا #counselor)
+       ۸. ورود مخفی مشاور (۵ ضربه سریع روی «مسیر میوی» یا #counselor)
        ========================================================================= */
     let secretTaps = 0, secretTimer = null;
     function handleSecretTap() {
@@ -1199,7 +1279,7 @@
             <h3 class="text-base font-extrabold text-slate-900 dark:text-white">پنل مشاور</h3>
             <p class="text-xs text-slate-500 mt-1">رمز ورود را وارد کنید</p>
           </div>
-          <input id="pinField" type="password" inputmode="numeric" maxlength="8" placeholder="رمز ورود" class="w-full px-4 py-3 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-center text-lg tracking-widest font-bold focus:outline-none focus:border-blue-500" />
+          <input id="pinField" type="password" inputmode="numeric" maxlength="8" placeholder="رمز ورود" onkeydown="if(event.key==='Enter') verifyPin()" class="w-full px-4 py-3 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-center text-lg tracking-widest font-bold focus:outline-none focus:border-blue-500" />
           <div class="flex gap-2">
             <button onclick="verifyPin()" class="flex-1 py-3 rounded-2xl btn-ocean text-xs font-bold">ورود</button>
             <button onclick="closeSheet()" class="px-5 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold">انصراف</button>
@@ -1229,7 +1309,7 @@
     }
 
     /* =========================================================================
-       ۸. Bottom Sheet و تم شب/روز
+       ۹. Bottom Sheet و تم شب/روز
        ========================================================================= */
     function openSheet(html) {
       document.getElementById('sheetBody').innerHTML = html;
@@ -1255,7 +1335,7 @@
     function toggleTheme() { ui.theme = ui.theme === 'dark' ? 'light' : 'dark'; applyTheme(); }
 
     /* =========================================================================
-       ۹. رندر اصلی و ناوبری ۳ تب خلوت میوی
+       ۱۰. رندر اصلی و ناوبری ۳ تب خلوت میوی
        ========================================================================= */
     const NAV_TABS = [
       { id: 'today', label: 'امروز', icon: ICONS.navToday },
@@ -1290,10 +1370,11 @@
       }
 
       shell.classList.remove('counselor-wide');
+      const iranNow = getIranNowParts();
       const activeEx = getActiveExam();
-      const phaseLabel = state.meta.weekPhase === 'week1' ? 'هفته اول آموزش' : 'هفته دوم تثبیت';
+      const examDaysLeft = getDaysUntil(activeEx.isoDate);
       document.getElementById('headerTitle').textContent = 'مسیر میوی';
-      document.getElementById('headerSub').textContent = `${toFa(getKonkurDaysLeft())} روز تا کنکور • ${activeEx.title} (${phaseLabel})`;
+      document.getElementById('headerSub').textContent = `${iranNow.formattedDate} • ${toFa(examDaysLeft)} روز تا ${activeEx.title} • ${toFa(getKonkurDaysLeft())} روز تا کنکور`;
       exitBtn.classList.add('hidden'); exitBtn.classList.remove('inline-flex');
       bottomNav.classList.remove('hidden');
 
@@ -1315,7 +1396,7 @@
     }
 
     /* =========================================================================
-       ۱۰. تب ۱ میوی: «امروز» (نوار ۷ روزه + حالت پنج‌شنبه/جمعه + قدم بعدی + تیک ۲ ثانیه‌ای + چک‌این شبانه)
+       ۱۱. تب ۱ میوی: «امروز» (نوار ۷ روزه + برنامه مدرسه صفورا + حالت پنج‌شنبه/جمعه + قدم بعدی + تیک ۲ ثانیه‌ای)
        ========================================================================= */
     function selectDay(dayKey) { ui.selectedDay = dayKey; renderApp(); }
 
@@ -1338,6 +1419,7 @@
     }
 
     function renderTodayTab() {
+      const todayKey = getTodayDayKey();
       const commits = state.fixedCommitments[ui.selectedDay] || [];
       const isExamWeek = state.meta.weekPhase === 'week2';
       const isSpecialThursday = isExamWeek && ui.selectedDay === 'thursday';
@@ -1359,9 +1441,10 @@
           <div class="grid grid-cols-7 gap-1 bg-white dark:bg-[#111B2E] p-1.5 rounded-2xl border border-[#E2ECF7] dark:border-[#1E2E4A]">
             ${DAYS.map(d => {
               const isSel = ui.selectedDay === d.key;
+              const isToday = d.key === todayKey;
               const count = (state.weeklyPlan[d.key] || []).length;
               return `
-                <button onclick="selectDay('${d.key}')" class="py-2 rounded-xl flex flex-col items-center gap-1 transition ${isSel ? 'btn-ocean' : 'text-slate-500 dark:text-slate-400'}">
+                <button onclick="selectDay('${d.key}')" class="py-2 rounded-xl flex flex-col items-center gap-1 transition ${isSel ? 'btn-ocean' : isToday ? 'bg-[#EFF6FF] dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 ring-1 ring-blue-300 dark:ring-blue-700' : 'text-slate-500 dark:text-slate-400'}">
                   <span class="text-[11px] font-extrabold">${d.short}</span>
                   <span class="w-1.5 h-1.5 rounded-full ${count > 0 ? (isSel ? 'bg-white' : 'bg-blue-400') : 'bg-transparent'}"></span>
                 </button>
@@ -1369,11 +1452,18 @@
             }).join('')}
           </div>
 
-          <!-- ساعات ثابت مدرسه و کلاس روز انتخابی -->
+          <!-- کارت جمع‌وجور برنامه مدرسه و ساعات ثابت روز انتخابی -->
           ${commits.length ? `
-            <div class="flex flex-wrap items-center gap-1.5 px-1">
-              <span class="text-[10px] font-bold text-slate-400">ساعات ثابت ${DAY_LABEL[ui.selectedDay]}:</span>
-              ${commits.map(c => `<span class="px-2.5 py-1 rounded-xl bg-white dark:bg-[#111B2E] border border-[#E2ECF7] dark:border-[#1E2E4A] text-[10px] font-semibold text-slate-600 dark:text-slate-300">${c}</span>`).join('')}
+            <div class="surface-card px-3.5 py-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5 text-[11px] font-extrabold text-blue-600 dark:text-blue-400">
+                  ${ICONS.school}<span>برنامه ثابت ${DAY_LABEL[ui.selectedDay]}</span>
+                </div>
+                ${ui.selectedDay === todayKey ? `<span class="px-2 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 text-[9px] font-bold">امروز</span>` : ''}
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${commits.map(c => `<span class="px-2.5 py-1 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-[10px] font-semibold text-slate-700 dark:text-slate-200 leading-relaxed">${c}</span>`).join('')}
+              </div>
             </div>
           ` : ''}
 
@@ -1703,10 +1793,11 @@
       const tests = todayList.reduce((s, t) => s + (t.actualTests || 0), 0);
       const starredTotal = todayList.filter(t => t.isStarred).length;
       const starredDone = todayList.filter(t => t.isStarred && t.completed).length;
+      const liveDate = getIranNowParts().formattedDate;
 
       state.checkins.unshift({
         id: 'ck_' + Date.now(),
-        dateLabel: `${DAY_LABEL[ui.selectedDay]} (ثبت آنلاین)`,
+        dateLabel: liveDate,
         mood: ui.checkinDraft.mood, wake: ui.checkinDraft.wake, sleep: ui.checkinDraft.sleep,
         studyMinutes: mins, testsSolved: tests, starredDone, starredTotal
       });
@@ -1718,7 +1809,7 @@
     }
 
     /* =========================================================================
-       ۱۱. تب ۲ میوی: «مسیر من» (تایم‌لاین ۵ ایستگاه + نشان‌دار با آرشیو تسلط + ۶ کتاب عمومی)
+       ۱۲. تب ۲ میوی: «مسیر من» (تایم‌لاین ۵ ایستگاه + نشان‌دار با آرشیو تسلط + ۶ کتاب عمومی)
        ========================================================================= */
     function renderPathTab() {
       const activeEx = getActiveExam();
@@ -1730,7 +1821,7 @@
 
       const timeline = [
         { title: 'پاییز: تثبیت و عادت‌سازی', sub: 'مهر تا جمع‌بندی ۲۰ آذر ۱۴۰۵' },
-        { title: 'دی و بهمن: نهایی نیم‌سال اول و جمع‌بندی', sub: 'ایستگاه‌های ۲۵ دی و ۲ بهمن' },
+        { title: 'دی و بهمن: نهایی نیم‌سال اول و جمع‌بندی', sub: 'ایستگاه‌های ۴ و ۱۱ دی، ۲۵ دی و ۲ بهمن' },
         { title: 'زمستان و نوروز: پیشروی و صفر شدن جبرانی', sub: '۹ بهمن تا جمع‌بندی ۲۰ فروردین ۱۴۰۶' },
         { title: `بهار و ${state.meta.finalExamTarget || 'خرداد ۱۴۰۶'}: اتمام دوازدهم و نهایی`, sub: '۱۱ امتحان نهایی رسمی' },
         { title: 'تیر ۱۴۰۶: شبیه‌ساز سه‌روز یک‌بار و کنکور', sub: `${toFa(getKonkurDaysLeft())} روز مانده تا کنکور ریاضی` }
@@ -1925,7 +2016,7 @@
     }
 
     /* =========================================================================
-       ۱۲. تب ۳ میوی: «پیشرفت من» (کارنامه شفاف بدون کارنامه ۲۰ نهایی + پیام مشاور)
+       ۱۳. تب ۳ میوی: «پیشرفت من» (کارنامه شفاف بدون ریشه‌یابی و بدون کارنامه ۲۰ نهایی)
        ========================================================================= */
     function renderProgressTab() {
       const exams = state.exams || [];
@@ -2021,7 +2112,7 @@
         <div class="space-y-3.5">
           <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">ثبت کارنامه آزمون جدید</h3>
           <div class="grid grid-cols-2 gap-2">
-            <input id="neTitle" type="text" placeholder="مثلاً آزمون ۱۵ آبان" class="px-3 py-2.5 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs" />
+            <input id="neTitle" type="text" placeholder="مثلاً آزمون ۴ دی" class="px-3 py-2.5 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs" />
             <input id="neTaraz" type="number" placeholder="تراز کل" class="px-3 py-2.5 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs" />
           </div>
           <div class="space-y-2">
@@ -2049,7 +2140,7 @@
           target: parseInt(document.getElementById(`neTgt_${k}`)?.value) || 60
         };
       });
-      const ex = { id: 'ex_' + Date.now(), title, date: 'ثبت جدید', taraz, subjects };
+      const ex = { id: 'ex_' + Date.now(), title, date: getIranNowParts().formattedDate, taraz, subjects };
       state.exams.unshift(ex);
       ui.selectedExamId = ex.id;
       saveCloudState();
@@ -2059,7 +2150,7 @@
     }
 
     /* =========================================================================
-       ۱۳. پنل مخفی مشاور (واکنش‌گرا تا ۱۱۲۰px روی دسکتاپ + ۵ تب کامل)
+       ۱۴. پنل مخفی مشاور (واکنش‌گرا تا ۱۱۲۰px روی دسکتاپ + ۵ تب کامل)
        ========================================================================= */
     function renderCounselorPanel() {
       const tabs = [
@@ -2092,7 +2183,7 @@
 
     function setCounselorTab(t) { ui.counselorTab = t; if (t === 'builder') syncBuilderDropdowns(); renderApp(); }
 
-    /* ۱. داشبورد و فید زنده */
+    /* تب ۱ مشاور: داشبورد و فید زنده */
     function renderCounselorDashboard() {
       const rail = calcRailRatio();
       const subMins = {}; SUBJECTS.forEach(s => subMins[s.key] = 0);
@@ -2182,7 +2273,7 @@
                     </span>
                   </div>
                   <div class="grid grid-cols-3 gap-2 text-[11px] tabular text-slate-600 dark:text-slate-300">
-                    <div class="p-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] text-center">مطالعه: <strong>${toFa(Math.floor(c.studyMinutes / 60))}س ${toFa(c.studyMinutes % 60)}د</strong></div>
+                    <div class="p-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] text-center">مطالعه: <strong>${toFa(Math.floor(c.studyMinutes/60))}س ${toFa(c.studyMinutes%60)}د</strong></div>
                     <div class="p-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] text-center">تست: <strong>${toFa(c.testsSolved)}</strong></div>
                     <div class="p-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] text-center">اولویت: <strong>${toFa(c.starredDone)}/${toFa(c.starredTotal)}</strong></div>
                   </div>
@@ -2207,7 +2298,7 @@
       showToast(`به برنامه ${DAY_LABEL[dayKey]} منتقل شد`);
     }
 
-    /* ۲. برنامه‌ساز هوشمند (۲ ستونه روی دسکتاپ) */
+    /* تب ۲ مشاور: برنامه‌ساز هوشمند (۲ ستونه روی دسکتاپ) */
     function syncBuilderDropdowns() {
       const bks = state.books.filter(b => b.subject === ui.builder.subject);
       if (!bks.some(b => b.id === ui.builder.bookId)) ui.builder.bookId = bks[0]?.id || '';
@@ -2403,7 +2494,7 @@
 
     function removeCommitment(dayKey, idx) { state.fixedCommitments[dayKey].splice(idx, 1); saveCloudState(); renderApp(); }
 
-    /* ۳. کتابخانه ۳لایه و مسیر رسیدن به قطار */
+    /* تب ۳ مشاور: کتابخانه ۳لایه و مسیر رسیدن به قطار */
     function renderCounselorBooks() {
       return `
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -2538,7 +2629,7 @@
       showToast('کتاب جدید اضافه شد');
     }
 
-    /* ۴. تزریق هوش مصنوعی با حالت امن Smart Merge */
+    /* تب ۴ مشاور: تزریق هوش مصنوعی با حالت امن Smart Merge */
     function renderCounselorAI() {
       const p = ui.aiPreview;
       return `
@@ -2620,23 +2711,22 @@
         });
       }
 
-      ui.aiRawJson = '';
-      ui.aiPreview = null;
+      ui.aiRawJson = ''; ui.aiPreview = null;
       saveCloudState();
       renderApp();
       showToast(ui.aiSmartMerge ? 'ادغام امن با حفظ سوابق میوی انجام شد' : 'برنامه جدید جایگزین شد');
     }
 
-    /* ۵. آنلاین‌سازی (Supabase) و تنظیمات */
+    /* تب ۵ مشاور: آنلاین‌سازی (Supabase) و تنظیمات */
     function renderCounselorSettings() {
       return `
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="surface-card p-4 space-y-3.5">
-            <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">تنظیمات قلم‌چی ۱۴۰۵-۱۴۰۶ و نهایی</h3>
+            <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">تنظیمات قلم‌چی ۱۴۰۵-۱۴۰۶ و مدرسه صفورا</h3>
             <div>
               <label class="block text-[11px] font-bold text-slate-500 mb-1">ایستگاه آزمون فعال</label>
               <select onchange="updateMeta('activeExamId', this.value)" class="w-full px-3 py-2.5 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold">
-                ${QALAMCHI_EXAMS.map(e => `<option value="${e.id}" ${state.meta.activeExamId === e.id ? 'selected' : ''}>${e.title} (${e.date})</option>`).join('')}
+                ${QALAMCHI_EXAMS.map(e => `<option value="${e.id}" ${state.meta.activeExamId === e.id ? 'selected' : ''}>${e.title} (${e.date} — ${toFa(getDaysUntil(e.isoDate))} روز مانده)</option>`).join('')}
               </select>
             </div>
             <div class="grid grid-cols-2 gap-2">
@@ -2663,6 +2753,11 @@
               <label class="block text-[11px] font-bold text-slate-500 mb-1">پیام انگیزشی هفتگی میوی</label>
               <textarea rows="3" onchange="updateMeta('counselorNote', this.value)" class="w-full px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs">${state.meta.counselorNote}</textarea>
             </div>
+
+            <button onclick="applyRealSchoolAndDatePreset()" class="w-full py-2.5 rounded-2xl bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-xs font-extrabold inline-flex items-center justify-center gap-1.5">
+              ${ICONS.school}<span>به‌روزرسانی برنامه مدرسه و ایستگاه دی‌ماه روی ابر</span>
+            </button>
+
             <div class="flex items-center gap-2 pt-2 border-t border-[#E2ECF7] dark:border-[#1E2E4A]">
               <input id="pinChangeInp" type="password" inputmode="numeric" placeholder="رمز جدید مشاور (فعلی: ${state.counselorPin})" class="flex-1 px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs" />
               <button onclick="changeCounselorPin()" class="px-3.5 py-2 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 text-xs font-bold">تغییر رمز</button>
@@ -2702,6 +2797,15 @@
     function updateMeta(k, v) { state.meta[k] = v; saveCloudState(); renderApp(); showToast('ذخیره شد'); }
     function downloadBackupJson() { copyToClipboard(JSON.stringify(state, null, 2), 'بکاپ کامل JSON کپی شد'); }
 
+    function applyRealSchoolAndDatePreset() {
+      state.fixedCommitments = JSON.parse(JSON.stringify(DEFAULT_SCHOOL_COMMITMENTS));
+      state.meta.activeExamId = '4dey';
+      state.meta.weekPhase = 'week2';
+      saveCloudState();
+      renderApp();
+      showToast('برنامه دبیرستان صفورا و ایستگاه ۴ دی روی ابر ذخیره شد');
+    }
+
     function changeCounselorPin() {
       const v = (document.getElementById('pinChangeInp')?.value || '').trim();
       if (v.length < 4) { showToast('رمز باید حداقل ۴ رقم باشد'); return; }
@@ -2711,7 +2815,7 @@
       showToast('رمز مشاور تغییر کرد');
     }
 
-    /* در دسترس قرار دادن توابع برای رویدادهای HTML */
+    /* در دسترس قرار دادن تمام توابع برای رویدادهای HTML */
     Object.assign(window, {
       handleSecretTap, verifyPin, exitCounselorMode, toggleTheme, closeSheet,
       setStudentTab, selectDay, toggleLowEnergy,
@@ -2724,7 +2828,7 @@
       setCounselorTab, rescheduleBacklog, onBuilderChange, publishBuilderTask, deleteTask, addCommitment, removeCommitment,
       toggleCatchupActive, openAddCatchupSheet, saveNewCatchup, toggleChapterExamActive, openAddBookSheet, saveNewBook,
       setAiMergeMode, copyMasterPrompt, validateAiJson, injectAiJson,
-      updateMeta, downloadBackupJson, changeCounselorPin,
+      updateMeta, downloadBackupJson, applyRealSchoolAndDatePreset, changeCounselorPin,
       saveSupabaseConfig, pullFromSupabase, pushToSupabase
     });
 
