@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="مسیر میوی" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#2563EB" />
+  <title>مسیر میوی | کنکور ریاضی ۱۴۰۶</title>
+
+  <!-- فونت فارسی وزیرمتن -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F4F8FC',
+            ocean: '#2563EB',
+            ice: '#EFF6FF',
+            tealAccent: '#0284C7',
+            nightCanvas: '#0B1120',
+            nightCard: '#111B2E',
+            nightBorder: '#1E2E4A',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #E6EEF8;
+      color: #0F172A;
+      margin: 0;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html.dark body {
+      background-color: #060A14;
+      color: #F1F5F9;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* قاب دوگانه هوشمند: موبایل ۴۳۰px برای میوی، واکنش‌گرا تا ۱۱۲۰px برای پنل مشاور */
+    .app-shell {
+      max-width: 430px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: #F4F8FC;
+      position: relative;
+      box-shadow: 0 0 0 1px #E2ECF7, 0 24px 60px rgba(15, 23, 42, 0.07);
+      transition: max-width 0.3s ease, background-color 0.25s ease;
+    }
+
+    .app-shell.counselor-wide {
+      max-width: 1120px;
+    }
+
+    html.dark .app-shell {
+      background-color: #0B1120;
+      box-shadow: 0 0 0 1px #1E2E4A, 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .surface-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2ECF7;
+      box-shadow: 0 4px 20px rgba(37, 99, 235, 0.05);
+      border-radius: 22px;
+      transition: transform 0.15s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    html.dark .surface-card {
+      background-color: #111B2E;
+      border-color: #1E2E4A;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-blue {
+      background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 55%, #0284C7 100%);
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.2);
+    }
+
+    html.dark .hero-blue {
+      background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 55%, #0369A1 100%);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-ocean {
+      background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.18);
+    }
+
+    .btn-ocean:active {
+      transform: scale(0.98);
+    }
+
+    @keyframes sheetSlideUp {
+      from { transform: translateY(100%); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-anim {
+      animation: sheetSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.18s ease-out forwards;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-500/20">
+
+  <!-- قاب اصلی اپلیکیشن -->
+  <div id="appShell" class="app-shell flex flex-col">
+
+    <!-- هدر مینیمال -->
+    <header class="sticky top-0 z-30 px-4 pt-3.5 pb-3 bg-[#F4F8FC]/92 dark:bg-[#0B1120]/92 backdrop-blur-xl border-b border-[#E2ECF7] dark:border-[#1E2E4A]">
+      <div class="flex items-center justify-between gap-2">
+        <!-- عنوان «مسیر میوی» (۵ ضربه سریع پشت‌سرهم = ورود مخفی مشاور) -->
+        <div id="secretTitle" onclick="handleSecretTap()" class="flex items-center gap-2.5 select-none cursor-pointer min-w-0">
+          <div class="w-9 h-9 rounded-2xl hero-blue text-white flex items-center justify-center shrink-0">
+            <span id="brandIconSlot"></span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 id="headerTitle" class="text-[15px] font-extrabold text-slate-900 dark:text-slate-100 truncate">مسیر میوی</h1>
+              <span id="syncDot" class="w-2 h-2 rounded-full bg-sky-500 ring-4 ring-sky-500/15 shrink-0"></span>
+            </div>
+            <div id="headerSub" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium tabular truncate"></div>
+          </div>
+        </div>
+
+        <!-- دکمه‌های سمت چپ هدر -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="exitCounselorBtn" onclick="exitCounselorMode()" class="hidden px-3 py-1.5 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 border border-blue-200/80 dark:border-blue-800/60 text-xs font-bold items-center gap-1.5">
+            <span id="exitIconSlot"></span>
+            <span>نمای میوی</span>
+          </button>
+
+          <button onclick="toggleTheme()" aria-label="حالت مطالعه شبانه" class="w-9 h-9 rounded-2xl bg-white dark:bg-[#111B2E] border border-[#E2ECF7] dark:border-[#1E2E4A] text-slate-600 dark:text-blue-300 flex items-center justify-center active:scale-95 transition">
+            <span id="themeIconSlot"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- نوار شناور تایمر فعال -->
+    <div id="floatingTimerBar" onclick="openTimerSheet()" class="hidden sticky top-[63px] z-20 mx-4 mt-2 px-3.5 py-2 rounded-2xl hero-blue text-white items-center justify-between cursor-pointer shadow-lg">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="floatTimerIcon"></span>
+        <span id="floatTimerTitle" class="text-xs font-bold truncate"></span>
+      </div>
+      <span id="floatTimerClock" class="text-sm font-extrabold tabular" dir="ltr">00:00</span>
+    </div>
+
+    <!-- محتوای اصلی صفحات -->
+    <main id="mainContent" class="flex-1 px-4 pt-4 pb-28 fade-in"></main>
+
+    <!-- نوار ناوبری شیشه‌ای دقیقاً ۳ تب خلوت (فقط در نمای میوی) -->
+    <nav id="bottomNav" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[406px] z-30 bg-white/92 dark:bg-[#111B2E]/92 backdrop-blur-xl border border-[#E2ECF7] dark:border-[#1E2E4A] rounded-[24px] px-2 py-2 shadow-[0_12px_36px_rgba(37,99,235,0.10)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] grid grid-cols-3 gap-1"></nav>
+  </div>
+
+  <!-- Bottom Sheet عمومی -->
+  <div id="sheetBackdrop" onclick="closeSheet(event)" class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-900/45 dark:bg-black/70 backdrop-blur-xs">
+    <div id="sheetContainer" onclick="event.stopPropagation()" class="w-full max-w-[430px] max-h-[88vh] overflow-y-auto bg-white dark:bg-[#111B2E] rounded-t-[28px] border-t border-x border-[#E2ECF7] dark:border-[#1E2E4A] px-5 pt-3 pb-7 shadow-2xl sheet-anim">
+      <div class="w-10 h-1 rounded-full bg-slate-200 dark:bg-slate-700 mx-auto mb-4"></div>
+      <div id="sheetBody"></div>
+    </div>
+  </div>
+
+  <!-- توست اطلاع‌رسانی -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-blue-500 text-white text-xs font-semibold shadow-xl items-center gap-2 whitespace-nowrap">
+    <span id="toastText"></span>
+  </div>
+
+  <!-- منطق اپلیکیشن + همگام‌سازی واقعی ابری Supabase و پشتیبان محلی -->
+  <script>
+    /* =========================================================================
+       تنظیمات پیش‌فرض Supabase (متصل به پروژه واقعی با کلید Publishable جدید)
+       ========================================================================= */
+    const DEFAULT_SUPABASE_URL = "https://jndzyuhvgcffewipxfwx.supabase.co";
+    const DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_K6M9OUmtLjNI1jasfeowUg_fLvhLyCS";
+    const LOCAL_STORAGE_KEY = "mivi_konkoor_1406_state_v2";
+    const SUPABASE_CONFIG_KEY = "mivi_konkoor_1406_sb_cfg";
+
+    /* =========================================================================
+       ۱. سیستم آیکون‌های خطی SVG یکپارچه (1.75px stroke، بدون ایموجی)
+       ========================================================================= */
+    const S = `fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"`;
+    const ICONS = {
+      compass: `<svg width="18" height="18" viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+      sun: `<svg width="17" height="17" viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+      moon: `<svg width="17" height="17" viewBox="0 0 24 24" ${S}><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+      battery: `<svg width="14" height="14" viewBox="0 0 24 24" ${S}><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="6" y1="11" x2="6" y2="13"/></svg>`,
+      logout: `<svg width="14" height="14" viewBox="0 0 24 24" ${S}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`,
+      bookmark: `<svg width="13" height="13" viewBox="0 0 24 24" ${S}><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`,
+      clock: `<svg width="14" height="14" viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+      swap: `<svg width="13" height="13" viewBox="0 0 24 24" ${S}><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>`,
+      star: `<svg width="12" height="12" viewBox="0 0 24 24" ${S}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+      award: `<svg width="16" height="16" viewBox="0 0 24 24" ${S}><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`,
+      archive: `<svg width="14" height="14" viewBox="0 0 24 24" ${S}><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>`,
+      trash: `<svg width="13" height="13" viewBox="0 0 24 24" ${S}><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>`,
+
+      // ناوبری ۳ تب خلوت میوی
+      navToday: `<svg width="20" height="20" viewBox="0 0 24 24" ${S}><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>`,
+      navPath: `<svg width="20" height="20" viewBox="0 0 24 24" ${S}><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>`,
+      navProgress: `<svg width="20" height="20" viewBox="0 0 24 24" ${S}><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>`,
+
+      // آیکون اختصاصی ۶ درس
+      hesaban: `<svg width="19" height="19" viewBox="0 0 24 24" ${S}><path d="M18 4H6l6 8-6 8h12"/></svg>`,
+      hendese: `<svg width="19" height="19" viewBox="0 0 24 24" ${S}><path d="M12 3 3 20h18L12 3Z"/><circle cx="12" cy="14" r="2.5"/></svg>`,
+      gosaste: `<svg width="19" height="19" viewBox="0 0 24 24" ${S}><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 7.2 10.8 15.8"/><path d="M15.8 7.2 13.2 15.8"/><path d="M8.5 6h7"/></svg>`,
+      fizik: `<svg width="19" height="19" viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(35 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-35 12 12)"/></svg>`,
+      shimi: `<svg width="19" height="19" viewBox="0 0 24 24" ${S}><path d="M9 3h6"/><path d="M10 3v6.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M7.5 15h9"/></svg>`,
+      omoomi: `<svg width="19" height="19" viewBox="0 0 24 24" ${S}><path d="M2 5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H4a2 2 0 0 1-2-2V5Z"/><path d="M22 5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h6a2 2 0 0 0 2-2V5Z"/></svg>`,
+
+      // ابزارها
+      check: `<svg width="13" height="13" viewBox="0 0 24 24" ${S}><polyline points="20 6 9 17 4 12"/></svg>`,
+      plus: `<svg width="15" height="15" viewBox="0 0 24 24" ${S}><path d="M12 5v14M5 12h14"/></svg>`,
+      x: `<svg width="12" height="12" viewBox="0 0 24 24" ${S}><path d="M18 6 6 18M6 6l12 12"/></svg>`,
+      play: `<svg width="14" height="14" viewBox="0 0 24 24" ${S}><polygon points="6 3 20 12 6 21 6 3"/></svg>`,
+      pause: `<svg width="14" height="14" viewBox="0 0 24 24" ${S}><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`,
+      reset: `<svg width="15" height="15" viewBox="0 0 24 24" ${S}><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`,
+      chevron: `<svg width="15" height="15" viewBox="0 0 24 24" ${S}><path d="m6 9 6 6 6-6"/></svg>`,
+      copy: `<svg width="14" height="14" viewBox="0 0 24 24" ${S}><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+      lock: `<svg width="20" height="20" viewBox="0 0 24 24" ${S}><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+      sparkle: `<svg width="13" height="13" viewBox="0 0 24 24" ${S}><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>`,
+      heart: `<svg width="13" height="13" viewBox="0 0 24 24" ${S}><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+      inbox: `<svg width="15" height="15" viewBox="0 0 24 24" ${S}><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>`,
+      code: `<svg width="15" height="15" viewBox="0 0 24 24" ${S}><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+      layers: `<svg width="15" height="15" viewBox="0 0 24 24" ${S}><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+      feed: `<svg width="15" height="15" viewBox="0 0 24 24" ${S}><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>`,
+      bookOpen: `<svg width="15" height="15" viewBox="0 0 24 24" ${S}><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`,
+      sliders: `<svg width="15" height="15" viewBox="0 0 24 24" ${S}><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>`,
+
+      // ۵ آیکون مود خطی
+      mood1: `<svg width="18" height="18" viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`,
+      mood2: `<svg width="18" height="18" viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="10"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`,
+      mood3: `<svg width="18" height="18" viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 1.5 4 1.5 4-1.5 4-1.5"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`,
+      mood4: `<svg width="18" height="18" viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2.5 4 2.5 4-2.5 4-2.5"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`,
+      mood5: `<svg width="18" height="18" viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="10"/><path d="M8 13.5s1.5 3 4 3 4-3 4-3"/><path d="m8.5 9 1 1 1-1"/><path d="m13.5 9 1 1 1-1"/></svg>`
+    };
+
+    /* =========================================================================
+       ۲. ثابت‌ها، ۶ کتاب کامل عمومی دوازدهم با زیرپارت‌های ۴۵ دقیقه‌ای واقعی (۸۴ واحد)
+       ========================================================================= */
+    const SUBJECTS = [
+      { key: 'hesaban', label: 'حسابان' },
+      { key: 'hendese', label: 'هندسه' },
+      { key: 'gosaste', label: 'گسسته و آمار' },
+      { key: 'fizik', label: 'فیزیک' },
+      { key: 'shimi', label: 'شیمی' },
+      { key: 'omoomi', label: 'دروس عمومی' }
+    ];
+    const SPECIALTY_KEYS = ['hesaban', 'hendese', 'gosaste', 'fizik', 'shimi'];
+    const SUB_LABEL = Object.fromEntries(SUBJECTS.map(s => [s.key, s.label]));
+
+    const DAYS = [
+      { key: 'saturday', label: 'شنبه', short: 'ش' },
+      { key: 'sunday', label: 'یکشنبه', short: 'ی' },
+      { key: 'monday', label: 'دوشنبه', short: 'د' },
+      { key: 'tuesday', label: 'سه‌شنبه', short: 'س' },
+      { key: 'wednesday', label: 'چهارشنبه', short: 'چ' },
+      { key: 'thursday', label: 'پنج‌شنبه', short: 'پ' },
+      { key: 'friday', label: 'جمعه', short: 'ج' }
+    ];
+    const DAY_LABEL = Object.fromEntries(DAYS.map(d => [d.key, d.label]));
+
+    const STUDY_TYPES = { learn: 'آموزشی', timed: 'زمان‌دار', nahayi: 'تشریحی', review: 'مرور' };
+    const ROLE_LABELS = { primary: 'منبع اول آموزشی', secondary: 'منبع دوم زمان‌دار', nahayi: 'تشریحی نهایی' };
+    const MULTIPLIERS = ['همه تست‌ها', 'فقط فردها', 'فقط زوج‌ها', 'مضرب ۳'];
+    const MOOD_META = [
+      { val: 5, label: 'عالی', icon: ICONS.mood5 },
+      { val: 4, label: 'خوب', icon: ICONS.mood4 },
+      { val: 3, label: 'معمولی', icon: ICONS.mood3 },
+      { val: 2, label: 'خسته', icon: ICONS.mood2 },
+      { val: 1, label: 'خیلی خسته', icon: ICONS.mood1 }
+    ];
+
+    const QALAMCHI_EXAMS = [
+      { id: '17mehr', title: 'آزمون ۱۷ مهر', date: '۱۷ مهر ۱۴۰۵', daysLeft: 0, stationIdx: 0 },
+      { id: '1aban', title: 'آزمون ۱ آبان', date: '۱ آبان ۱۴۰۵', daysLeft: 0, stationIdx: 0 },
+      { id: '15aban', title: 'آزمون ۱۵ آبان', date: '۱۵ آبان ۱۴۰۵', daysLeft: 3, stationIdx: 0 },
+      { id: '29aban', title: 'آزمون ۲۹ آبان', date: '۲۹ آبان ۱۴۰۵', daysLeft: 17, stationIdx: 0 },
+      { id: '13azar', title: 'آزمون ۱۳ آذر', date: '۱۳ آذر ۱۴۰۵', daysLeft: 31, stationIdx: 0 },
+      { id: '20azar', title: 'جمع‌بندی ۲۰ آذر', date: '۲۰ آذر ۱۴۰۵', daysLeft: 38, stationIdx: 0 },
+      { id: '4dey', title: 'مشابه نهایی ۴ و ۱۱ دی', date: '۴ و ۱۱ دی ۱۴۰۵', daysLeft: 52, stationIdx: 1 },
+      { id: '25dey', title: 'جمع‌بندی ۲۵ دی', date: '۲۵ دی ۱۴۰۵', daysLeft: 73, stationIdx: 1 },
+      { id: '2bahman', title: 'جمع‌بندی پایه ۲ بهمن', date: '۲ بهمن ۱۴۰۵', daysLeft: 80, stationIdx: 1 },
+      { id: '9bahman', title: 'آزمون ۹ بهمن', date: '۹ بهمن ۱۴۰۵', daysLeft: 87, stationIdx: 2 },
+      { id: '23bahman', title: 'آزمون ۲۳ بهمن', date: '۲۳ بهمن ۱۴۰۵', daysLeft: 101, stationIdx: 2 },
+      { id: '7esfand', title: 'آزمون ۷ اسفند', date: '۷ اسفند ۱۴۰۵', daysLeft: 115, stationIdx: 2 },
+      { id: '21esfand', title: 'آزمون ۲۱ اسفند', date: '۲۱ اسفند ۱۴۰۵', daysLeft: 129, stationIdx: 2 },
+      { id: '7farvardin', title: 'جمع‌بندی ۷ فروردین', date: '۷ فروردین ۱۴۰۶', daysLeft: 144, stationIdx: 2 },
+      { id: '20farvardin', title: 'جمع‌بندی ۲۰ فروردین', date: '۲۰ فروردین ۱۴۰۶', daysLeft: 157, stationIdx: 2 },
+      { id: '13ordibehesht', title: 'آزمون ۱۳ اردیبهشت', date: '۱۳ اردیبهشت ۱۴۰۶', daysLeft: 180, stationIdx: 3 },
+      { id: '27ordibehesht', title: 'آزمون ۲۷ اردیبهشت', date: '۲۷ اردیبهشت ۱۴۰۶', daysLeft: 194, stationIdx: 3 },
+      { id: '31ordibehesht', title: 'جمع‌بندی ۳۱ اردیبهشت', date: '۳۱ اردیبهشت ۱۴۰۶', daysLeft: 198, stationIdx: 3 },
+      { id: '7khordad', title: 'شبیه‌ساز نهایی ۷ و ۱۴ خرداد', date: '۷ و ۱۴ خرداد ۱۴۰۶', daysLeft: 205, stationIdx: 3 },
+      { id: '21khordad', title: 'شبیه‌ساز کنکور ۲۱ و ۲۸ خرداد و ۴ تیر', date: '۲۱ خرداد تا ۴ تیر ۱۴۰۶', daysLeft: 219, stationIdx: 4 }
+    ];
+
+    /* ساخت ۶ کتاب واقعی عمومی با شکستن دروس سنگین (فارسی، عربی، زبان) به ۲ پارت ۴۵ دقیقه‌ای */
+    function buildWeightedGeneralBooks() {
+      const farsiNames = [
+        'درس ۱: شکر نعمت', 'درس ۲: مست و هشیار', 'درس ۳: آزادی', 'درس ۴: درس آزاد بومی ۱',
+        'درس ۵: دماوندیه', 'درس ۶: نی‌نامه', 'درس ۷: در حقیقت عشق', 'درس ۸: از پاریز تا پاریس',
+        'درس ۹: کویر', 'درس ۱۰: فصل شکوفایی', 'درس ۱۱: آن شب عزیز', 'درس ۱۲: گذر سیاوش از آتش',
+        'درس ۱۳: خوان هشتم', 'درس ۱۴: سی مرغ و سیمرغ', 'درس ۱۵: درس آزاد بومی ۲', 'درس ۱۶: کباب غاز',
+        'درس ۱۷: خنده تو', 'درس ۱۸: عشق جاودانی'
+      ];
+      const farsiUnits = [];
+      farsiNames.forEach((name, idx) => {
+        farsiUnits.push({ id: `fa_${idx+1}_a`, title: `${name} (بخش الف: متن، لغت و آرایه)`, done: idx < 2 });
+        farsiUnits.push({ id: `fa_${idx+1}_b`, title: `${name} (بخش ب: دستور و کارگاه متن‌پژوهی)`, done: idx < 1 });
+      });
+
+      const arabiNames = [
+        'درس ۱: الدّین و الدَّین [حروف مشبهة و لا نفی جنس]',
+        'درس ۲: مکة المکرمة و المدینة المنورة [حال]',
+        'درس ۳: الکتب طعام الفکر [استثناء]',
+        'درس ۴: الفرزدق [مفعول مطلق]'
+      ];
+      const arabiUnits = [];
+      arabiNames.forEach((name, idx) => {
+        arabiUnits.push({ id: `ar_${idx+1}_a`, title: `${name} — بخش الف: متن و ترجمه`, done: idx === 0 });
+        arabiUnits.push({ id: `ar_${idx+1}_b`, title: `${name} — بخش ب: قواعد و تمرین`, done: false });
+      });
+
+      const zabanNames = [
+        'Lesson 1: Sense of Appreciation',
+        'Lesson 2: Look it Up!',
+        'Lesson 3: Renewable Energy'
+      ];
+      const zabanUnits = [];
+      zabanNames.forEach((name, idx) => {
+        zabanUnits.push({ id: `en_${idx+1}_a`, title: `${name} — بخش الف: لغت و ریدینگ`, done: false });
+        zabanUnits.push({ id: `en_${idx+1}_b`, title: `${name} — بخش ب: گرامر و رایتینگ`, done: false });
+      });
+
+      return [
+        { id: 'gb_farsi', title: 'فارسی ۳', subtitle: '۱۸ درس در ۳۶ پارت ۴۵ دقیقه‌ای', lessons: farsiUnits },
+        {
+          id: 'gb_dini', title: 'دین و زندگی ۳', subtitle: '۱۰ درس در ۱۰ پارت ۴۵ دقیقه‌ای',
+          lessons: [
+            'درس ۱: هستی‌بخش', 'درس ۲: یگانه بی‌همتا', 'درس ۳: توحید و سبک زندگی', 'درس ۴: فقط برای تو',
+            'درس ۵: قدرت پرواز', 'درس ۶: سنت‌های خداوند در زندگی', 'درس ۷: بازگشت',
+            'درس ۸: زندگی در دنیای امروز و عمل به احکام الهی', 'درس ۹: پایه‌های استوار', 'درس ۱۰: تمدن جدید و مسئولیت ما'
+          ].map((t, i) => ({ id: `di_${i+1}`, title: t, done: i < 2 }))
+        },
+        { id: 'gb_arabi', title: 'عربی، زبان قرآن ۳', subtitle: '۴ درس در ۸ پارت ۴۵ دقیقه‌ای', lessons: arabiUnits },
+        { id: 'gb_zaban', title: 'زبان انگلیسی ۳', subtitle: '۳ درس در ۶ پارت ۴۵ دقیقه‌ای', lessons: zabanUnits },
+        {
+          id: 'gb_salamat', title: 'سلامت و بهداشت', subtitle: '۱۴ درس در ۱۴ پارت ۴۵ دقیقه‌ای',
+          lessons: [
+            'درس ۱: سلامت چیست؟', 'درس ۲: سبک زندگی سالم', 'درس ۳: برنامه غذایی سالم', 'درس ۴: کنترل وزن و تناسب اندام',
+            'درس ۵: ایمنی مواد غذایی', 'درس ۶: بیماری‌های غیرواگیر', 'درس ۷: بیماری‌های واگیردار', 'درس ۸: بهداشت فردی',
+            'درس ۹: بهداشت ازدواج و فرزندآوری', 'درس ۱۰: بهداشت روان', 'درس ۱۱: مصرف دخانیات و الکل',
+            'درس ۱۲: اعتیاد و عوارض آن', 'درس ۱۳: اختلالات اسکلتی-عضلانی', 'درس ۱۴: حوادث خانگی'
+          ].map((t, i) => ({ id: `sa_${i+1}`, title: t, done: false }))
+        },
+        {
+          id: 'gb_hoviyat', title: 'هویت اجتماعی', subtitle: '۱۰ درس در ۱۰ پارت ۴۵ دقیقه‌ای',
+          lessons: [
+            'درس ۱: کنش‌های ما', 'درس ۲: پدیده‌های اجتماعی', 'درس ۳: جامعه و فرهنگ', 'درس ۴: ارزیابی فرهنگ‌ها',
+            'درس ۵: هویت', 'درس ۶: بازتولید هویت اجتماعی', 'درس ۷: تحولات هویتی جامعه',
+            'درس ۸: بعد فرهنگی هویت ایران', 'درس ۹: بعد سیاسی هویت ایران', 'درس ۱۰: ابعاد جمعیتی و اقتصادی هویت ایران'
+          ].map((t, i) => ({ id: `ho_${i+1}`, title: t, done: false }))
+        }
+      ];
+    }
+
+    const MASTER_AI_PROMPT = `تو یک تیم مشاوره فوق‌حرفه‌ای کنکور ریاضی ۱۴۰۶ هستی و به برنامه راهبردی قلم‌چی ۱۴۰۵-۱۴۰۶ و امتحانات نهایی خرداد ۱۴۰۶ مسلطی.
+من در پیام بعدی فهرست کتاب‌های تست میوی و فصل‌های جا‌مانده را به تو می‌دهم.
+لطفاً با رعایت این ۵ قانون:
+۱) قانون دو ریل ۷۰/۳۰: حدود ۷۰٪ زمان هفته روی ریل آزمون (rail: "exam") و ۳۰٪ روی ریل جبران از صفر (rail: "catchup").
+۲) ریتم قلم‌چی: پنج‌شنبه هفته دوم برای تورق نشان‌دارها و آزمون مشابه پارسال، جمعه هفته دوم سبک و بازیابی انرژی.
+۳) قانون پیش‌نیاز ریاضی + مضرب‌زنی هوشمند (فردها / مضرب ۳) برای سرعت جبران.
+۴) روتین ۴۵ دقیقه‌ای دروس عمومی با زیرپارت‌های وزنی (بخش الف/ب برای فارسی، عربی و زبان).
+۵) تعیین ۲ تا ۳ پارت اولویت حتمی (isStarred: true) در هر روز بدون تگ صبح/عصر.
+
+خروجی را فقط به فرمت JSON معتبر مطابق اسکیمای زیر تولید کن تا با حالت امن Smart Merge (بدون پاک شدن تیک‌ها و سوابق میوی) در اپ تزریق شود:
+{
+  "meta": { "activeExamId": "15aban", "weekPhase": "week2", "zojKetab": "dahom", "finalExamTarget": "خرداد ۱۴۰۶", "counselorNote": "..." },
+  "fixedCommitments": { "saturday": ["مدرسه ۰۷:۳۰ تا ۱۴:۰۰"], "sunday": [], "monday": [], "tuesday": [], "wednesday": [], "thursday": [], "friday": [] },
+  "books": [{ "id": "bk_1", "subject": "hesaban|hendese|gosaste|fizik|shimi", "title": "...", "role": "primary|secondary", "chapters": [{ "id": "ch_1", "title": "...", "isExamActive": true, "subsections": [{ "id": "sub_1", "title": "...", "totalTests": 64, "doneTests": 0, "lastTestNumber": 0, "markedTests": [], "masteredTests": [] }] }] }],
+  "catchupTopics": [{ "id": "cu_1", "subject": "hesaban", "title": "حسابان ۲ • فصل ۱: تابع", "donePct": 40, "activeThisWeek": true }],
+  "weeklyPlan": { "saturday": [{ "id": "t_1", "subject": "hesaban", "title": "...", "bookId": "bk_1", "chapterId": "ch_1", "subsectionId": "sub_1", "testRange": "تست ۱ تا ۴۵ فردها", "multiplier": "فقط فردها", "targetTests": 23, "targetMinutes": 90, "studyType": "learn|timed|nahayi|review", "rail": "exam|catchup", "isStarred": true }], "sunday": [], "monday": [], "tuesday": [], "wednesday": [], "thursday": [], "friday": [] }
+}`;
+
+    /* =========================================================================
+       ۳. داده‌های پیش‌فرض واقع‌گرایانه (هفته دوم آزمون ۱۵ آبان برای تست فوری پنج‌شنبه/جمعه)
+       ========================================================================= */
+    const DEFAULT_STATE = {
+      counselorPin: '1406',
+      streakDays: 8,
+      meta: {
+        activeExamId: '15aban',
+        weekPhase: 'week2', // هفته دوم برای نمایش فوری حالت هوشمند پنج‌شنبه تورق و جمعه آزمون
+        zojKetab: 'dahom',
+        finalExamTarget: 'خرداد ۱۴۰۶',
+        counselorNote: 'میوی جان، این هفته روی تثبیت و مرور نشان‌دارها تمرکز کن. پنج‌شنبه فقط تورق سبک و آزمون مشابه داریم و جمعه وقت استراحت و ثبت کارنامه است.'
+      },
+      fixedCommitments: {
+        saturday: ['مدرسه ۰۷:۳۰ تا ۱۴:۰۰'],
+        sunday: ['مدرسه ۰۷:۳۰ تا ۱۴:۰۰', 'کلاس فیزیک ۱۷:۰۰ تا ۱۸:۳۰'],
+        monday: ['مدرسه ۰۷:۳۰ تا ۱۴:۰۰'],
+        tuesday: ['مدرسه ۰۷:۳۰ تا ۱۴:۰۰', 'کلاس حسابان ۱۷:۳۰ تا ۱۹:۰۰'],
+        wednesday: ['مدرسه ۰۷:۳۰ تا ۱۴:۰۰'],
+        thursday: ['آزمون مشابه پارسال ۰۹:۰۰ تا ۱۲:۰۰'],
+        friday: ['آزمون قلم‌چی ۰۸:۰۰ تا ۱۱:۰۰']
+      },
+      books: [
+        {
+          id: 'bk_hesaban_1', subject: 'hesaban', title: 'خیلی سبز حسابان ۲', role: 'primary',
+          chapters: [
+            {
+              id: 'ch_h_1', title: 'فصل ۱: تابع', isExamActive: false,
+              subsections: [
+                { id: 'sub_h_1', title: 'توابع چندجمله‌ای و یکنوایی', totalTests: 70, doneTests: 28, lastTestNumber: 55, markedTests: ['۱۴', '۲۸'], masteredTests: ['۹'] }
+              ]
+            },
+            {
+              id: 'ch_h_3', title: 'فصل ۳: حدهای نامتناهی و حد در بی‌نهایت', isExamActive: true,
+              subsections: [
+                { id: 'sub_h_3', title: 'حدهای نامتناهی و مجانب قائم', totalTests: 64, doneTests: 30, lastTestNumber: 59, markedTests: ['۱۹', '۳۷', '۴۵'], masteredTests: ['۱۱', '۲۳'] },
+                { id: 'sub_h_4', title: 'حد در بی‌نهایت و مجانب افقی', totalTests: 60, doneTests: 18, lastTestNumber: 35, markedTests: ['۲۱'], masteredTests: [] }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'bk_fizik_1', subject: 'fizik', title: 'نشر الگو فیزیک ۳', role: 'secondary',
+          chapters: [
+            {
+              id: 'ch_f_1', title: 'فصل ۱: حرکت بر خط راست', isExamActive: false,
+              subsections: [
+                { id: 'sub_f_0', title: 'نمودارهای حرکت و شتاب ثابت', totalTests: 80, doneTests: 24, lastTestNumber: 47, markedTests: ['۱۵'], masteredTests: ['۷'] }
+              ]
+            },
+            {
+              id: 'ch_f_2', title: 'فصل ۲: دینامیک و حرکت دایره‌ای', isExamActive: true,
+              subsections: [
+                { id: 'sub_f_1', title: 'قوانین نیوتن و نیروی اصطکاک', totalTests: 84, doneTests: 32, lastTestNumber: 63, markedTests: ['۱۲', '۳۱'], masteredTests: ['۱۸'] },
+                { id: 'sub_f_2', title: 'کشش طناب و سطح شیب‌دار', totalTests: 72, doneTests: 16, lastTestNumber: 31, markedTests: [], masteredTests: [] }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'bk_hendese_1', subject: 'hendese', title: 'نردبام هندسه ۳', role: 'secondary',
+          chapters: [
+            {
+              id: 'ch_he_1', title: 'فصل ۱: ماتریس و کاربردها', isExamActive: true,
+              subsections: [
+                { id: 'sub_he_1', title: 'وارون ماتریس و دستگاه معادلات', totalTests: 68, doneTests: 24, lastTestNumber: 47, markedTests: ['۲۲', '۴۱'], masteredTests: ['۱۴'] }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'bk_gosaste_1', subject: 'gosaste', title: 'میکرو گسسته', role: 'primary',
+          chapters: [
+            {
+              id: 'ch_g_1', title: 'فصل ۱: آشنایی با نظریه اعداد', isExamActive: true,
+              subsections: [
+                { id: 'sub_g_1', title: 'هم‌نهشتی و ویژگی‌های آن', totalTests: 76, doneTests: 25, lastTestNumber: 49, markedTests: ['۱۱', '۲۵'], masteredTests: ['۶'] }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'bk_shimi_1', subject: 'shimi', title: 'مبتکران شیمی ۳', role: 'primary',
+          chapters: [
+            {
+              id: 'ch_s_2', title: 'فصل ۲: آسایش و رفاه در سایه شیمی', isExamActive: true,
+              subsections: [
+                { id: 'sub_s_1', title: 'الکتروشیمی و سلول‌های گالوانی', totalTests: 90, doneTests: 35, lastTestNumber: 69, markedTests: ['۱۸', '۴۱'], masteredTests: ['۱۰', '۲۴'] }
+              ]
+            }
+          ]
+        }
+      ],
+      catchupTopics: [
+        { id: 'cu_1', subject: 'hesaban', title: 'حسابان ۲ • فصل ۱: تابع (مضرب ۳)', donePct: 55, activeThisWeek: true },
+        { id: 'cu_2', subject: 'fizik', title: 'فیزیک ۳ • فصل ۱: حرکت بر خط راست', donePct: 35, activeThisWeek: true },
+        { id: 'cu_3', subject: 'shimi', title: 'شیمی ۳ • فصل ۱: مولکول‌ها در خدمت تندرستی', donePct: 15, activeThisWeek: false }
+      ],
+      generalBooks: buildWeightedGeneralBooks(),
+      activeGeneralBookId: 'gb_farsi',
+      weeklyPlan: {
+        saturday: [
+          {
+            id: 't_sat_1', subject: 'hesaban', title: 'حدهای نامتناهی و مجانب قائم',
+            bookId: 'bk_hesaban_1', chapterId: 'ch_h_3', subsectionId: 'sub_h_3',
+            testRange: 'تست ۱ تا ۴۵ فردها', multiplier: 'فقط فردها', targetTests: 23, targetMinutes: 90,
+            studyType: 'timed', rail: 'exam', isStarred: true,
+            completed: true, actualMinutes: 85, actualTests: 23, correct: 17, wrong: 3, blank: 3, percent: 70,
+            markedTests: ['۱۹', '۳۷'], syncedToBook: true
+          },
+          {
+            id: 't_sat_2', subject: 'fizik', title: 'قوانین نیوتن و نیروی اصطکاک',
+            bookId: 'bk_fizik_1', chapterId: 'ch_f_2', subsectionId: 'sub_f_1',
+            testRange: 'تست ۴۹ تا ۸۳ فردها', multiplier: 'فقط فردها', targetTests: 18, targetMinutes: 75,
+            studyType: 'timed', rail: 'exam', isStarred: true,
+            completed: false, actualMinutes: 0, actualTests: 0, correct: null, wrong: null, blank: null, percent: null,
+            markedTests: [], syncedToBook: false
+          },
+          {
+            id: 't_sat_3', subject: 'hesaban', title: 'توابع چندجمله‌ای و یکنوایی',
+            bookId: 'bk_hesaban_1', chapterId: 'ch_h_1', subsectionId: 'sub_h_1',
+            testRange: 'تست ۴۹ تا ۷۰ مضرب ۳', multiplier: 'مضرب ۳', targetTests: 8, targetMinutes: 60,
+            studyType: 'learn', rail: 'catchup', isStarred: false,
+            completed: false, actualMinutes: 0, actualTests: 0, correct: null, wrong: null, blank: null, percent: null,
+            markedTests: [], syncedToBook: false
+          }
+        ],
+        sunday: [
+          {
+            id: 't_sun_1', subject: 'hesaban', title: 'حد در بی‌نهایت و مجانب افقی',
+            bookId: 'bk_hesaban_1', chapterId: 'ch_h_3', subsectionId: 'sub_h_4',
+            testRange: 'تست ۳۷ تا ۶۰ زوج‌ها', multiplier: 'فقط زوج‌ها', targetTests: 12, targetMinutes: 75,
+            studyType: 'timed', rail: 'exam', isStarred: true,
+            completed: false, actualMinutes: 0, actualTests: 0, correct: null, wrong: null, blank: null, percent: null,
+            markedTests: [], syncedToBook: false
+          },
+          {
+            id: 't_sun_2', subject: 'shimi', title: 'الکتروشیمی و سلول‌های گالوانی',
+            bookId: 'bk_shimi_1', chapterId: 'ch_s_2', subsectionId: 'sub_s_1',
+            testRange: 'تست ۵۱ تا ۹۰ فردها', multiplier: 'فقط فردها', targetTests: 20, targetMinutes: 75,
+            studyType: 'learn', rail: 'exam', isStarred: true,
+            completed: false, actualMinutes: 0, actualTests: 0, correct: null, wrong: null, blank: null, percent: null,
+            markedTests: [], syncedToBook: false
+          }
+        ],
+        monday: [
+          {
+            id: 't_mon_1', subject: 'gosaste', title: 'هم‌نهشتی و ویژگی‌های آن',
+            bookId: 'bk_gosaste_1', chapterId: 'ch_g_1', subsectionId: 'sub_g_1',
+            testRange: 'تست ۳۱ تا ۶۹ فردها', multiplier: 'فقط فردها', targetTests: 20, targetMinutes: 75,
+            studyType: 'timed', rail: 'exam', isStarred: true,
+            completed: false, actualMinutes: 0, actualTests: 0, correct: null, wrong: null, blank: null, percent: null,
+            markedTests: [], syncedToBook: false
+          },
+          {
+            id: 't_mon_2', subject: 'hendese', title: 'وارون ماتریس و دستگاه معادلات',
+            bookId: 'bk_hendese_1', chapterId: 'ch_he_1', subsectionId: 'sub_he_1',
+            testRange: 'تست ۳۷ تا ۶۷ فردها', multiplier: 'فقط فردها', targetTests: 16, targetMinutes: 60,
+            studyType: 'review', rail: 'exam', isStarred: true,
+            completed: false, actualMinutes: 0, actualTests: 0, correct: null, wrong: null, blank: null, percent: null,
+            markedTests: [], syncedToBook: false
+          }
+        ],
+        tuesday: [
+          {
+            id: 't_tue_1', subject: 'fizik', title: 'کشش طناب و سطح شیب‌دار',
+            bookId: 'bk_fizik_1', chapterId: 'ch_f_2', subsectionId: 'sub_f_2',
+            testRange: 'تست ۳۳ تا ۷۱ فردها', multiplier: 'فقط فردها', targetTests: 20, targetMinutes: 90,
+            studyType: 'timed', rail: 'exam', isStarred: true,
+            completed: false, actualMinutes: 0, actualTests: 0, correct: null, wrong: null, blank: null, percent: null,
+            markedTests: [], syncedToBook: false
+          },
+          {
+            id: 't_tue_2', subject: 'fizik', title: 'نمودارهای حرکت و شتاب ثابت',
+            bookId: 'bk_fizik_1', chapterId: 'ch_f_1', subsectionId: 'sub_f_0',
+            testRange: 'تست ۴۸ تا ۷۸ مضرب ۳', multiplier: 'مضرب ۳', targetTests: 10, targetMinutes: 60,
+            studyType: 'learn', rail: 'catchup', isStarred: false,
+            completed: false, actualMinutes: 0, actualTests: 0, correct: null, wrong: null, blank: null, percent: null,
+            markedTests: [], syncedToBook: false
+          }
+        ],
+        wednesday: [
+          {
+            id: 't_wed_1', subject: 'shimi', title: 'مسائل سلول‌های گالوانی',
+            bookId: 'bk_shimi_1', chapterId: 'ch_s_2', subsectionId: 'sub_s_1',
+            testRange: 'تست ۲ تا ۴۰ زوج‌ها', multiplier: 'فقط زوج‌ها', targetTests: 20, targetMinutes: 75,
+            studyType: 'timed', rail: 'exam', isStarred: true,
+            completed: false, actualMinutes: 0, actualTests: 0, correct: null, wrong: null, blank: null, percent: null,
+            markedTests: [], syncedToBook: false
+          }
+        ],
+        thursday: [
+          {
+            id: 't_thu_1', subject: 'hesaban', title: 'تورق سریع فرمول‌ها و تست‌های نشان‌دار',
+            bookId: 'bk_hesaban_1', chapterId: 'ch_h_3', subsectionId: 'sub_h_3',
+            testRange: 'نشان‌دارها', multiplier: '', targetTests: 12, targetMinutes: 60,
+            studyType: 'review', rail: 'exam', isStarred: true,
+            completed: false, actualMinutes: 0, actualTests: 0, correct: null, wrong: null, blank: null, percent: null,
+            markedTests: [], syncedToBook: false
+          }
+        ],
+        friday: []
+      },
+      silentBacklog: [
+        {
+          id: 'sb_1', subject: 'gosaste', title: 'مرور سریع بخش‌پذیری',
+          bookId: 'bk_gosaste_1', chapterId: 'ch_g_1', subsectionId: 'sub_g_1',
+          testRange: 'تست ۲ تا ۲۰ زوج‌ها', multiplier: 'فقط زوج‌ها', targetTests: 10, targetMinutes: 45,
+          studyType: 'review', rail: 'catchup', isStarred: false, source: 'کم‌انرژی'
+        }
+      ],
+      exams: [
+        {
+          id: 'ex_2', title: 'آزمون ۱ آبان', date: '۱ آبان ۱۴۰۵', taraz: 6340,
+          subjects: {
+            hesaban: { actual: 62, target: 65 },
+            hendese: { actual: 54, target: 55 },
+            gosaste: { actual: 60, target: 60 },
+            fizik: { actual: 68, target: 65 },
+            shimi: { actual: 56, target: 60 }
+          }
+        },
+        {
+          id: 'ex_1', title: 'آزمون ۱۷ مهر', date: '۱۷ مهر ۱۴۰۵', taraz: 6080,
+          subjects: {
+            hesaban: { actual: 55, target: 60 },
+            hendese: { actual: 48, target: 50 },
+            gosaste: { actual: 52, target: 55 },
+            fizik: { actual: 62, target: 60 },
+            shimi: { actual: 50, target: 55 }
+          }
+        }
+      ],
+      checkins: [
+        {
+          id: 'ck_2', dateLabel: 'پنج‌شنبه ۱۴ آبان', mood: 4, wake: '07:15', sleep: '23:30',
+          studyMinutes: 315, testsSolved: 68, starredDone: 2, starredTotal: 2
+        },
+        {
+          id: 'ck_1', dateLabel: 'چهارشنبه ۱۳ آبان', mood: 3, wake: '07:30', sleep: '23:50',
+          studyMinutes: 260, testsSolved: 52, starredDone: 1, starredTotal: 2
+        }
+      ],
+      activeTimer: {
+        taskId: null, dayKey: null, customTitle: '', isRoutine: false,
+        modeMinutes: 75, running: false, startTs: null, accumulatedMs: 0
+      }
+    };
+
+    /* =========================================================================
+       ۴. وضعیت رابط کاربری و همگام‌سازی زنده Firebase Firestore
+       ========================================================================= */
+    function getTodayDayKey() {
+      const idx = (new Date().getDay() + 1) % 7;
+      return DAYS[idx].key;
+    }
+
+    let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let ui = {
+      theme: 'light',
+      isCounselor: false,
+      studentTab: 'today', // today | path | progress
+      selectedDay: getTodayDayKey(),
+      expandedGenBook: 'gb_farsi',
+      showMasteredArchive: false,
+      lowEnergy: false,
+      selectedExamId: 'ex_2',
+      checkinDraft: { mood: 4, wake: '07:15', sleep: '23:30' },
+      checkinSynced: false,
+      counselorTab: 'dashboard', // dashboard | builder | books | ai | settings
+      syncStatus: 'local',
+      lastSyncTime: '—',
+      aiRawJson: '',
+      aiSmartMerge: true,
+      aiPreview: null,
+      builder: {
+        day: 'saturday', subject: 'hesaban', bookId: 'bk_hesaban_1', chapterId: 'ch_h_3', subsectionId: 'sub_h_4',
+        startNum: 37, endNum: 60, multiplier: 'فقط فردها', targetTests: 12, targetMinutes: 60,
+        studyType: 'timed', rail: 'exam', isStarred: true
+      }
+    };
+
+    /* =========================================================================
+       موتور همگام‌سازی واقعی ابری (Supabase REST API + LocalStorage + Polling هوشمند ۱۵ ثانیه‌ای)
+       ========================================================================= */
+    let sbConfig = { url: DEFAULT_SUPABASE_URL, key: DEFAULT_SUPABASE_ANON_KEY };
+    let pollHandle = null;
+    let lastRemoteUpdatedAt = null;
+    let isPushing = false;
+
+    function normalizeSupabaseUrl(url) {
+      return String(url || '').trim().replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
+    }
+
+    function getSupabaseHeaders(extra = {}) {
+      const key = String(sbConfig.key || '').trim();
+      const headers = { 'apikey': key, ...extra };
+      /* کلیدهای جدید sb_publishable_ از نوع JWT نیستند و نباید در Authorization: Bearer ارسال شوند */
+      if (key.startsWith('eyJ')) {
+        headers['Authorization'] = `Bearer ${key}`;
+      }
+      return headers;
+    }
+
+    function loadLocalState() {
+      try {
+        const savedCfg = localStorage.getItem(SUPABASE_CONFIG_KEY);
+        if (savedCfg) {
+          const parsed = JSON.parse(savedCfg);
+          if (parsed.url && parsed.key) {
+            sbConfig = { url: normalizeSupabaseUrl(parsed.url), key: parsed.key.trim() };
+          }
+        }
+        const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (saved) {
+          state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(saved));
+        }
+      } catch (e) {
+        console.error('Local load error:', e);
+      }
+    }
+
+    function hasSupabase() {
+      return Boolean(normalizeSupabaseUrl(sbConfig.url) && sbConfig.key && sbConfig.key.trim());
+    }
+
+    function stampSyncTime() {
+      const now = new Date();
+      ui.lastSyncTime = `${toFa(String(now.getHours()).padStart(2, '0'))}:${toFa(String(now.getMinutes()).padStart(2, '0'))}`;
+    }
+
+    async function pullFromSupabase(silent = true) {
+      if (!hasSupabase() || isPushing) {
+        if (!hasSupabase()) {
+          ui.syncStatus = 'local';
+          updateSyncDot();
+        }
+        return;
+      }
+      try {
+        const baseUrl = normalizeSupabaseUrl(sbConfig.url);
+        const res = await fetch(`${baseUrl}/rest/v1/mivi_state?id=eq.main&select=payload,updated_at`, {
+          headers: getSupabaseHeaders()
+        });
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          throw new Error(`HTTP ${res.status}${errText ? ' — ' + errText.slice(0, 80) : ''}`);
+        }
+        const rows = await res.json();
+        ui.syncStatus = 'online';
+        stampSyncTime();
+        updateSyncDot();
+
+        if (rows && rows.length > 0 && rows[0].payload) {
+          const remoteTs = rows[0].updated_at || null;
+          /* جلوگیری از رندر اضافه و پریدن فوکوس تایپ در صورت عدم تغییر داده ابری */
+          if (!silent || remoteTs !== lastRemoteUpdatedAt) {
+            const runningLocalTimer = state.activeTimer && state.activeTimer.running
+              ? JSON.parse(JSON.stringify(state.activeTimer))
+              : null;
+            state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), rows[0].payload);
+            if (runningLocalTimer) state.activeTimer = runningLocalTimer;
+            lastRemoteUpdatedAt = remoteTs;
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
+            renderApp();
+          }
+          if (!silent) showToast('اطلاعات از ابر دریافت شد');
+        } else {
+          await pushToSupabase(true);
+          if (!silent) showToast('داده اولیه روی ابر ثبت شد');
+        }
+      } catch (e) {
+        console.error('Supabase pull error:', e);
+        ui.syncStatus = 'local';
+        updateSyncDot();
+        if (!silent) {
+          const hint = String(e.message || '').includes('404')
+            ? 'جدول mivi_state در SQL Editor ساخته نشده است'
+            : `خطا در اتصال (${e.message || 'بررسی اینترنت و کلید'})`;
+          showToast(hint);
+        }
+      }
+    }
+
+    async function pushToSupabase(silent = true) {
+      if (!hasSupabase()) return;
+      isPushing = true;
+      try {
+        const baseUrl = normalizeSupabaseUrl(sbConfig.url);
+        const nowIso = new Date().toISOString();
+        const res = await fetch(`${baseUrl}/rest/v1/mivi_state`, {
+          method: 'POST',
+          headers: getSupabaseHeaders({
+            'Content-Type': 'application/json',
+            'Prefer': 'resolution=merge-duplicates'
+          }),
+          body: JSON.stringify({
+            id: 'main',
+            payload: state,
+            updated_at: nowIso
+          })
+        });
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          throw new Error(`HTTP ${res.status}${errText ? ' — ' + errText.slice(0, 80) : ''}`);
+        }
+        lastRemoteUpdatedAt = nowIso;
+        ui.syncStatus = 'online';
+        stampSyncTime();
+        updateSyncDot();
+        if (!silent) showToast('اطلاعات با موفقیت روی ابر ذخیره شد');
+      } catch (e) {
+        console.error('Supabase push error:', e);
+        ui.syncStatus = 'local';
+        updateSyncDot();
+        if (!silent) showToast(`خطا در ارسال به ابر (${e.message || 'نامشخص'})`);
+      } finally {
+        isPushing = false;
+      }
+    }
+
+    function saveCloudState() {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      if (hasSupabase()) {
+        pushToSupabase(true);
+      }
+    }
+
+    async function initCloudSync() {
+      loadLocalState();
+      renderApp();
+      if (hasSupabase()) {
+        await pullFromSupabase(true);
+        clearInterval(pollHandle);
+        pollHandle = setInterval(() => pullFromSupabase(true), 15000);
+      } else {
+        ui.syncStatus = 'local';
+        updateSyncDot();
+      }
+    }
+
+    async function saveSupabaseConfig() {
+      const url = normalizeSupabaseUrl(document.getElementById('sbUrlInp')?.value || '');
+      const key = (document.getElementById('sbKeyInp')?.value || '').trim();
+      sbConfig = { url, key };
+      localStorage.setItem(SUPABASE_CONFIG_KEY, JSON.stringify(sbConfig));
+      if (!hasSupabase()) {
+        ui.syncStatus = 'local';
+        clearInterval(pollHandle);
+        updateSyncDot();
+        renderApp();
+        showToast('حالت ذخیره محلی فعال شد');
+        return;
+      }
+      await pullFromSupabase(false);
+      clearInterval(pollHandle);
+      pollHandle = setInterval(() => pullFromSupabase(true), 15000);
+      renderApp();
+    }
+
+    function updateSyncDot() {
+      const dot = document.getElementById('syncDot');
+      if (!dot) return;
+      dot.className = ui.syncStatus === 'online'
+        ? 'w-2 h-2 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15 shrink-0'
+        : 'w-2 h-2 rounded-full bg-sky-500 ring-4 ring-sky-500/15 shrink-0';
+    }
+
+    /* =========================================================================
+       ۵. توابع کمکی
+       ========================================================================= */
+    function toFa(val) {
+      if (val === null || val === undefined) return '';
+      const d = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(val).replace(/\d/g, x => d[x]);
+    }
+
+    function toEn(str) {
+      return String(str || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 2500);
+    }
+
+    function copyToClipboard(text, msg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(msg || 'کپی شد');
+      } catch (e) {
+        showToast('کپی انجام شد');
+      }
+    }
+
+    function getKonkurDaysLeft() {
+      const target = new Date('2027-07-02T08:00:00');
+      return Math.max(0, Math.ceil((target - new Date()) / (1000 * 60 * 60 * 24)));
+    }
+
+    function getActiveExam() {
+      return QALAMCHI_EXAMS.find(e => e.id === state.meta.activeExamId) || QALAMCHI_EXAMS[2];
+    }
+
+    function findBookName(bookId) {
+      return state.books.find(b => b.id === bookId)?.title || '';
+    }
+
+    function parseMarkedInput(str) {
+      return String(str || '').split(/[،,\s]+/).map(s => s.trim()).filter(Boolean).map(s => toFa(s));
+    }
+
+    function getAllActiveMarkedGroups() {
+      const groups = [];
+      state.books.forEach(bk => (bk.chapters || []).forEach(ch => (ch.subsections || []).forEach(sub => {
+        if (sub.markedTests && sub.markedTests.length > 0) {
+          groups.push({ bookId: bk.id, chapterId: ch.id, subId: sub.id, subject: bk.subject, isExamActive: ch.isExamActive, title: `${SUB_LABEL[bk.subject]} • ${sub.title}`, nums: sub.markedTests });
+        }
+      })));
+      return groups;
+    }
+
+    function getTotalMasteredCount() {
+      let c = 0;
+      state.books.forEach(bk => (bk.chapters || []).forEach(ch => (ch.subsections || []).forEach(sub => {
+        c += (sub.masteredTests || []).length;
+      })));
+      return c;
+    }
+
+    function calcRailRatio() {
+      let examMin = 0, catchupMin = 0;
+      Object.values(state.weeklyPlan).forEach(arr => {
+        (arr || []).forEach(t => {
+          const m = t.targetMinutes || 60;
+          if (t.rail === 'catchup') catchupMin += m;
+          else examMin += m;
+        });
+      });
+      const total = examMin + catchupMin || 1;
+      const examPct = Math.round((examMin / total) * 100);
+      return { examMin, catchupMin, examPct, catchupPct: 100 - examPct };
+    }
+
+    function getNextGeneralRoutine() {
+      const books = state.generalBooks || [];
+      const activeBook = books.find(b => b.id === state.activeGeneralBookId) || books[0];
+      if (!activeBook) return null;
+      const nextLesson = activeBook.lessons.find(l => !l.done);
+      if (nextLesson) return { book: activeBook, lesson: nextLesson };
+      for (const b of books) {
+        const l = b.lessons.find(x => !x.done);
+        if (l) return { book: b, lesson: l };
+      }
+      return { book: activeBook, lesson: null };
+    }
+
+    function estimateMinutes(subject, studyType, tests) {
+      if (!tests || tests <= 0) return 45;
+      let per90 = 20;
+      if (['hesaban', 'fizik', 'hendese'].includes(subject)) per90 = studyType === 'timed' ? 30 : 20;
+      else if (subject === 'gosaste') per90 = studyType === 'timed' ? 35 : 25;
+      else if (subject === 'shimi') per90 = studyType === 'timed' ? 45 : 38;
+      else per90 = 30;
+      const raw = Math.round((tests / per90) * 90);
+      return Math.max(30, Math.min(120, Math.round(raw / 5) * 5));
+    }
+
+    function calcTestsCount(start, end, mult) {
+      const span = Math.max(1, (parseInt(end) || 1) - (parseInt(start) || 1) + 1);
+      if (mult === 'فقط فردها' || mult === 'فقط زوج‌ها') return Math.max(1, Math.ceil(span / 2));
+      if (mult === 'مضرب ۳') return Math.max(1, Math.ceil(span / 3));
+      return span;
+    }
+
+    /* =========================================================================
+       ۶. موتور تایمر دقیق مبتنی بر Date.now() (بدون صدای باران)
+       ========================================================================= */
+    let timerTickHandle = null;
+
+    function getTimerElapsedMs() {
+      const t = state.activeTimer;
+      if (!t) return 0;
+      return t.accumulatedMs + (t.running && t.startTs ? (Date.now() - t.startTs) : 0);
+    }
+
+    function formatClock(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function startTimerTicker() {
+      clearInterval(timerTickHandle);
+      timerTickHandle = setInterval(updateTimerDisplays, 500);
+    }
+
+    function updateTimerDisplays() {
+      const t = state.activeTimer;
+      const bar = document.getElementById('floatingTimerBar');
+      if (!t || (!t.taskId && !t.isRoutine) || ui.isCounselor) {
+        if (bar) { bar.classList.add('hidden'); bar.classList.remove('flex'); }
+        return;
+      }
+      const elapsedSec = Math.floor(getTimerElapsedMs() / 1000);
+      const displaySec = t.modeMinutes === 0 ? elapsedSec : Math.max(0, t.modeMinutes * 60 - elapsedSec);
+      const clockText = formatClock(displaySec);
+
+      if (t.running || t.accumulatedMs > 0) {
+        let title = t.customTitle || 'تایمر مطالعه';
+        if (t.taskId) {
+          const task = (state.weeklyPlan[t.dayKey] || []).find(x => x.id === t.taskId);
+          if (task) title = `${SUB_LABEL[task.subject]} • ${task.title}`;
+        }
+        document.getElementById('floatTimerIcon').innerHTML = ICONS.clock;
+        document.getElementById('floatTimerTitle').textContent = title;
+        document.getElementById('floatTimerClock').textContent = clockText;
+        bar.classList.remove('hidden');
+        bar.classList.add('flex');
+      } else {
+        bar.classList.add('hidden');
+        bar.classList.remove('flex');
+      }
+
+      const sheetClock = document.getElementById('tmDisplay');
+      if (sheetClock) sheetClock.textContent = clockText;
+      const runBtn = document.getElementById('tmRunBtn');
+      if (runBtn) runBtn.innerHTML = t.running ? `${ICONS.pause}<span>توقف موقت</span>` : `${ICONS.play}<span>شروع تمرکز</span>`;
+
+      if (t.running && t.modeMinutes > 0 && displaySec === 0) {
+        t.accumulatedMs = t.modeMinutes * 60 * 1000;
+        t.running = false;
+        t.startTs = null;
+        saveCloudState();
+        showToast('زمان پارت مطالعه کامل شد');
+      }
+    }
+
+    function openTimerForTask(taskId, ev) {
+      if (ev) ev.stopPropagation();
+      const task = (state.weeklyPlan[ui.selectedDay] || []).find(x => x.id === taskId);
+      if (!task) return;
+      if (state.activeTimer.taskId !== taskId) {
+        const preset = [45, 60, 75, 90].includes(task.targetMinutes) ? task.targetMinutes : 75;
+        state.activeTimer = { taskId, dayKey: ui.selectedDay, customTitle: '', isRoutine: false, modeMinutes: preset, running: false, startTs: null, accumulatedMs: 0 };
+      }
+      openTimerSheet();
+    }
+
+    function startRoutineTimer() {
+      const next = getNextGeneralRoutine();
+      const label = next && next.lesson ? `${next.book.title} • ${next.lesson.title}` : 'روتین عمومی ۴۵ دقیقه‌ای';
+      state.activeTimer = { taskId: null, dayKey: null, customTitle: label, isRoutine: true, modeMinutes: 45, running: true, startTs: Date.now(), accumulatedMs: 0 };
+      saveCloudState();
+      openTimerSheet();
+    }
+
+    function openTimerSheet() {
+      const t = state.activeTimer;
+      let subKey = 'omoomi', title = t.customTitle || 'روتین عمومی';
+      if (t.taskId) {
+        const task = (state.weeklyPlan[t.dayKey] || []).find(x => x.id === t.taskId);
+        if (task) { subKey = task.subject; title = task.title; }
+      }
+
+      openSheet(`
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+              ${ICONS[subKey] || ICONS.omoomi}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-extrabold text-blue-600 dark:text-blue-400">${SUB_LABEL[subKey]}</div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${title}</h3>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-5 gap-1.5">
+            ${[45, 60, 75, 90, 0].map(m => `
+              <button onclick="setTimerPreset(${m})" class="py-2 rounded-xl text-[11px] font-bold border transition ${t.modeMinutes === m ? 'bg-blue-600 text-white border-blue-600' : 'bg-[#F4F8FC] dark:bg-[#0B1120] text-slate-600 dark:text-slate-300 border-[#E2ECF7] dark:border-[#1E2E4A]'}">
+                ${m === 0 ? 'آزاد' : toFa(m) + ' د'}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="py-6 text-center rounded-3xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A]">
+            <div id="tmDisplay" class="text-5xl font-extrabold text-blue-600 dark:text-blue-400 tabular" dir="ltr">00:00</div>
+            <p class="text-[11px] text-slate-500 mt-2">زمان دقیق حتی با قفل شدن صفحه گوشی حفظ می‌شود</p>
+          </div>
+
+          <div class="flex gap-2">
+            <button id="tmRunBtn" onclick="toggleTimerRun()" class="flex-1 py-3 rounded-2xl btn-ocean text-xs font-bold inline-flex items-center justify-center gap-1.5"></button>
+            <button onclick="resetTimerClock()" class="px-4 py-3 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-slate-500 flex items-center justify-center">
+              ${ICONS.reset}
+            </button>
+          </div>
+
+          <button onclick="saveTimerToTask()" class="w-full py-3 rounded-2xl bg-[#EFF6FF] dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 text-xs font-extrabold">
+            ذخیره زمان و بستن تایمر
+          </button>
+        </div>
+      `);
+      updateTimerDisplays();
+    }
+
+    function setTimerPreset(m) {
+      state.activeTimer.modeMinutes = m;
+      state.activeTimer.running = false;
+      state.activeTimer.startTs = null;
+      state.activeTimer.accumulatedMs = 0;
+      saveCloudState();
+      openTimerSheet();
+    }
+
+    function toggleTimerRun() {
+      const t = state.activeTimer;
+      if (t.running) {
+        t.accumulatedMs += (Date.now() - t.startTs);
+        t.running = false;
+        t.startTs = null;
+      } else {
+        t.running = true;
+        t.startTs = Date.now();
+      }
+      saveCloudState();
+      updateTimerDisplays();
+    }
+
+    function resetTimerClock() {
+      state.activeTimer.running = false;
+      state.activeTimer.startTs = null;
+      state.activeTimer.accumulatedMs = 0;
+      saveCloudState();
+      updateTimerDisplays();
+    }
+
+    function saveTimerToTask() {
+      const t = state.activeTimer;
+      const elapsedMin = Math.max(1, Math.round(getTimerElapsedMs() / 60000));
+      if (t.taskId) {
+        const task = (state.weeklyPlan[t.dayKey] || []).find(x => x.id === t.taskId);
+        if (task && getTimerElapsedMs() > 10000) task.actualMinutes = (task.actualMinutes || 0) + elapsedMin;
+      }
+      state.activeTimer = { taskId: null, dayKey: null, customTitle: '', isRoutine: false, modeMinutes: 75, running: false, startTs: null, accumulatedMs: 0 };
+      saveCloudState();
+      closeSheet();
+      renderApp();
+      showToast(`${toFa(elapsedMin)} دقیقه ذخیره شد`);
+    }
+
+    /* =========================================================================
+       ۷. ورود مخفی مشاور (۵ ضربه سریع روی «مسیر میوی» یا #counselor)
+       ========================================================================= */
+    let secretTaps = 0, secretTimer = null;
+    function handleSecretTap() {
+      if (ui.isCounselor) return;
+      secretTaps++;
+      clearTimeout(secretTimer);
+      secretTimer = setTimeout(() => { secretTaps = 0; }, 1600);
+      if (secretTaps >= 5) { secretTaps = 0; openPinSheet(); }
+    }
+
+    function openPinSheet() {
+      openSheet(`
+        <div class="text-center space-y-4 py-2">
+          <div class="w-12 h-12 rounded-2xl bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto">${ICONS.lock}</div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">پنل مشاور</h3>
+            <p class="text-xs text-slate-500 mt-1">رمز ورود را وارد کنید</p>
+          </div>
+          <input id="pinField" type="password" inputmode="numeric" maxlength="8" placeholder="رمز ورود" class="w-full px-4 py-3 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-center text-lg tracking-widest font-bold focus:outline-none focus:border-blue-500" />
+          <div class="flex gap-2">
+            <button onclick="verifyPin()" class="flex-1 py-3 rounded-2xl btn-ocean text-xs font-bold">ورود</button>
+            <button onclick="closeSheet()" class="px-5 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold">انصراف</button>
+          </div>
+        </div>
+      `);
+      setTimeout(() => document.getElementById('pinField')?.focus(), 100);
+    }
+
+    function verifyPin() {
+      const v = (document.getElementById('pinField')?.value || '').trim();
+      if (v === (state.counselorPin || '1406')) {
+        ui.isCounselor = true;
+        syncBuilderDropdowns();
+        closeSheet();
+        renderApp();
+        showToast('خوش آمدی به پنل مشاور');
+      } else {
+        showToast('رمز وارد شده صحیح نیست');
+      }
+    }
+
+    function exitCounselorMode() {
+      ui.isCounselor = false;
+      if (window.location.hash === '#counselor') history.replaceState(null, '', window.location.pathname);
+      renderApp();
+    }
+
+    /* =========================================================================
+       ۸. Bottom Sheet و تم شب/روز
+       ========================================================================= */
+    function openSheet(html) {
+      document.getElementById('sheetBody').innerHTML = html;
+      const bd = document.getElementById('sheetBackdrop');
+      bd.classList.remove('hidden');
+      bd.classList.add('flex');
+    }
+
+    function closeSheet(ev) {
+      if (ev && ev.target !== document.getElementById('sheetBackdrop')) return;
+      const bd = document.getElementById('sheetBackdrop');
+      bd.classList.add('hidden');
+      bd.classList.remove('flex');
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      const slot = document.getElementById('themeIconSlot');
+      if (ui.theme === 'dark') { html.classList.add('dark'); slot.innerHTML = ICONS.sun; }
+      else { html.classList.remove('dark'); slot.innerHTML = ICONS.moon; }
+    }
+
+    function toggleTheme() { ui.theme = ui.theme === 'dark' ? 'light' : 'dark'; applyTheme(); }
+
+    /* =========================================================================
+       ۹. رندر اصلی و ناوبری ۳ تب خلوت میوی
+       ========================================================================= */
+    const NAV_TABS = [
+      { id: 'today', label: 'امروز', icon: ICONS.navToday },
+      { id: 'path', label: 'مسیر من', icon: ICONS.navPath },
+      { id: 'progress', label: 'پیشرفت من', icon: ICONS.navProgress }
+    ];
+
+    function setStudentTab(tab) { ui.studentTab = tab; renderApp(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+    function renderApp() {
+      applyTheme();
+      updateSyncDot();
+      document.getElementById('brandIconSlot').innerHTML = ICONS.compass;
+      document.getElementById('exitIconSlot').innerHTML = ICONS.logout;
+
+      const shell = document.getElementById('appShell');
+      const exitBtn = document.getElementById('exitCounselorBtn');
+      const bottomNav = document.getElementById('bottomNav');
+      const main = document.getElementById('mainContent');
+
+      if (ui.isCounselor) {
+        shell.classList.add('counselor-wide');
+        document.getElementById('headerTitle').textContent = 'پنل مشاور';
+        document.getElementById('headerSub').textContent = ui.syncStatus === 'online'
+          ? `متصل به ابر Supabase • آخرین همگام‌سازی ${ui.lastSyncTime}`
+          : 'ذخیره محلی آفلاین (برای آنلاین‌سازی به تب آخر برو)';
+        exitBtn.classList.remove('hidden'); exitBtn.classList.add('inline-flex');
+        bottomNav.classList.add('hidden');
+        main.innerHTML = renderCounselorPanel();
+        updateTimerDisplays();
+        return;
+      }
+
+      shell.classList.remove('counselor-wide');
+      const activeEx = getActiveExam();
+      const phaseLabel = state.meta.weekPhase === 'week1' ? 'هفته اول آموزش' : 'هفته دوم تثبیت';
+      document.getElementById('headerTitle').textContent = 'مسیر میوی';
+      document.getElementById('headerSub').textContent = `${toFa(getKonkurDaysLeft())} روز تا کنکور • ${activeEx.title} (${phaseLabel})`;
+      exitBtn.classList.add('hidden'); exitBtn.classList.remove('inline-flex');
+      bottomNav.classList.remove('hidden');
+
+      bottomNav.innerHTML = NAV_TABS.map(t => {
+        const active = ui.studentTab === t.id;
+        return `
+          <button onclick="setStudentTab('${t.id}')" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition-all ${active ? 'bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-600 dark:text-blue-400' : 'text-slate-400 dark:text-slate-500'}">
+            <span class="mb-0.5">${t.icon}</span>
+            <span class="text-[11px] ${active ? 'font-extrabold' : 'font-medium'}">${t.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      if (ui.studentTab === 'today') main.innerHTML = renderTodayTab();
+      else if (ui.studentTab === 'path') main.innerHTML = renderPathTab();
+      else main.innerHTML = renderProgressTab();
+
+      updateTimerDisplays();
+    }
+
+    /* =========================================================================
+       ۱۰. تب ۱ میوی: «امروز» (نوار ۷ روزه + حالت پنج‌شنبه/جمعه + قدم بعدی + تیک ۲ ثانیه‌ای)
+       ========================================================================= */
+    function selectDay(dayKey) { ui.selectedDay = dayKey; renderApp(); }
+
+    function toggleLowEnergy() {
+      ui.lowEnergy = !ui.lowEnergy;
+      if (ui.lowEnergy) {
+        const allTasks = state.weeklyPlan[ui.selectedDay] || [];
+        const nonPriority = allTasks.filter(t => !t.isStarred && !t.completed);
+        let moved = 0;
+        nonPriority.forEach(t => {
+          if (!state.silentBacklog.some(b => b.id === t.id)) {
+            state.silentBacklog.unshift({ ...t, source: `کم‌انرژی (${DAY_LABEL[ui.selectedDay]})` });
+            moved++;
+          }
+        });
+        saveCloudState();
+        if (moved > 0) showToast('کارهای فرعی با آرامش به صندوق مشاور منتقل شدند');
+      }
+      renderApp();
+    }
+
+    function renderTodayTab() {
+      const commits = state.fixedCommitments[ui.selectedDay] || [];
+      const isExamWeek = state.meta.weekPhase === 'week2';
+      const isSpecialThursday = isExamWeek && ui.selectedDay === 'thursday';
+      const isSpecialFriday = isExamWeek && ui.selectedDay === 'friday';
+      const activeEx = getActiveExam();
+
+      const allTasks = state.weeklyPlan[ui.selectedDay] || [];
+      const tasks = ui.lowEnergy ? allTasks.filter(t => t.isStarred) : allTasks;
+      const nextTask = tasks.find(t => !t.completed);
+      const routine = getNextGeneralRoutine();
+
+      const examMarkedChips = getAllActiveMarkedGroups().filter(g => g.isExamActive).flatMap(g =>
+        g.nums.map(n => ({ ...g, num: n }))
+      ).slice(0, 8);
+
+      return `
+        <div class="space-y-4">
+          <!-- نوار افقی ۷ روز هفته -->
+          <div class="grid grid-cols-7 gap-1 bg-white dark:bg-[#111B2E] p-1.5 rounded-2xl border border-[#E2ECF7] dark:border-[#1E2E4A]">
+            ${DAYS.map(d => {
+              const isSel = ui.selectedDay === d.key;
+              const count = (state.weeklyPlan[d.key] || []).length;
+              return `
+                <button onclick="selectDay('${d.key}')" class="py-2 rounded-xl flex flex-col items-center gap-1 transition ${isSel ? 'btn-ocean' : 'text-slate-500 dark:text-slate-400'}">
+                  <span class="text-[11px] font-extrabold">${d.short}</span>
+                  <span class="w-1.5 h-1.5 rounded-full ${count > 0 ? (isSel ? 'bg-white' : 'bg-blue-400') : 'bg-transparent'}"></span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- ساعات ثابت مدرسه و کلاس روز انتخابی -->
+          ${commits.length ? `
+            <div class="flex flex-wrap items-center gap-1.5 px-1">
+              <span class="text-[10px] font-bold text-slate-400">ساعات ثابت ${DAY_LABEL[ui.selectedDay]}:</span>
+              ${commits.map(c => `<span class="px-2.5 py-1 rounded-xl bg-white dark:bg-[#111B2E] border border-[#E2ECF7] dark:border-[#1E2E4A] text-[10px] font-semibold text-slate-600 dark:text-slate-300">${c}</span>`).join('')}
+            </div>
+          ` : ''}
+
+          <!-- حالت ویژه جمعه آزمون (هفته دوم) -->
+          ${isSpecialFriday ? `
+            <div class="hero-blue rounded-[26px] p-5 text-white space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold">
+                  ${ICONS.award}<span>جمعه آزمون و بازیابی انرژی</span>
+                </span>
+                <span class="text-xs font-bold text-blue-100">${activeEx.title}</span>
+              </div>
+              <div class="space-y-1">
+                <h2 class="text-base font-extrabold">خسته نباشی میوی جان</h2>
+                <p class="text-xs text-blue-100 leading-relaxed">امروز روز برنامه سنگین نیست؛ بعد از آزمون کمی استراحت کن و هر وقت آماده بودی کارنامه‌ات را ثبت کن.</p>
+              </div>
+              <button onclick="openNewExamSheet()" class="w-full py-3 rounded-2xl bg-white text-blue-700 font-extrabold text-xs inline-flex items-center justify-center gap-2 shadow-md">
+                ${ICONS.plus}<span>ثبت کارنامه آزمون امروز</span>
+              </button>
+            </div>
+          ` : `
+            <!-- بنر هوشمند پنج‌شنبه تورق و آزمون مشابه (هفته دوم) -->
+            ${isSpecialThursday ? `
+              <div class="surface-card p-4 bg-[#EFF6FF]/70 dark:bg-[#111B2E] border-blue-200 dark:border-blue-900 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-blue-700 dark:text-blue-400">حالت پنج‌شنبه تورق و آزمون مشابه</span>
+                  <span class="text-[10px] font-bold text-slate-500">${activeEx.title}</span>
+                </div>
+                <div class="p-3 rounded-2xl bg-white dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] flex items-center justify-between">
+                  <div>
+                    <div class="text-xs font-extrabold text-slate-800 dark:text-slate-100">آزمون مشابه پارسال قلم‌چی</div>
+                    <div class="text-[10px] text-slate-500 mt-0.5">شبیه‌سازی آرام پیش از آزمون فردا</div>
+                  </div>
+                  <span class="text-blue-600 dark:text-blue-400">${ICONS.clock}</span>
+                </div>
+                ${examMarkedChips.length ? `
+                  <div class="space-y-1.5">
+                    <div class="text-[11px] font-bold text-slate-600 dark:text-slate-300">مرور سریع نشان‌دارهای این آزمون:</div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${examMarkedChips.map(c => `
+                        <button onclick="masterMarkedTest('${c.bookId}','${c.chapterId}','${c.subId}','${c.num}')" class="px-2.5 py-1 rounded-xl bg-white dark:bg-[#0B1120] border border-blue-200 dark:border-blue-800 text-[11px] font-bold text-blue-700 dark:text-blue-300 tabular">
+                          ${SUB_LABEL[c.subject]} ${c.num}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            ` : ''}
+
+            <!-- کارت برجسته «قدم بعدی تو» -->
+            ${nextTask ? `
+              <div class="hero-blue rounded-[26px] p-5 text-white space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold">
+                    ${ICONS.sparkle}<span>قدم بعدی تو</span>
+                  </span>
+                  <span class="text-xs font-bold text-blue-100 tabular">${toFa(nextTask.targetMinutes)} دقیقه</span>
+                </div>
+                <div>
+                  <div class="text-xs text-blue-100 font-semibold">${SUB_LABEL[nextTask.subject]}</div>
+                  <h2 class="text-base font-extrabold mt-0.5 leading-snug">${nextTask.title}</h2>
+                  ${nextTask.testRange ? `<div class="text-xs text-blue-100/95 mt-1 tabular">${findBookName(nextTask.bookId)} • ${nextTask.testRange}</div>` : ''}
+                </div>
+                <button onclick="openTimerForTask('${nextTask.id}', event)" class="w-full py-3 rounded-2xl bg-white text-blue-700 font-extrabold text-xs inline-flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition">
+                  ${ICONS.play}<span>شروع تمرکز</span>
+                </button>
+              </div>
+            ` : `
+              <div class="hero-blue rounded-[26px] p-5 text-white text-center space-y-1.5">
+                <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center mx-auto">${ICONS.check}</div>
+                <div class="text-sm font-extrabold">همه پارت‌های ${DAY_LABEL[ui.selectedDay]} کامل شد</div>
+                <p class="text-xs text-blue-100">خسته نباشی میوی؛ حالا وقت استراحت آرام است</p>
+              </div>
+            `}
+
+            <!-- هدر لیست + دکمه «امروز کم‌انرژیم» -->
+            <div class="flex items-center justify-between px-0.5">
+              <span class="text-xs font-extrabold text-slate-700 dark:text-slate-200">
+                ${ui.lowEnergy ? 'فقط اولویت‌های حتمی' : `برنامه ${DAY_LABEL[ui.selectedDay]}`}
+              </span>
+              <button onclick="toggleLowEnergy()" class="px-3 py-1.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 transition border ${ui.lowEnergy ? 'bg-blue-600 text-white border-blue-600' : 'bg-white dark:bg-[#111B2E] text-slate-600 dark:text-slate-300 border-[#E2ECF7] dark:border-[#1E2E4A]'}">
+                ${ICONS.battery}<span>امروز کم‌انرژیم</span>
+              </button>
+            </div>
+
+            ${ui.lowEnergy ? `
+              <div class="px-3.5 py-2.5 rounded-2xl bg-[#EFF6FF] dark:bg-blue-950/50 text-[11px] font-semibold text-blue-700 dark:text-blue-300">
+                کارهای فرعی با آرامش به صندوق مشاور منتقل شدند؛ امروز فقط روی همین اولویت‌ها تمرکز کن.
+              </div>
+            ` : ''}
+
+            <!-- لیست کارت‌های مطالعه (قانون سه‌تایی + تیک ۲ ثانیه‌ای) -->
+            <div class="space-y-2.5">
+              ${tasks.map(t => `
+                <div class="surface-card p-3.5 transition ${t.completed ? 'opacity-70' : ''}">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                      ${ICONS[t.subject] || ICONS.omoomi}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        ${t.isStarred ? `<span class="text-blue-600 dark:text-blue-400 shrink-0">${ICONS.star}</span>` : ''}
+                        <span class="text-xs font-extrabold text-slate-900 dark:text-white truncate ${t.completed ? 'line-through text-slate-400' : ''}">${t.title}</span>
+                        <span class="px-2 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 text-[10px] font-bold shrink-0">${STUDY_TYPES[t.studyType] || 'آموزشی'}</span>
+                      </div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate tabular">
+                        ${SUB_LABEL[t.subject]}${t.testRange ? ` • ${t.testRange}` : ''} • ${toFa(t.completed ? (t.actualMinutes || t.targetMinutes) : t.targetMinutes)} د
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button onclick="openTimerForTask('${t.id}', event)" aria-label="تایمر" class="w-8 h-8 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 flex items-center justify-center">${ICONS.play}</button>
+                      <button onclick="quickToggleTask('${t.id}', event)" aria-label="تیک انجام" class="w-7 h-7 rounded-full border-2 flex items-center justify-center transition ${t.completed ? 'bg-blue-600 border-blue-600 text-white' : 'border-blue-200 dark:border-slate-600'}">
+                        ${t.completed ? ICONS.check : ''}
+                      </button>
+                    </div>
+                  </div>
+
+                  ${t.completed ? `
+                    <div class="mt-2 pt-2 border-t border-[#F1F5FA] dark:border-[#1E2E4A]/60 flex items-center justify-between text-[11px]">
+                      <span class="text-slate-400 tabular">
+                        ${t.percent !== null ? `درصد: ${toFa(t.percent)}٪` : (t.markedTests && t.markedTests.length ? `نشان‌دار: ${t.markedTests.join('، ')}` : 'ثبت اختیاری جزئیات')}
+                      </span>
+                      <button onclick="openOptionalDetailsSheet('${t.id}')" class="text-blue-600 dark:text-blue-400 font-bold">
+                        ثبت اختیاری درصد یا تست نشان‌دار
+                      </button>
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- کارت روتین عمومی ۴۵ دقیقه‌ای (زیرپارت‌های وزنی واقعی) -->
+            <div class="surface-card p-3.5 border-dashed border-blue-300 dark:border-blue-800/80 bg-[#EFF6FF]/50 dark:bg-[#111B2E]">
+              <div class="flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-9 h-9 rounded-2xl bg-blue-600 text-white flex items-center justify-center shrink-0">${ICONS.omoomi}</div>
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-bold text-blue-600 dark:text-blue-400">روتین عمومی امروز • ۴۵ دقیقه</div>
+                    <div class="text-xs font-extrabold text-slate-900 dark:text-white truncate mt-0.5">
+                      ${routine && routine.lesson ? `${routine.book.title} • ${routine.lesson.title}` : 'تمام ۶ کتاب عمومی کامل شد'}
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button onclick="startRoutineTimer()" title="تایمر ۴۵ دقیقه" class="w-8 h-8 rounded-xl bg-white dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-blue-600 flex items-center justify-center">${ICONS.play}</button>
+                  <button onclick="openPickGeneralBookSheet()" title="تغییر کتاب" class="w-8 h-8 rounded-xl bg-white dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-slate-500 flex items-center justify-center">${ICONS.swap}</button>
+                  ${routine && routine.lesson ? `
+                    <button onclick="completeRoutineLesson('${routine.book.id}','${routine.lesson.id}')" class="px-3 py-2 rounded-xl btn-ocean text-[11px] font-bold">تیک</button>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          `}
+
+          <!-- چک‌این شبانه ۲لمسی (بدون دکمه کپی متن) -->
+          <div class="surface-card p-4 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">چک‌این شبانه</h3>
+              <span class="text-[11px] text-slate-400">۲ لمس سریع</span>
+            </div>
+
+            <div class="grid grid-cols-5 gap-1.5">
+              ${MOOD_META.map(m => `
+                <button onclick="setDraftField('mood', ${m.val})" class="py-2 rounded-2xl flex flex-col items-center gap-1 transition ${ui.checkinDraft.mood === m.val ? 'btn-ocean' : 'bg-[#F4F8FC] dark:bg-[#0B1120] text-slate-500'}">
+                  ${m.icon}<span class="text-[9px] font-bold">${m.label}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-400 mb-1">از تست شماره</label>
+                <input type="number" min="1" value="${b.startNum}" onchange="onBuilderChange('startNum', parseInt(this.value) || 1)" class="w-full px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold text-center tabular" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-400 mb-1">تا تست شماره</label>
+                <input type="number" min="1" value="${b.endNum}" onchange="onBuilderChange('endNum', parseInt(this.value) || 1)" class="w-full px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold text-center tabular" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <select onchange="onBuilderChange('multiplier', this.value)" class="px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold">
+                ${MULTIPLIERS.map(m => `<option value="${m}" ${b.multiplier === m ? 'selected' : ''}>${m}</option>`).join('')}
+              </select>
+              <select onchange="onBuilderChange('studyType', this.value)" class="px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold">
+                ${Object.entries(STUDY_TYPES).map(([k, v]) => `<option value="${k}" ${b.studyType === k ? 'selected' : ''}>${v}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-400 mb-1">تعداد تست هدف (خودکار)</label>
+                <input type="number" min="0" value="${b.targetTests}" onchange="onBuilderChange('targetTests', parseInt(this.value) || 0)" class="w-full px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold text-center tabular" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-400 mb-1">زمان هدف به دقیقه</label>
+                <input type="number" min="15" step="5" value="${b.targetMinutes}" onchange="onBuilderChange('targetMinutes', parseInt(this.value) || 45)" class="w-full px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold text-center tabular" />
+              </div>
+            </div>
+
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] cursor-pointer">
+              <input type="checkbox" ${b.isStarred ? 'checked' : ''} onchange="onBuilderChange('isStarred', this.checked)" class="w-4 h-4 accent-blue-600 rounded" />
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-200">اولویت حتمی روز (نمایش در حالت کم‌انرژی)</span>
+            </label>
+
+            <button onclick="publishBuilderTask()" class="w-full py-3 rounded-2xl btn-ocean text-xs font-bold inline-flex items-center justify-center gap-1.5">
+              ${ICONS.plus}<span>افزودن به برنامه ${DAY_LABEL[b.day]}</span>
+            </button>
+          </div>
+
+          <!-- ستون چپ: لیست پارت‌های روز انتخابی + ساعات ثابت مدرسه و کلاس -->
+          <div class="space-y-4">
+            <div class="surface-card p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">پارت‌های ثبت‌شده برای ${DAY_LABEL[b.day]} (${toFa(dayTasks.length)})</h3>
+              </div>
+              ${dayTasks.length === 0 ? `<p class="text-xs text-slate-400 text-center py-4">هنوز پارتی برای ${DAY_LABEL[b.day]} ثبت نشده است</p>` : dayTasks.map(t => `
+                <div class="p-3 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">${SUB_LABEL[t.subject]} • ${t.title}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[9px] font-bold shrink-0 ${t.rail === 'catchup' ? 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300' : 'bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-400'}">${t.rail === 'catchup' ? 'جبران' : 'آزمون'}</span>
+                    </div>
+                    <div class="text-[10px] text-slate-500 mt-0.5 tabular">
+                      ${t.testRange ? t.testRange + ' • ' : ''}${toFa(t.targetMinutes)} دقیقه${t.isStarred ? ' • اولویت حتمی' : ''}
+                    </div>
+                  </div>
+                  <button onclick="deleteTask('${b.day}','${t.id}')" aria-label="حذف پارت" class="w-8 h-8 rounded-xl bg-white dark:bg-[#111B2E] border border-[#E2ECF7] dark:border-[#1E2E4A] text-slate-400 hover:text-blue-600 flex items-center justify-center shrink-0">
+                    ${ICONS.trash}
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="surface-card p-4 space-y-3">
+              <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">ساعات ثابت مدرسه و کلاس (${DAY_LABEL[b.day]})</h3>
+              <div class="flex flex-wrap gap-1.5">
+                ${commits.length === 0 ? `<span class="text-[11px] text-slate-400">ساعت ثابتی ثبت نشده است</span>` : commits.map((c, idx) => `
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+                    <span>${c}</span>
+                    <button onclick="removeCommitment('${b.day}', ${idx})" class="text-slate-400 hover:text-blue-600">${ICONS.x}</button>
+                  </span>
+                `).join('')}
+              </div>
+              <div class="flex gap-2">
+                <input id="newCommitInp" type="text" placeholder="مثلاً کلاس فیزیک ۱۷:۰۰ تا ۱۸:۳۰" class="flex-1 px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs" />
+                <button onclick="addCommitment('${b.day}')" class="px-3.5 py-2 rounded-xl btn-ocean text-xs font-bold shrink-0">افزودن</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function publishBuilderTask() {
+      const b = ui.builder;
+      const sub = state.books.find(x => x.id === b.bookId)?.chapters.find(c => c.id === b.chapterId)?.subsections.find(s => s.id === b.subsectionId);
+      if (!state.weeklyPlan[b.day]) state.weeklyPlan[b.day] = [];
+      state.weeklyPlan[b.day].push({
+        id: 't_' + Date.now(), subject: b.subject,
+        title: sub ? sub.title : `مطالعه ${SUB_LABEL[b.subject]}`,
+        bookId: b.bookId, chapterId: b.chapterId, subsectionId: b.subsectionId,
+        testRange: b.bookId ? `تست ${toFa(b.startNum)} تا ${toFa(b.endNum)}` : '',
+        multiplier: b.bookId ? b.multiplier : '',
+        targetTests: b.targetTests, targetMinutes: b.targetMinutes,
+        studyType: b.studyType, rail: b.rail, isStarred: b.isStarred,
+        completed: false, actualMinutes: 0, actualTests: 0, correct: null, wrong: null, blank: null, percent: null,
+        markedTests: [], syncedToBook: false
+      });
+      saveCloudState();
+      renderApp();
+      showToast('پارت جدید منتشر شد');
+    }
+
+    function deleteTask(dayKey, taskId) {
+      state.weeklyPlan[dayKey] = (state.weeklyPlan[dayKey] || []).filter(t => t.id !== taskId);
+      saveCloudState();
+      renderApp();
+    }
+
+    function addCommitment(dayKey) {
+      const v = (document.getElementById('newCommitInp')?.value || '').trim();
+      if (!v) return;
+      if (!state.fixedCommitments[dayKey]) state.fixedCommitments[dayKey] = [];
+      state.fixedCommitments[dayKey].push(v);
+      saveCloudState();
+      renderApp();
+    }
+
+    function removeCommitment(dayKey, idx) { state.fixedCommitments[dayKey].splice(idx, 1); saveCloudState(); renderApp(); }
+
+    /* ۳. کتابخانه ۳لایه و مسیر رسیدن به قطار */
+    function renderCounselorBooks() {
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="surface-card p-4 space-y-3 h-fit">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">مسیر رسیدن به قطار (جبران از اول)</h3>
+              <button onclick="openAddCatchupSheet()" class="px-2.5 py-1 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 text-[10px] font-bold">+ مبحث</button>
+            </div>
+            ${(state.catchupTopics || []).map(c => `
+              <div class="p-3 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-800 dark:text-slate-100">${c.title}</span>
+                  <button onclick="toggleCatchupActive('${c.id}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold shrink-0 ${c.activeThisWeek ? 'bg-blue-600 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-500'}">
+                    ${c.activeThisWeek ? 'فعال این هفته' : 'در صف جبران'}
+                  </button>
+                </div>
+                <div class="h-1.5 bg-blue-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-blue-600 rounded-full" style="width:${c.donePct}%"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <h3 class="text-xs font-extrabold text-slate-700 dark:text-slate-200">درخت ۳لایه کتاب‌های تخصصی</h3>
+              <button onclick="openAddBookSheet()" class="px-3 py-1 rounded-xl btn-ocean text-[11px] font-bold inline-flex items-center gap-1">${ICONS.plus}<span>کتاب جدید</span></button>
+            </div>
+            ${state.books.map(bk => `
+              <div class="surface-card p-4 space-y-3">
+                <div>
+                  <div class="text-xs font-extrabold text-slate-900 dark:text-white">${bk.title}</div>
+                  <div class="text-[10px] text-blue-600 dark:text-blue-400 font-bold">${SUB_LABEL[bk.subject]} • ${ROLE_LABELS[bk.role]}</div>
+                </div>
+                ${(bk.chapters || []).map(ch => `
+                  <div class="p-3 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-bold text-slate-800 dark:text-slate-100">${ch.title}</span>
+                      <button onclick="toggleChapterExamActive('${bk.id}','${ch.id}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${ch.isExamActive ? 'bg-blue-600 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-500'}">
+                        ${ch.isExamActive ? 'فعال در آزمون' : 'غیرفعال'}
+                      </button>
+                    </div>
+                    ${(ch.subsections || []).map(sub => `
+                      <div class="flex justify-between text-[11px] text-slate-500 tabular">
+                        <span>${sub.title}</span>
+                        <span>${toFa(sub.doneTests)}/${toFa(sub.totalTests)} (ذخیره: ${toFa(Math.max(0, sub.totalTests - sub.doneTests))})</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                `).join('')}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleCatchupActive(id) {
+      const c = state.catchupTopics.find(x => x.id === id);
+      if (!c) return;
+      c.activeThisWeek = !c.activeThisWeek;
+      saveCloudState();
+      renderApp();
+    }
+
+    function openAddCatchupSheet() {
+      openSheet(`
+        <div class="space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">افزودن مبحث جبرانی</h3>
+          <select id="cuSub" class="w-full px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold">
+            ${SPECIALTY_KEYS.map(k => `<option value="${k}">${SUB_LABEL[k]}</option>`).join('')}
+          </select>
+          <input id="cuTitle" type="text" placeholder="عنوان مبحث" class="w-full px-3 py-2.5 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs" />
+          <button onclick="saveNewCatchup()" class="w-full py-3 rounded-2xl btn-ocean text-xs font-bold">ذخیره</button>
+        </div>
+      `);
+    }
+
+    function saveNewCatchup() {
+      const title = (document.getElementById('cuTitle')?.value || '').trim();
+      if (!title) return;
+      state.catchupTopics.push({ id: 'cu_' + Date.now(), subject: document.getElementById('cuSub').value, title, donePct: 0, activeThisWeek: true });
+      saveCloudState();
+      closeSheet();
+      renderApp();
+    }
+
+    function toggleChapterExamActive(bkId, chId) {
+      const ch = state.books.find(b => b.id === bkId)?.chapters.find(c => c.id === chId);
+      if (!ch) return;
+      ch.isExamActive = !ch.isExamActive;
+      saveCloudState();
+      renderApp();
+    }
+
+    function openAddBookSheet() {
+      openSheet(`
+        <div class="space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">افزودن کتاب تخصصی جدید</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="nbSub" class="px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold">
+              ${SPECIALTY_KEYS.map(k => `<option value="${k}">${SUB_LABEL[k]}</option>`).join('')}
+            </select>
+            <select id="nbRole" class="px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold">
+              ${Object.entries(ROLE_LABELS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}
+            </select>
+          </div>
+          <input id="nbTitle" type="text" placeholder="نام کتاب" class="w-full px-3 py-2.5 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs" />
+          <input id="nbCh" type="text" placeholder="عنوان فصل اول" class="w-full px-3 py-2.5 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="nbSubTitle" type="text" placeholder="عنوان زیرمبحث" class="px-3 py-2.5 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs" />
+            <input id="nbTotal" type="number" value="60" placeholder="تعداد تست" class="px-3 py-2.5 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs text-center" />
+          </div>
+          <button onclick="saveNewBook()" class="w-full py-3 rounded-2xl btn-ocean text-xs font-bold">ذخیره کتاب</button>
+        </div>
+      `);
+    }
+
+    function saveNewBook() {
+      const title = (document.getElementById('nbTitle')?.value || '').trim();
+      if (!title) { showToast('نام کتاب را وارد کنید'); return; }
+      state.books.push({
+        id: 'bk_' + Date.now(), subject: document.getElementById('nbSub').value, role: document.getElementById('nbRole').value, title,
+        chapters: [{
+          id: 'ch_' + Date.now(), title: (document.getElementById('nbCh').value || 'فصل ۱').trim(), isExamActive: true,
+          subsections: [{ id: 'sub_' + Date.now(), title: (document.getElementById('nbSubTitle').value || 'بخش اول').trim(), totalTests: parseInt(document.getElementById('nbTotal').value) || 60, doneTests: 0, lastTestNumber: 0, markedTests: [], masteredTests: [] }]
+        }]
+      });
+      saveCloudState();
+      closeSheet();
+      renderApp();
+      showToast('کتاب جدید اضافه شد');
+    }
+
+    /* ۴. تزریق هوش مصنوعی با حالت امن Smart Merge */
+    function renderCounselorAI() {
+      const p = ui.aiPreview;
+      return `
+        <div class="surface-card p-4 space-y-3.5 max-w-2xl">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">پرامپت جامع مشاور و تزریق امن (Smart Merge)</h3>
+            <button onclick="copyMasterPrompt()" class="px-3 py-1.5 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 text-[11px] font-bold inline-flex items-center gap-1">
+              ${ICONS.copy}<span>کپی پرامپت جامع</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5 bg-[#F4F8FC] dark:bg-[#0B1120] p-1 rounded-xl">
+            <button onclick="setAiMergeMode(true)" class="py-2 rounded-lg text-[11px] font-bold ${ui.aiSmartMerge ? 'bg-blue-600 text-white' : 'text-slate-500'}">ادغام امن (Smart Merge)</button>
+            <button onclick="setAiMergeMode(false)" class="py-2 rounded-lg text-[11px] font-bold ${!ui.aiSmartMerge ? 'bg-slate-700 text-white' : 'text-slate-500'}">جایگزینی کامل</button>
+          </div>
+          <p class="text-[11px] text-slate-500">
+            ${ui.aiSmartMerge
+              ? 'در حالت امن، تمام تیک‌های انجام‌شده، دقایق تایمر، تست‌های مسلط‌شده، کارنامه‌ها و چک‌این‌های میوی حفظ می‌شوند و فقط پارت‌های جدید اضافه یا به‌روزرسانی می‌شوند.'
+              : 'توجه: در حالت جایگزینی کامل، برنامه هفتگی جدید جایگزین کل هفته فعلی می‌شود.'}
+          </p>
+
+          <textarea rows="7" dir="ltr" oninput="validateAiJson(this.value)" placeholder='{"meta": {...}, "books": [...], "weeklyPlan": {...}}' class="w-full p-3 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-[11px] font-mono">${ui.aiRawJson}</textarea>
+
+          ${p ? (p.error ? `<div class="text-[11px] text-slate-500 font-bold">${p.error}</div>` : `
+            <div class="p-3 rounded-2xl bg-[#EFF6FF] dark:bg-blue-950/40 text-xs text-blue-700 dark:text-blue-300 font-semibold">
+              پیش‌نمایش معتبر: ${toFa(p.books)} کتاب • ${toFa(p.tasks)} پارت جدید (${ui.aiSmartMerge ? 'ادغام امن بدون حذف تیک‌ها' : 'جایگزینی کامل'})
+            </div>
+            <button onclick="injectAiJson()" class="w-full py-3 rounded-2xl btn-ocean text-xs font-bold">اجرای تزریق</button>
+          `) : ''}
+        </div>
+      `;
+    }
+
+    function setAiMergeMode(v) { ui.aiSmartMerge = v; renderApp(); }
+    function copyMasterPrompt() { copyToClipboard(MASTER_AI_PROMPT, 'پرامپت جامع مشاور کپی شد'); }
+
+    function validateAiJson(raw) {
+      ui.aiRawJson = raw;
+      if (!raw.trim()) { ui.aiPreview = null; renderApp(); return; }
+      try {
+        const obj = JSON.parse(raw);
+        let tasks = 0; Object.values(obj.weeklyPlan || {}).forEach(a => tasks += (a || []).length);
+        ui.aiPreview = { books: (obj.books || []).length, tasks, data: obj };
+      } catch (e) { ui.aiPreview = { error: 'ساختار JSON معتبر نیست.' }; }
+      renderApp();
+    }
+
+    function injectAiJson() {
+      if (!ui.aiPreview?.data) return;
+      const d = ui.aiPreview.data;
+      if (d.meta) state.meta = Object.assign({}, state.meta, d.meta);
+      if (d.fixedCommitments) state.fixedCommitments = Object.assign({}, state.fixedCommitments, d.fixedCommitments);
+      if (d.catchupTopics) state.catchupTopics = d.catchupTopics;
+
+      if (d.books) {
+        if (ui.aiSmartMerge) {
+          d.books.forEach(nb => {
+            const ex = state.books.find(b => b.id === nb.id);
+            if (!ex) state.books.push(nb);
+            else { ex.title = nb.title; ex.role = nb.role; }
+          });
+        } else {
+          state.books = d.books;
+        }
+      }
+
+      if (d.weeklyPlan) {
+        DAYS.forEach(day => {
+          const incoming = (d.weeklyPlan[day.key] || []).map(t => ({
+            rail: 'exam', completed: false, actualMinutes: 0, actualTests: 0, correct: null, wrong: null, blank: null, percent: null, markedTests: [], syncedToBook: false, ...t
+          }));
+    /* ۵. آنلاین‌سازی (Supabase) و تنظیمات */
+    function renderCounselorSettings() {
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="surface-card p-4 space-y-3.5">
+            <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">تنظیمات قلم‌چی ۱۴۰۵-۱۴۰۶ و نهایی</h3>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 mb-1">ایستگاه آزمون فعال</label>
+              <select onchange="updateMeta('activeExamId', this.value)" class="w-full px-3 py-2.5 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold">
+                ${QALAMCHI_EXAMS.map(e => `<option value="${e.id}" ${state.meta.activeExamId === e.id ? 'selected' : ''}>${e.title} (${e.date})</option>`).join('')}
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 mb-1">فاز هفته</label>
+                <select onchange="updateMeta('weekPhase', this.value)" class="w-full px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold">
+                  <option value="week1" ${state.meta.weekPhase === 'week1' ? 'selected' : ''}>هفته اول (آموزش)</option>
+                  <option value="week2" ${state.meta.weekPhase === 'week2' ? 'selected' : ''}>هفته دوم (تثبیت و آزمون)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 mb-1">زوج‌کتاب فعال</label>
+                <select onchange="updateMeta('zojKetab', this.value)" class="w-full px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold">
+                  <option value="dahom" ${state.meta.zojKetab === 'dahom' ? 'selected' : ''}>پایه دهم</option>
+                  <option value="yazdahom" ${state.meta.zojKetab === 'yazdahom' ? 'selected' : ''}>پایه یازدهم</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 mb-1">تاریخ هدف امتحانات نهایی</label>
+              <input type="text" value="${state.meta.finalExamTarget || 'خرداد ۱۴۰۶'}" onchange="updateMeta('finalExamTarget', this.value)" class="w-full px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 mb-1">پیام انگیزشی هفتگی میوی</label>
+              <textarea rows="3" onchange="updateMeta('counselorNote', this.value)" class="w-full px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs">${state.meta.counselorNote}</textarea>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-[#E2ECF7] dark:border-[#1E2E4A]">
+              <input id="pinChangeInp" type="password" inputmode="numeric" placeholder="رمز جدید مشاور (فعلی: ${state.counselorPin})" class="flex-1 px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs" />
+              <button onclick="changeCounselorPin()" class="px-3.5 py-2 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 text-xs font-bold">تغییر رمز</button>
+            </div>
+          </div>
+
+          <div class="surface-card p-4 space-y-3.5 h-fit">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">همگام‌سازی ابری Supabase</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${ui.syncStatus === 'online' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'}">
+                ${ui.syncStatus === 'online' ? 'آنلاین' : 'محلی'}
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              <input id="sbUrlInp" type="url" dir="ltr" value="${sbConfig.url || ''}" placeholder="https://xxxx.supabase.co" class="w-full px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-mono" />
+              <input id="sbKeyInp" type="password" dir="ltr" value="${sbConfig.key || ''}" placeholder="Supabase Publishable Key" class="w-full px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-mono" />
+              <button onclick="saveSupabaseConfig()" class="w-full py-2.5 rounded-xl btn-ocean text-xs font-bold">ذخیره و تست اتصال ابر</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="pushToSupabase(false)" class="py-2 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 text-[11px] font-bold">ارسال دستی به ابر</button>
+              <button onclick="pullFromSupabase(false)" class="py-2 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 text-[11px] font-bold">دریافت دستی از ابر</button>
+            </div>
+
+            <div class="pt-2 border-t border-[#E2ECF7] dark:border-[#1E2E4A] space-y-2">
+              <div class="text-[11px] text-slate-400 tabular">آخرین همگام‌سازی: ${ui.lastSyncTime}</div>
+              <button onclick="downloadBackupJson()" class="w-full py-2.5 rounded-2xl bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 text-xs font-bold inline-flex items-center justify-center gap-1.5">
+                ${ICONS.copy}<span>کپی بکاپ کامل JSON</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateMeta(k, v) { state.meta[k] = v; saveCloudState(); renderApp(); showToast('ذخیره شد'); }
+    function downloadBackupJson() { copyToClipboard(JSON.stringify(state, null, 2), 'بکاپ کامل JSON کپی شد'); }
+
+    function changeCounselorPin() {
+      const v = (document.getElementById('pinChangeInp')?.value || '').trim();
+      if (v.length < 4) { showToast('رمز باید حداقل ۴ رقم باشد'); return; }
+      state.counselorPin = v;
+      saveCloudState();
+      renderApp();
+      showToast('رمز مشاور تغییر کرد');
+    }
+
+    /* در دسترس قرار دادن توابع برای رویدادهای HTML */
+    Object.assign(window, {
+      handleSecretTap, verifyPin, exitCounselorMode, toggleTheme, closeSheet,
+      setStudentTab, selectDay, toggleLowEnergy,
+      openTimerForTask, startRoutineTimer, openTimerSheet, setTimerPreset, toggleTimerRun, resetTimerClock, saveTimerToTask,
+      quickToggleTask, openOptionalDetailsSheet, calcLivePct, saveOptionalDetails,
+      completeRoutineLesson, openPickGeneralBookSheet, selectActiveGeneralBook,
+      setDraftField, submitOnlineCheckin,
+      toggleGenBook, toggleGenLesson, toggleMasteredArchive, masterMarkedTest, openAddMarkedSheet, saveAddMarked,
+      selectExam, openNewExamSheet, saveNewExam,
+      setCounselorTab, rescheduleBacklog, onBuilderChange, publishBuilderTask, deleteTask, addCommitment, removeCommitment,
+      toggleCatchupActive, openAddCatchupSheet, saveNewCatchup, toggleChapterExamActive, openAddBookSheet, saveNewBook,
+      setAiMergeMode, copyMasterPrompt, validateAiJson, injectAiJson,
+      updateMeta, downloadBackupJson, changeCounselorPin,
+      saveSupabaseConfig, pullFromSupabase, pushToSupabase
+    });
+
+    window.onload = function () {
+      startTimerTicker();
+      if (window.location.hash === '#counselor') {
+        renderApp();
+        openPinSheet();
+      } else {
+        renderApp();
+      }
+      initCloudSync();
+    };
+  </script>
+</body>
+</html>
