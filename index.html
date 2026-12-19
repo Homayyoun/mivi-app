@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="مسیر میوی" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#2563EB" />
-  <title>مسیر میوی | کنکور ریاضی ۱۴۰۶</title>
+  <title>کنکور ریاضی ۱۴۰۶</title>
 
   <!-- فونت فارسی وزیرمتن -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -271,7 +271,7 @@
     };
 
     /* =========================================================================
-       ۲. ثابت‌ها، ۶ کتاب کامل عمومی دوازدهم با زیرپارت‌های ۴۵ دقیقه‌ای واقعی (۸۴ واحد)
+       ۲. ثابت‌ها و ۶ کتاب کامل عمومی دوازدهم با زیرپارت‌های ۴۵ دقیقه‌ای واقعی (۸۴ واحد)
        ========================================================================= */
     const SUBJECTS = [
       { key: 'hesaban', label: 'حسابان' },
@@ -340,8 +340,8 @@
       ];
       const farsiUnits = [];
       farsiNames.forEach((name, idx) => {
-        farsiUnits.push({ id: `fa_${idx+1}_a`, title: `${name} (بخش الف: متن، لغت و آرایه)`, done: idx < 2 });
-        farsiUnits.push({ id: `fa_${idx+1}_b`, title: `${name} (بخش ب: دستور و کارگاه متن‌پژوهی)`, done: idx < 1 });
+        farsiUnits.push({ id: `fa_${idx + 1}_a`, title: `${name} (بخش الف: متن، لغت و آرایه)`, done: idx < 2 });
+        farsiUnits.push({ id: `fa_${idx + 1}_b`, title: `${name} (بخش ب: دستور و کارگاه متن‌پژوهی)`, done: idx < 1 });
       });
 
       const arabiNames = [
@@ -352,8 +352,8 @@
       ];
       const arabiUnits = [];
       arabiNames.forEach((name, idx) => {
-        arabiUnits.push({ id: `ar_${idx+1}_a`, title: `${name} — بخش الف: متن و ترجمه`, done: idx === 0 });
-        arabiUnits.push({ id: `ar_${idx+1}_b`, title: `${name} — بخش ب: قواعد و تمرین`, done: false });
+        arabiUnits.push({ id: `ar_${idx + 1}_a`, title: `${name} — بخش الف: متن و ترجمه`, done: idx === 0 });
+        arabiUnits.push({ id: `ar_${idx + 1}_b`, title: `${name} — بخش ب: قواعد و تمرین`, done: false });
       });
 
       const zabanNames = [
@@ -363,8 +363,8 @@
       ];
       const zabanUnits = [];
       zabanNames.forEach((name, idx) => {
-        zabanUnits.push({ id: `en_${idx+1}_a`, title: `${name} — بخش الف: لغت و ریدینگ`, done: false });
-        zabanUnits.push({ id: `en_${idx+1}_b`, title: `${name} — بخش ب: گرامر و رایتینگ`, done: false });
+        zabanUnits.push({ id: `en_${idx + 1}_a`, title: `${name} — بخش الف: لغت و ریدینگ`, done: false });
+        zabanUnits.push({ id: `en_${idx + 1}_b`, title: `${name} — بخش ب: گرامر و رایتینگ`, done: false });
       });
 
       return [
@@ -375,7 +375,7 @@
             'درس ۱: هستی‌بخش', 'درس ۲: یگانه بی‌همتا', 'درس ۳: توحید و سبک زندگی', 'درس ۴: فقط برای تو',
             'درس ۵: قدرت پرواز', 'درس ۶: سنت‌های خداوند در زندگی', 'درس ۷: بازگشت',
             'درس ۸: زندگی در دنیای امروز و عمل به احکام الهی', 'درس ۹: پایه‌های استوار', 'درس ۱۰: تمدن جدید و مسئولیت ما'
-          ].map((t, i) => ({ id: `di_${i+1}`, title: t, done: i < 2 }))
+          ].map((t, i) => ({ id: `di_${i + 1}`, title: t, done: i < 2 }))
         },
         { id: 'gb_arabi', title: 'عربی، زبان قرآن ۳', subtitle: '۴ درس در ۸ پارت ۴۵ دقیقه‌ای', lessons: arabiUnits },
         { id: 'gb_zaban', title: 'زبان انگلیسی ۳', subtitle: '۳ درس در ۶ پارت ۴۵ دقیقه‌ای', lessons: zabanUnits },
@@ -386,7 +386,7 @@
             'درس ۵: ایمنی مواد غذایی', 'درس ۶: بیماری‌های غیرواگیر', 'درس ۷: بیماری‌های واگیردار', 'درس ۸: بهداشت فردی',
             'درس ۹: بهداشت ازدواج و فرزندآوری', 'درس ۱۰: بهداشت روان', 'درس ۱۱: مصرف دخانیات و الکل',
             'درس ۱۲: اعتیاد و عوارض آن', 'درس ۱۳: اختلالات اسکلتی-عضلانی', 'درس ۱۴: حوادث خانگی'
-          ].map((t, i) => ({ id: `sa_${i+1}`, title: t, done: false }))
+          ].map((t, i) => ({ id: `sa_${i + 1}`, title: t, done: false }))
         },
         {
           id: 'gb_hoviyat', title: 'هویت اجتماعی', subtitle: '۱۰ درس در ۱۰ پارت ۴۵ دقیقه‌ای',
@@ -394,7 +394,7 @@
             'درس ۱: کنش‌های ما', 'درس ۲: پدیده‌های اجتماعی', 'درس ۳: جامعه و فرهنگ', 'درس ۴: ارزیابی فرهنگ‌ها',
             'درس ۵: هویت', 'درس ۶: بازتولید هویت اجتماعی', 'درس ۷: تحولات هویتی جامعه',
             'درس ۸: بعد فرهنگی هویت ایران', 'درس ۹: بعد سیاسی هویت ایران', 'درس ۱۰: ابعاد جمعیتی و اقتصادی هویت ایران'
-          ].map((t, i) => ({ id: `ho_${i+1}`, title: t, done: false }))
+          ].map((t, i) => ({ id: `ho_${i + 1}`, title: t, done: false }))
         }
       ];
     }
@@ -418,14 +418,14 @@
 }`;
 
     /* =========================================================================
-       ۳. داده‌های پیش‌فرض واقع‌گرایانه (هفته دوم آزمون ۱۵ آبان برای تست فوری پنج‌شنبه/جمعه)
+       ۳. داده‌های پیش‌فرض واقع‌گرایانه
        ========================================================================= */
     const DEFAULT_STATE = {
       counselorPin: '1406',
       streakDays: 8,
       meta: {
         activeExamId: '15aban',
-        weekPhase: 'week2', // هفته دوم برای نمایش فوری حالت هوشمند پنج‌شنبه تورق و جمعه آزمون
+        weekPhase: 'week2',
         zojKetab: 'dahom',
         finalExamTarget: 'خرداد ۱۴۰۶',
         counselorNote: 'میوی جان، این هفته روی تثبیت و مرور نشان‌دارها تمرکز کن. پنج‌شنبه فقط تورق سبک و آزمون مشابه داریم و جمعه وقت استراحت و ثبت کارنامه است.'
@@ -667,7 +667,7 @@
     };
 
     /* =========================================================================
-       ۴. وضعیت رابط کاربری و همگام‌سازی زنده Firebase Firestore
+       ۴. وضعیت رابط کاربری و همگام‌سازی واقعی ابری Supabase
        ========================================================================= */
     function getTodayDayKey() {
       const idx = (new Date().getDay() + 1) % 7;
@@ -678,7 +678,7 @@
     let ui = {
       theme: 'light',
       isCounselor: false,
-      studentTab: 'today', // today | path | progress
+      studentTab: 'today',
       selectedDay: getTodayDayKey(),
       expandedGenBook: 'gb_farsi',
       showMasteredArchive: false,
@@ -686,7 +686,7 @@
       selectedExamId: 'ex_2',
       checkinDraft: { mood: 4, wake: '07:15', sleep: '23:30' },
       checkinSynced: false,
-      counselorTab: 'dashboard', // dashboard | builder | books | ai | settings
+      counselorTab: 'dashboard',
       syncStatus: 'local',
       lastSyncTime: '—',
       aiRawJson: '',
@@ -699,9 +699,6 @@
       }
     };
 
-    /* =========================================================================
-       موتور همگام‌سازی واقعی ابری (Supabase REST API + LocalStorage + Polling هوشمند ۱۵ ثانیه‌ای)
-       ========================================================================= */
     let sbConfig = { url: DEFAULT_SUPABASE_URL, key: DEFAULT_SUPABASE_ANON_KEY };
     let pollHandle = null;
     let lastRemoteUpdatedAt = null;
@@ -772,7 +769,6 @@
 
         if (rows && rows.length > 0 && rows[0].payload) {
           const remoteTs = rows[0].updated_at || null;
-          /* جلوگیری از رندر اضافه و پریدن فوکوس تایپ در صورت عدم تغییر داده ابری */
           if (!silent || remoteTs !== lastRemoteUpdatedAt) {
             const runningLocalTimer = state.activeTimer && state.activeTimer.running
               ? JSON.parse(JSON.stringify(state.activeTimer))
@@ -1319,7 +1315,7 @@
     }
 
     /* =========================================================================
-       ۱۰. تب ۱ میوی: «امروز» (نوار ۷ روزه + حالت پنج‌شنبه/جمعه + قدم بعدی + تیک ۲ ثانیه‌ای)
+       ۱۰. تب ۱ میوی: «امروز» (نوار ۷ روزه + حالت پنج‌شنبه/جمعه + قدم بعدی + تیک ۲ ثانیه‌ای + چک‌این شبانه)
        ========================================================================= */
     function selectDay(dayKey) { ui.selectedDay = dayKey; renderApp(); }
 
@@ -1547,6 +1543,743 @@
                 </button>
               `).join('')}
             </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-400 mb-1">ساعت بیداری</label>
+                <input type="time" value="${ui.checkinDraft.wake}" onchange="setDraftField('wake', this.value)" class="w-full px-3 py-2 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold tabular text-center" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-400 mb-1">ساعت خواب دیشب</label>
+                <input type="time" value="${ui.checkinDraft.sleep}" onchange="setDraftField('sleep', this.value)" class="w-full px-3 py-2 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold tabular text-center" />
+              </div>
+            </div>
+
+            <button onclick="submitOnlineCheckin()" class="w-full py-3 rounded-2xl btn-ocean text-xs font-bold inline-flex items-center justify-center gap-1.5">
+              ${ui.checkinSynced ? `${ICONS.check}<span>ثبت پایان روز انجام شد</span>` : '<span>ثبت پایان روز</span>'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* تیک ۲ ثانیه‌ای و ثبت اختیاری درصد / تست نشان‌دار */
+    let activeOptionalTaskId = null;
+
+    function quickToggleTask(taskId, ev) {
+      if (ev) ev.stopPropagation();
+      const task = (state.weeklyPlan[ui.selectedDay] || []).find(t => t.id === taskId);
+      if (!task) return;
+      if (!task.completed) {
+        task.completed = true;
+        if (!task.actualMinutes) task.actualMinutes = task.targetMinutes;
+        if (!task.actualTests) task.actualTests = task.targetTests;
+        syncTaskToBook(task);
+        showToast('پارت تکمیل شد');
+      } else {
+        task.completed = false;
+      }
+      saveCloudState();
+      renderApp();
+    }
+
+    function syncTaskToBook(task) {
+      if (!task.bookId || !task.chapterId || !task.subsectionId) return;
+      const sub = state.books.find(b => b.id === task.bookId)?.chapters.find(c => c.id === task.chapterId)?.subsections.find(s => s.id === task.subsectionId);
+      if (!sub) return;
+      if (!task.syncedToBook && task.actualTests > 0) {
+        sub.doneTests = Math.min(sub.totalTests, (sub.doneTests || 0) + task.actualTests);
+        const nums = toEn(task.testRange).match(/\d+/g);
+        if (nums && nums.length) {
+          const endN = parseInt(nums[nums.length - 1]);
+          if (endN > (sub.lastTestNumber || 0)) sub.lastTestNumber = Math.min(sub.totalTests, endN);
+        }
+        task.syncedToBook = true;
+      }
+      if (task.markedTests && task.markedTests.length) {
+        if (!sub.markedTests) sub.markedTests = [];
+        task.markedTests.forEach(n => { if (!sub.markedTests.includes(n)) sub.markedTests.push(n); });
+      }
+    }
+
+    function openOptionalDetailsSheet(taskId) {
+      const task = (state.weeklyPlan[ui.selectedDay] || []).find(t => t.id === taskId);
+      if (!task) return;
+      activeOptionalTaskId = taskId;
+
+      openSheet(`
+        <div class="space-y-4">
+          <div>
+            <div class="text-xs font-extrabold text-blue-600 dark:text-blue-400">${SUB_LABEL[task.subject]}</div>
+            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white mt-0.5">${task.title}</h3>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-[#EFF6FF] dark:bg-blue-950/40 border border-blue-200/70 dark:border-blue-900 space-y-2">
+            <div class="flex justify-between text-[11px] font-bold text-blue-700 dark:text-blue-300">
+              <span>ثبت درصد کنکوری (اختیاری)</span>
+              <span id="livePctVal" class="tabular">${toFa(task.percent ?? 0)}٪</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <input id="optC" type="number" min="0" placeholder="درست" value="${task.correct ?? ''}" oninput="calcLivePct()" class="py-2 rounded-xl bg-white dark:bg-[#111B2E] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold text-center" />
+              <input id="optW" type="number" min="0" placeholder="غلط" value="${task.wrong ?? ''}" oninput="calcLivePct()" class="py-2 rounded-xl bg-white dark:bg-[#111B2E] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold text-center" />
+              <input id="optB" type="number" min="0" placeholder="نزده" value="${task.blank ?? ''}" oninput="calcLivePct()" class="py-2 rounded-xl bg-white dark:bg-[#111B2E] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold text-center" />
+            </div>
+          </div>
+
+          <div>
+            <label class="flex items-center gap-1 text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+              ${ICONS.bookmark}<span>شماره تست‌های نشان‌دار (مثلاً ۱۴، ۲۸، ۴۵)</span>
+            </label>
+            <input id="optMarked" type="text" value="${(task.markedTests || []).join('، ')}" placeholder="۱۴، ۲۸، ۴۵" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold" />
+          </div>
+
+          <button onclick="saveOptionalDetails()" class="w-full py-3 rounded-2xl btn-ocean text-xs font-bold">ذخیره جزئیات</button>
+        </div>
+      `);
+    }
+
+    function calcLivePct() {
+      const c = parseInt(document.getElementById('optC')?.value) || 0;
+      const w = parseInt(document.getElementById('optW')?.value) || 0;
+      const b = parseInt(document.getElementById('optB')?.value) || 0;
+      const tot = c + w + b;
+      const pct = tot > 0 ? Math.round(((3 * c - w) / (3 * tot)) * 100) : 0;
+      const el = document.getElementById('livePctVal');
+      if (el) el.textContent = `${toFa(pct)}٪`;
+      return { c, w, b, tot, pct };
+    }
+
+    function saveOptionalDetails() {
+      const task = (state.weeklyPlan[ui.selectedDay] || []).find(t => t.id === activeOptionalTaskId);
+      if (!task) return;
+      const res = calcLivePct();
+      if (res.tot > 0) {
+        task.correct = res.c; task.wrong = res.w; task.blank = res.b; task.actualTests = res.tot; task.percent = res.pct;
+      }
+      task.markedTests = parseMarkedInput(document.getElementById('optMarked')?.value);
+      syncTaskToBook(task);
+      saveCloudState();
+      closeSheet();
+      renderApp();
+      showToast('جزئیات ذخیره شد');
+    }
+
+    function completeRoutineLesson(bookId, lessonId) {
+      const bk = state.generalBooks.find(b => b.id === bookId);
+      const ls = bk?.lessons.find(l => l.id === lessonId);
+      if (!ls) return;
+      ls.done = true;
+      saveCloudState();
+      renderApp();
+      showToast(`${bk.title} تکمیل شد`);
+    }
+
+    function openPickGeneralBookSheet() {
+      openSheet(`
+        <div class="space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">انتخاب کتاب برای روتین عمومی</h3>
+          <div class="space-y-2">
+            ${state.generalBooks.map(b => {
+              const done = b.lessons.filter(l => l.done).length;
+              const active = state.activeGeneralBookId === b.id;
+              return `
+                <button onclick="selectActiveGeneralBook('${b.id}')" class="w-full p-3 rounded-2xl flex items-center justify-between border text-right transition ${active ? 'bg-[#EFF6FF] dark:bg-blue-950/70 border-blue-500 text-blue-700 dark:text-blue-300' : 'bg-[#F4F8FC] dark:bg-[#0B1120] border-[#E2ECF7] dark:border-[#1E2E4A] text-slate-800 dark:text-slate-200'}">
+                  <span class="text-xs font-extrabold">${b.title}</span>
+                  <span class="text-xs font-bold tabular">${toFa(done)}/${toFa(b.lessons.length)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `);
+    }
+
+    function selectActiveGeneralBook(id) { state.activeGeneralBookId = id; saveCloudState(); closeSheet(); renderApp(); }
+    function setDraftField(k, v) { ui.checkinDraft[k] = v; ui.checkinSynced = false; renderApp(); }
+
+    function submitOnlineCheckin() {
+      const todayList = state.weeklyPlan[ui.selectedDay] || [];
+      const mins = todayList.reduce((s, t) => s + (t.actualMinutes || 0), 0);
+      const tests = todayList.reduce((s, t) => s + (t.actualTests || 0), 0);
+      const starredTotal = todayList.filter(t => t.isStarred).length;
+      const starredDone = todayList.filter(t => t.isStarred && t.completed).length;
+
+      state.checkins.unshift({
+        id: 'ck_' + Date.now(),
+        dateLabel: `${DAY_LABEL[ui.selectedDay]} (ثبت آنلاین)`,
+        mood: ui.checkinDraft.mood, wake: ui.checkinDraft.wake, sleep: ui.checkinDraft.sleep,
+        studyMinutes: mins, testsSolved: tests, starredDone, starredTotal
+      });
+      if (state.checkins.length > 20) state.checkins.pop();
+      ui.checkinSynced = true;
+      saveCloudState();
+      renderApp();
+      showToast('پایان روز آنلاین ثبت شد');
+    }
+
+    /* =========================================================================
+       ۱۱. تب ۲ میوی: «مسیر من» (تایم‌لاین ۵ ایستگاه + نشان‌دار با آرشیو تسلط + ۶ کتاب عمومی)
+       ========================================================================= */
+    function renderPathTab() {
+      const activeEx = getActiveExam();
+      const activeTopics = [];
+      state.books.forEach(bk => (bk.chapters || []).filter(ch => ch.isExamActive).forEach(ch => activeTopics.push({ book: bk, chapter: ch })));
+      const activeCatchups = (state.catchupTopics || []).filter(c => c.activeThisWeek);
+      const markedGroups = getAllActiveMarkedGroups();
+      const masteredCount = getTotalMasteredCount();
+
+      const timeline = [
+        { title: 'پاییز: تثبیت و عادت‌سازی', sub: 'مهر تا جمع‌بندی ۲۰ آذر ۱۴۰۵' },
+        { title: 'دی و بهمن: نهایی نیم‌سال اول و جمع‌بندی', sub: 'ایستگاه‌های ۲۵ دی و ۲ بهمن' },
+        { title: 'زمستان و نوروز: پیشروی و صفر شدن جبرانی', sub: '۹ بهمن تا جمع‌بندی ۲۰ فروردین ۱۴۰۶' },
+        { title: `بهار و ${state.meta.finalExamTarget || 'خرداد ۱۴۰۶'}: اتمام دوازدهم و نهایی`, sub: '۱۱ امتحان نهایی رسمی' },
+        { title: 'تیر ۱۴۰۶: شبیه‌ساز سه‌روز یک‌بار و کنکور', sub: `${toFa(getKonkurDaysLeft())} روز مانده تا کنکور ریاضی` }
+      ];
+
+      return `
+        <div class="space-y-4">
+          <!-- تایم‌لاین ۵ ایستگاه سالانه -->
+          <div class="surface-card p-4 space-y-3">
+            <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">نقشه مسیر سالانه تو</h3>
+            <div class="relative pr-5 space-y-3.5 before:content-[''] before:absolute before:right-[7px] before:top-2 before:bottom-2 before:w-0.5 before:bg-blue-100 dark:before:bg-slate-700">
+              ${timeline.map((st, idx) => {
+                const isCur = idx === activeEx.stationIdx;
+                const isPast = idx < activeEx.stationIdx;
+                return `
+                  <div class="relative">
+                    <span class="absolute -right-5 top-1 w-4 h-4 rounded-full border-2 flex items-center justify-center ${isCur ? 'bg-blue-600 border-blue-600 ring-4 ring-blue-500/20' : isPast ? 'bg-sky-500 border-sky-500' : 'bg-white dark:bg-[#111B2E] border-blue-300 dark:border-slate-600'}"></span>
+                    <div class="text-xs font-extrabold ${isCur ? 'text-blue-600 dark:text-blue-400' : 'text-slate-800 dark:text-slate-100'}">${st.title}</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5 tabular">${st.sub}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- مباحث آزمون پیشِ رو (فقط همین آزمون) -->
+          <div class="surface-card p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">مباحث ${activeEx.title}</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 text-[10px] font-bold">زوج‌کتاب: ${state.meta.zojKetab === 'dahom' ? 'دهم' : 'یازدهم'}</span>
+            </div>
+            ${activeTopics.map(({ book, chapter }) => `
+              <div class="p-3 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-white dark:bg-[#111B2E] text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">${ICONS[book.subject]}</div>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${chapter.title}</div>
+                  <div class="text-[10px] text-slate-500 truncate">${book.title}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- کارت آرام مباحث جبرانی این هفته -->
+          ${activeCatchups.length ? `
+            <div class="surface-card p-4 space-y-2.5">
+              <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">مباحث جبرانی این هفته</h3>
+              ${activeCatchups.map(c => `
+                <div class="p-3 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] space-y-1.5">
+                  <div class="flex justify-between text-xs">
+                    <span class="font-bold text-slate-800 dark:text-slate-100">${c.title}</span>
+                    <span class="text-[11px] font-extrabold text-blue-600 dark:text-blue-400 tabular">${toFa(c.donePct)}٪</span>
+                  </div>
+                  <div class="h-1.5 bg-blue-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-blue-600 dark:bg-blue-400 rounded-full" style="width:${c.donePct}%"></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <!-- چرخه تسلط تست‌های نشان‌دار + آرشیو مسلط‌شده‌ها -->
+          <div class="surface-card p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5 text-xs font-extrabold text-slate-900 dark:text-white">
+                <span class="text-blue-600 dark:text-blue-400">${ICONS.bookmark}</span>
+                <span>تست‌های نشان‌دار (برای حل مجدد)</span>
+              </div>
+              <button onclick="openAddMarkedSheet()" class="w-7 h-7 rounded-xl btn-ocean flex items-center justify-center">${ICONS.plus}</button>
+            </div>
+
+            ${markedGroups.length === 0 ? `<p class="text-xs text-slate-400 text-center py-2">همه تست‌های نشان‌دار حل و مسلط شده‌اند</p>` : markedGroups.map(g => `
+              <div class="p-3 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] space-y-2">
+                <div class="text-[11px] font-bold text-slate-700 dark:text-slate-200">${g.title}</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${g.nums.map(n => `
+                    <button onclick="masterMarkedTest('${g.bookId}','${g.chapterId}','${g.subId}','${n}')" title="دوباره حل شد و مسلطم" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white dark:bg-[#111B2E] border border-[#E2ECF7] dark:border-[#1E2E4A] text-[11px] font-bold text-blue-600 dark:text-blue-400 tabular active:scale-95 transition">
+                      <span>تست ${n}</span><span class="text-emerald-500">${ICONS.check}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+
+            <!-- آرشیو جمع‌شونده مسلط‌شده‌ها -->
+            <div class="pt-2 border-t border-[#E2ECF7] dark:border-[#1E2E4A]">
+              <button onclick="toggleMasteredArchive()" class="w-full flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                <span class="inline-flex items-center gap-1.5">${ICONS.archive}<span>آرشیو مسلط‌شده‌ها (${toFa(masteredCount)} تست)</span></span>
+                <span class="transition-transform ${ui.showMasteredArchive ? 'rotate-180' : ''}">${ICONS.chevron}</span>
+              </button>
+              ${ui.showMasteredArchive ? `
+                <div class="mt-2 text-[11px] text-slate-500 bg-[#F4F8FC] dark:bg-[#0B1120] p-2.5 rounded-xl">
+                  تا امروز روی <strong>${toFa(masteredCount)}</strong> تست نشان‌دار دوباره مسلط شده‌ای و از صف مرور خارج شده‌اند.
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- آکاردئون ۶ کتاب واقعی عمومی دوازدهم با زیرپارت‌های ۴۵ دقیقه‌ای -->
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-extrabold text-slate-700 dark:text-slate-200 px-1">۶ کتاب عمومی دوازدهم (پارت‌های ۴۵ دقیقه‌ای)</h3>
+            ${state.generalBooks.map(b => {
+              const done = b.lessons.filter(l => l.done).length;
+              const pct = Math.round((done / b.lessons.length) * 100);
+              const isOpen = ui.expandedGenBook === b.id;
+              return `
+                <div class="surface-card p-3.5 space-y-2.5">
+                  <div onclick="toggleGenBook('${b.id}')" class="cursor-pointer space-y-2">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <div class="text-xs font-extrabold text-slate-900 dark:text-white">${b.title}</div>
+                        <div class="text-[10px] text-slate-500">${b.subtitle}</div>
+                      </div>
+                      <div class="flex items-center gap-2 text-[11px] font-bold text-blue-600 dark:text-blue-400 tabular">
+                        <span>${toFa(done)}/${toFa(b.lessons.length)}</span>
+                        <span class="text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}">${ICONS.chevron}</span>
+                      </div>
+                    </div>
+                    <div class="h-1.5 bg-[#EFF6FF] dark:bg-slate-800 rounded-full overflow-hidden">
+                      <div class="h-full bg-blue-600 dark:bg-blue-400 rounded-full" style="width:${pct}%"></div>
+                    </div>
+                  </div>
+                  ${isOpen ? `
+                    <div class="pt-2 border-t border-[#E2ECF7] dark:border-[#1E2E4A] space-y-1.5 max-h-64 overflow-y-auto">
+                      ${b.lessons.map(l => `
+                        <div onclick="toggleGenLesson('${b.id}','${l.id}')" class="flex items-center gap-2.5 p-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] cursor-pointer">
+                          <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${l.done ? 'bg-blue-600 border-blue-600 text-white' : 'border-blue-200 dark:border-slate-600'}">
+                            ${l.done ? ICONS.check : ''}
+                          </div>
+                          <span class="text-xs font-bold ${l.done ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'}">${l.title}</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleGenBook(id) { ui.expandedGenBook = ui.expandedGenBook === id ? null : id; renderApp(); }
+    function toggleMasteredArchive() { ui.showMasteredArchive = !ui.showMasteredArchive; renderApp(); }
+
+    function toggleGenLesson(bookId, lessonId) {
+      const ls = state.generalBooks.find(b => b.id === bookId)?.lessons.find(l => l.id === lessonId);
+      if (!ls) return;
+      ls.done = !ls.done;
+      saveCloudState();
+      renderApp();
+    }
+
+    function masterMarkedTest(bkId, chId, subId, num) {
+      const sub = state.books.find(b => b.id === bkId)?.chapters.find(c => c.id === chId)?.subsections.find(s => s.id === subId);
+      if (!sub) return;
+      sub.markedTests = (sub.markedTests || []).filter(x => x !== num);
+      if (!sub.masteredTests) sub.masteredTests = [];
+      if (!sub.masteredTests.includes(num)) sub.masteredTests.push(num);
+      saveCloudState();
+      renderApp();
+      showToast(`تست ${num} به آرشیو مسلط‌شده‌ها منتقل شد`);
+    }
+
+    function openAddMarkedSheet() {
+      const options = [];
+      state.books.forEach(bk => (bk.chapters || []).forEach(ch => (ch.subsections || []).forEach(sub => {
+        options.push(`<option value="${bk.id}|${ch.id}|${sub.id}">${SUB_LABEL[bk.subject]} — ${sub.title}</option>`);
+      })));
+      openSheet(`
+        <div class="space-y-3.5">
+          <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">افزودن تست نشان‌دار</h3>
+          <select id="amTarget" class="w-full px-3 py-2.5 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold">${options.join('')}</select>
+          <input id="amNums" type="text" placeholder="شماره تست‌ها (مثلاً ۱۴، ۲۸، ۴۵)" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold" />
+          <button onclick="saveAddMarked()" class="w-full py-3 rounded-2xl btn-ocean text-xs font-bold">ذخیره</button>
+        </div>
+      `);
+    }
+
+    function saveAddMarked() {
+      const [bkId, chId, subId] = (document.getElementById('amTarget')?.value || '').split('|');
+      const nums = parseMarkedInput(document.getElementById('amNums')?.value);
+      if (!nums.length) { showToast('شماره تست وارد کنید'); return; }
+      const sub = state.books.find(b => b.id === bkId)?.chapters.find(c => c.id === chId)?.subsections.find(s => s.id === subId);
+      if (sub) {
+        if (!sub.markedTests) sub.markedTests = [];
+        nums.forEach(n => { if (!sub.markedTests.includes(n)) sub.markedTests.push(n); });
+        saveCloudState();
+        closeSheet();
+        renderApp();
+        showToast('ثبت شد');
+      }
+    }
+
+    /* =========================================================================
+       ۱۲. تب ۳ میوی: «پیشرفت من» (کارنامه شفاف بدون کارنامه ۲۰ نهایی + پیام مشاور)
+       ========================================================================= */
+    function renderProgressTab() {
+      const exams = state.exams || [];
+      const sel = exams.find(e => e.id === ui.selectedExamId) || exams[0];
+      const genTotal = state.generalBooks.reduce((s, b) => s + b.lessons.length, 0) || 1;
+      const genDone = state.generalBooks.reduce((s, b) => s + b.lessons.filter(l => l.done).length, 0);
+      const genPct = Math.round((genDone / genTotal) * 100);
+      const masteredCount = getTotalMasteredCount();
+
+      const chrono = [...exams].reverse();
+      const W = 340, H = 115, px = 28, py = 22;
+      const minT = Math.min(...chrono.map(e => e.taraz)) - 180;
+      const maxT = Math.max(...chrono.map(e => e.taraz)) + 180;
+      const pts = chrono.map((ex, i) => {
+        const x = chrono.length === 1 ? W / 2 : px + (i * (W - 2 * px) / (chrono.length - 1));
+        const y = H - py - ((ex.taraz - minT) / (maxT - minT || 1)) * (H - 2 * py);
+        return { x, y, ex };
+      });
+      const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+
+      return `
+        <div class="space-y-4">
+          <div class="grid grid-cols-3 gap-2">
+            <div class="surface-card p-3 text-center">
+              <div class="text-[10px] text-slate-500">استمرار مطالعه</div>
+              <div class="text-base font-extrabold text-blue-600 dark:text-blue-400 tabular mt-0.5">${toFa(state.streakDays || 8)} روز</div>
+            </div>
+            <div class="surface-card p-3 text-center">
+              <div class="text-[10px] text-slate-500">نشان‌دار مسلط</div>
+              <div class="text-base font-extrabold text-slate-900 dark:text-white tabular mt-0.5">${toFa(masteredCount)} تست</div>
+            </div>
+            <div class="surface-card p-3 text-center">
+              <div class="text-[10px] text-slate-500">پیشرفت عمومی</div>
+              <div class="text-base font-extrabold text-slate-900 dark:text-white tabular mt-0.5">${toFa(genPct)}٪</div>
+            </div>
+          </div>
+
+          <div class="surface-card p-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">روند تراز آزمون‌های قلم‌چی</h3>
+              <button onclick="openNewExamSheet()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl btn-ocean text-[11px] font-bold">
+                ${ICONS.plus}<span>ثبت کارنامه</span>
+              </button>
+            </div>
+            <svg viewBox="0 0 ${W} ${H}" class="w-full h-28">
+              <path d="${pathD}" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              ${pts.map(p => `
+                <g onclick="selectExam('${p.ex.id}')" class="cursor-pointer">
+                  <circle cx="${p.x}" cy="${p.y}" r="${p.ex.id === sel.id ? 5.5 : 4}" fill="${p.ex.id === sel.id ? '#2563EB' : '#FFFFFF'}" stroke="#2563EB" stroke-width="2" />
+                  <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" class="fill-slate-800 dark:fill-slate-100 text-[10px] font-bold">${toFa(p.ex.taraz)}</text>
+                  <text x="${p.x}" y="${H - 2}" text-anchor="middle" class="fill-slate-400 text-[9px]">${p.ex.title.replace('آزمون ', '')}</text>
+                </g>
+              `).join('')}
+            </svg>
+          </div>
+
+          <div class="surface-card p-4 space-y-3">
+            <div class="flex justify-between text-xs">
+              <span class="font-extrabold text-slate-900 dark:text-white">درصد واقعی و هدف (${sel.title})</span>
+              <span class="text-slate-400 text-[11px]">${sel.date}</span>
+            </div>
+            ${SPECIALTY_KEYS.map(k => {
+              const d = sel.subjects[k] || { actual: 0, target: 60 };
+              return `
+                <div class="space-y-1.5">
+                  <div class="flex justify-between text-xs tabular">
+                    <span class="font-bold text-slate-700 dark:text-slate-200">${SUB_LABEL[k]}</span>
+                    <span><span class="text-[11px] text-slate-400">هدف ${toFa(d.target)}٪ • </span><strong class="text-blue-600 dark:text-blue-400">${toFa(d.actual)}٪</strong></span>
+                  </div>
+                  <div class="relative h-2 bg-[#EFF6FF] dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-blue-600 dark:bg-blue-400 rounded-full" style="width:${Math.max(0, Math.min(100, d.actual))}%"></div>
+                    <div class="absolute top-0 bottom-0 w-0.5 bg-slate-900/40 dark:bg-white/60" style="right:${Math.min(100, d.target)}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="surface-card p-4 bg-[#EFF6FF] dark:bg-[#111B2E] border-blue-200/80 dark:border-blue-900/60 space-y-1.5">
+            <div class="flex items-center gap-1.5 text-xs font-extrabold text-blue-700 dark:text-blue-400">
+              ${ICONS.heart}<span>یادداشت هفتگی مشاور</span>
+            </div>
+            <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">${state.meta.counselorNote}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectExam(id) { ui.selectedExamId = id; renderApp(); }
+
+    function openNewExamSheet() {
+      openSheet(`
+        <div class="space-y-3.5">
+          <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">ثبت کارنامه آزمون جدید</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="neTitle" type="text" placeholder="مثلاً آزمون ۱۵ آبان" class="px-3 py-2.5 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs" />
+            <input id="neTaraz" type="number" placeholder="تراز کل" class="px-3 py-2.5 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs" />
+          </div>
+          <div class="space-y-2">
+            ${SPECIALTY_KEYS.map(k => `
+              <div class="grid grid-cols-3 gap-2 items-center">
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-200">${SUB_LABEL[k]}</span>
+                <input id="neAct_${k}" type="number" placeholder="درصد واقعی" class="py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs text-center" />
+                <input id="neTgt_${k}" type="number" value="60" placeholder="هدف" class="py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs text-center" />
+              </div>
+            `).join('')}
+          </div>
+          <button onclick="saveNewExam()" class="w-full py-3 rounded-2xl btn-ocean text-xs font-bold">ثبت کارنامه</button>
+        </div>
+      `);
+    }
+
+    function saveNewExam() {
+      const title = (document.getElementById('neTitle')?.value || '').trim();
+      const taraz = parseInt(document.getElementById('neTaraz')?.value) || 6000;
+      if (!title) { showToast('عنوان آزمون را وارد کنید'); return; }
+      const subjects = {};
+      SPECIALTY_KEYS.forEach(k => {
+        subjects[k] = {
+          actual: parseInt(document.getElementById(`neAct_${k}`)?.value) || 0,
+          target: parseInt(document.getElementById(`neTgt_${k}`)?.value) || 60
+        };
+      });
+      const ex = { id: 'ex_' + Date.now(), title, date: 'ثبت جدید', taraz, subjects };
+      state.exams.unshift(ex);
+      ui.selectedExamId = ex.id;
+      saveCloudState();
+      closeSheet();
+      renderApp();
+      showToast('کارنامه جدید ثبت شد');
+    }
+
+    /* =========================================================================
+       ۱۳. پنل مخفی مشاور (واکنش‌گرا تا ۱۱۲۰px روی دسکتاپ + ۵ تب کامل)
+       ========================================================================= */
+    function renderCounselorPanel() {
+      const tabs = [
+        { id: 'dashboard', label: 'داشبورد و فید', icon: ICONS.feed },
+        { id: 'builder', label: 'برنامه‌ساز', icon: ICONS.layers },
+        { id: 'books', label: 'کتابخانه و جبران', icon: ICONS.bookOpen },
+        { id: 'ai', label: 'تزریق هوشمند', icon: ICONS.code },
+        { id: 'settings', label: 'آنلاین‌سازی و تنظیمات', icon: ICONS.sliders }
+      ];
+      let body = '';
+      if (ui.counselorTab === 'dashboard') body = renderCounselorDashboard();
+      else if (ui.counselorTab === 'builder') body = renderCounselorBuilder();
+      else if (ui.counselorTab === 'books') body = renderCounselorBooks();
+      else if (ui.counselorTab === 'ai') body = renderCounselorAI();
+      else body = renderCounselorSettings();
+
+      return `
+        <div class="space-y-4">
+          <div class="grid grid-cols-5 gap-1.5 bg-white dark:bg-[#111B2E] p-1.5 rounded-2xl border border-[#E2ECF7] dark:border-[#1E2E4A]">
+            ${tabs.map(t => `
+              <button onclick="setCounselorTab('${t.id}')" class="py-2.5 px-2 rounded-xl flex flex-col sm:flex-row items-center justify-center gap-1.5 text-[10px] sm:text-xs font-bold transition ${ui.counselorTab === t.id ? 'btn-ocean' : 'text-slate-500'}">
+                ${t.icon}<span>${t.label}</span>
+              </button>
+            `).join('')}
+          </div>
+          ${body}
+        </div>
+      `;
+    }
+
+    function setCounselorTab(t) { ui.counselorTab = t; if (t === 'builder') syncBuilderDropdowns(); renderApp(); }
+
+    /* ۱. داشبورد و فید زنده */
+    function renderCounselorDashboard() {
+      const rail = calcRailRatio();
+      const subMins = {}; SUBJECTS.forEach(s => subMins[s.key] = 0);
+      let tastiMins = 0, tashrihiMins = 0;
+      Object.values(state.weeklyPlan).forEach(arr => {
+        (arr || []).forEach(t => {
+          const m = t.actualMinutes || t.targetMinutes || 0;
+          if (subMins[t.subject] !== undefined) subMins[t.subject] += m;
+          if (t.studyType === 'nahayi') tashrihiMins += m; else tastiMins += m;
+        });
+      });
+      subMins.omoomi += 45 * 7;
+      tashrihiMins += 45 * 7;
+      const totalMin = Object.values(subMins).reduce((a, b) => a + b, 0) || 1;
+      const tastiPct = Math.round((tastiMins / ((tastiMins + tashrihiMins) || 1)) * 100);
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="space-y-4">
+            <div class="surface-card p-4 space-y-3.5">
+              <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">تحلیل تعادل هفته</h3>
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px] font-bold tabular">
+                  <span class="text-blue-600 dark:text-blue-400">ریل آزمون: ${toFa(rail.examPct)}٪</span>
+                  <span class="text-slate-500">ریل جبران: ${toFa(rail.catchupPct)}٪</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden flex">
+                  <div class="h-full bg-blue-600" style="width:${rail.examPct}%"></div>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px] font-bold tabular">
+                  <span class="text-blue-600 dark:text-blue-400">تستی: ${toFa(tastiPct)}٪</span>
+                  <span class="text-sky-600 dark:text-sky-400">تشریحی: ${toFa(100 - tastiPct)}٪</span>
+                </div>
+                <div class="h-2 rounded-full bg-sky-200 dark:bg-sky-900/60 overflow-hidden flex">
+                  <div class="h-full bg-blue-600" style="width:${tastiPct}%"></div>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-[#E2ECF7] dark:border-[#1E2E4A] space-y-2">
+                ${SUBJECTS.map(s => {
+                  const pct = Math.round((subMins[s.key] / totalMin) * 100);
+                  return `
+                    <div class="space-y-1">
+                      <div class="flex justify-between text-[11px] tabular">
+                        <span class="font-bold text-slate-700 dark:text-slate-200">${s.label}</span>
+                        <span class="text-slate-500">${toFa(Math.round(subMins[s.key] / 60 * 10) / 10)} س (${toFa(pct)}٪)</span>
+                      </div>
+                      <div class="h-1.5 bg-[#EFF6FF] dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-blue-600 dark:bg-blue-400 rounded-full" style="width:${pct}%"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="surface-card p-4 space-y-2.5">
+              <div class="flex items-center gap-1.5 text-xs font-extrabold text-slate-900 dark:text-white">
+                ${ICONS.inbox}<span>صندوق جبرانی خودکار (${toFa((state.silentBacklog || []).length)})</span>
+              </div>
+              ${(state.silentBacklog || []).length === 0 ? `<p class="text-xs text-slate-400">صندوق جبرانی خالی است</p>` : state.silentBacklog.map(item => `
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120]">
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">${SUB_LABEL[item.subject]} — ${item.title}</div>
+                    ${item.source ? `<div class="text-[10px] text-slate-400">${item.source}</div>` : ''}
+                  </div>
+                  <select onchange="rescheduleBacklog('${item.id}', this.value)" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#111B2E] border border-[#E2ECF7] dark:border-[#1E2E4A] text-[10px] font-bold text-blue-600">
+                    <option value="">انتقال به روز...</option>
+                    ${DAYS.map(d => `<option value="${d.key}">${d.label}</option>`).join('')}
+                  </select>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-extrabold text-slate-700 dark:text-slate-200 px-1">فید آنلاین گزارش‌های شبانه میوی</h3>
+            ${state.checkins.map(c => {
+              const mObj = MOOD_META.find(x => x.val === c.mood) || MOOD_META[1];
+              return `
+                <div class="surface-card p-4 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-slate-900 dark:text-white">${c.dateLabel}</span>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 text-[10px] font-bold">
+                      ${mObj.icon}<span>${mObj.label}</span>
+                    </span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 text-[11px] tabular text-slate-600 dark:text-slate-300">
+                    <div class="p-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] text-center">مطالعه: <strong>${toFa(Math.floor(c.studyMinutes / 60))}س ${toFa(c.studyMinutes % 60)}د</strong></div>
+                    <div class="p-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] text-center">تست: <strong>${toFa(c.testsSolved)}</strong></div>
+                    <div class="p-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] text-center">اولویت: <strong>${toFa(c.starredDone)}/${toFa(c.starredTotal)}</strong></div>
+                  </div>
+                  <div class="text-[11px] text-slate-500 tabular">بیداری: ${toFa(c.wake)} • خواب: ${toFa(c.sleep)}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function rescheduleBacklog(id, dayKey) {
+      if (!dayKey) return;
+      const idx = state.silentBacklog.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const [item] = state.silentBacklog.splice(idx, 1);
+      if (!state.weeklyPlan[dayKey]) state.weeklyPlan[dayKey] = [];
+      state.weeklyPlan[dayKey].push({ ...item, id: 't_' + Date.now(), completed: false, actualMinutes: 0, actualTests: 0, markedTests: [] });
+      saveCloudState();
+      renderApp();
+      showToast(`به برنامه ${DAY_LABEL[dayKey]} منتقل شد`);
+    }
+
+    /* ۲. برنامه‌ساز هوشمند (۲ ستونه روی دسکتاپ) */
+    function syncBuilderDropdowns() {
+      const bks = state.books.filter(b => b.subject === ui.builder.subject);
+      if (!bks.some(b => b.id === ui.builder.bookId)) ui.builder.bookId = bks[0]?.id || '';
+      const chs = bks.find(b => b.id === ui.builder.bookId)?.chapters || [];
+      if (!chs.some(c => c.id === ui.builder.chapterId)) ui.builder.chapterId = chs[0]?.id || '';
+      const subs = chs.find(c => c.id === ui.builder.chapterId)?.subsections || [];
+      if (!subs.some(s => s.id === ui.builder.subsectionId)) ui.builder.subsectionId = subs[0]?.id || '';
+      recalcBuilder();
+    }
+
+    function recalcBuilder() {
+      const sub = state.books.find(b => b.id === ui.builder.bookId)?.chapters.find(c => c.id === ui.builder.chapterId)?.subsections.find(s => s.id === ui.builder.subsectionId);
+      if (sub) {
+        const start = ui.builder.multiplier === 'فقط زوج‌ها' ? 2 : Math.min(sub.totalTests, (sub.lastTestNumber || 0) + 1);
+        const step = (ui.builder.multiplier === 'فقط فردها' || ui.builder.multiplier === 'فقط زوج‌ها') ? 2 : ui.builder.multiplier === 'مضرب ۳' ? 3 : 1;
+        ui.builder.startNum = start;
+        ui.builder.endNum = Math.min(sub.totalTests, start + (20 * step) - 1);
+      }
+      ui.builder.targetTests = calcTestsCount(ui.builder.startNum, ui.builder.endNum, ui.builder.multiplier);
+      ui.builder.targetMinutes = estimateMinutes(ui.builder.subject, ui.builder.studyType, ui.builder.targetTests);
+    }
+
+    function onBuilderChange(field, val) {
+      ui.builder[field] = val;
+      if (['subject', 'bookId', 'chapterId'].includes(field)) syncBuilderDropdowns();
+      else if (['subsectionId', 'multiplier', 'studyType'].includes(field)) recalcBuilder();
+      else if (['startNum', 'endNum'].includes(field)) {
+        ui.builder.targetTests = calcTestsCount(ui.builder.startNum, ui.builder.endNum, ui.builder.multiplier);
+        ui.builder.targetMinutes = estimateMinutes(ui.builder.subject, ui.builder.studyType, ui.builder.targetTests);
+      }
+      renderApp();
+    }
+
+    function renderCounselorBuilder() {
+      const b = ui.builder;
+      const bks = state.books.filter(x => x.subject === b.subject);
+      const chs = bks.find(x => x.id === b.bookId)?.chapters || [];
+      const subs = chs.find(x => x.id === b.chapterId)?.subsections || [];
+      const dayTasks = state.weeklyPlan[b.day] || [];
+      const commits = state.fixedCommitments[b.day] || [];
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- ستون راست: فرم ساخت پارت متصل به کتاب -->
+          <div class="surface-card p-4 space-y-3">
+            <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">ساخت پارت جدید متصل به بانک کتاب</h3>
+
+            <div class="grid grid-cols-2 gap-1.5 bg-[#F4F8FC] dark:bg-[#0B1120] p-1 rounded-xl">
+              <button onclick="onBuilderChange('rail','exam')" class="py-1.5 rounded-lg text-[11px] font-bold ${b.rail === 'exam' ? 'bg-blue-600 text-white' : 'text-slate-500'}">ریل آزمون (پیشروی)</button>
+              <button onclick="onBuilderChange('rail','catchup')" class="py-1.5 rounded-lg text-[11px] font-bold ${b.rail === 'catchup' ? 'bg-slate-700 text-white' : 'text-slate-500'}">ریل جبران (از صفر)</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <select onchange="onBuilderChange('day', this.value)" class="px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold">
+                ${DAYS.map(d => `<option value="${d.key}" ${b.day === d.key ? 'selected' : ''}>${d.label}</option>`).join('')}
+              </select>
+              <select onchange="onBuilderChange('subject', this.value)" class="px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold">
+                ${SUBJECTS.map(s => `<option value="${s.key}" ${b.subject === s.key ? 'selected' : ''}>${s.label}</option>`).join('')}
+              </select>
+            </div>
+
+            ${bks.length ? `
+              <select onchange="onBuilderChange('bookId', this.value)" class="w-full px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold">
+                ${bks.map(x => `<option value="${x.id}" ${b.bookId === x.id ? 'selected' : ''}>${x.title}</option>`).join('')}
+              </select>
+              <select onchange="onBuilderChange('chapterId', this.value)" class="w-full px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs">
+                ${chs.map(x => `<option value="${x.id}" ${b.chapterId === x.id ? 'selected' : ''}>${x.title}</option>`).join('')}
+              </select>
+              <select onchange="onBuilderChange('subsectionId', this.value)" class="w-full px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs">
+                ${subs.map(x => `<option value="${x.id}" ${b.subsectionId === x.id ? 'selected' : ''}>${x.title} (تا ${toFa(x.lastTestNumber || 0)}/${toFa(x.totalTests)})</option>`).join('')}
+              </select>
+            ` : ''}
 
             <div class="grid grid-cols-2 gap-2">
               <div>
@@ -1877,6 +2610,23 @@
           const incoming = (d.weeklyPlan[day.key] || []).map(t => ({
             rail: 'exam', completed: false, actualMinutes: 0, actualTests: 0, correct: null, wrong: null, blank: null, percent: null, markedTests: [], syncedToBook: false, ...t
           }));
+          if (ui.aiSmartMerge) {
+            const preservedCompleted = (state.weeklyPlan[day.key] || []).filter(t => t.completed);
+            const preservedIds = new Set(preservedCompleted.map(t => t.id));
+            state.weeklyPlan[day.key] = [...preservedCompleted, ...incoming.filter(t => !preservedIds.has(t.id))];
+          } else {
+            state.weeklyPlan[day.key] = incoming;
+          }
+        });
+      }
+
+      ui.aiRawJson = '';
+      ui.aiPreview = null;
+      saveCloudState();
+      renderApp();
+      showToast(ui.aiSmartMerge ? 'ادغام امن با حفظ سوابق میوی انجام شد' : 'برنامه جدید جایگزین شد');
+    }
+
     /* ۵. آنلاین‌سازی (Supabase) و تنظیمات */
     function renderCounselorSettings() {
       return `
