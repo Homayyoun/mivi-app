@@ -202,7 +202,7 @@
     <span id="toastText"></span>
   </div>
 
-  <!-- منطق اپلیکیشن + تقویم شمسی زنده به وقت ایران + همگام‌سازی واقعی ابری Supabase -->
+  <!-- منطق کامل اپلیکیشن + تقویم شمسی زنده به وقت ایران + همگام‌سازی واقعی ابری Supabase -->
   <script>
     /* =========================================================================
        تنظیمات پیش‌فرض Supabase (متصل به پروژه واقعی با کلید Publishable جدید)
@@ -273,7 +273,7 @@
     };
 
     /* =========================================================================
-       ۲. ثابت‌ها، تقویم کامل قلم‌چی ۱۴۰۵-۱۴۰۶، برنامه مدرسه صفورا و ۶ کتاب عمومی
+       ۲. ثابت‌ها، تقویم کامل قلم‌چی ۱۴۰۵-۱۴۰۶، برنامه دبیرستان صفورا و ۶ کتاب عمومی
        ========================================================================= */
     const SUBJECTS = [
       { key: 'hesaban', label: 'حسابان' },
@@ -777,6 +777,7 @@
       counselorTab: 'dashboard',
       syncStatus: 'local',
       lastSyncTime: '—',
+      lastSyncError: null,
       aiRawJson: '',
       aiSmartMerge: true,
       aiPreview: null,
@@ -791,6 +792,7 @@
     let pollHandle = null;
     let lastRemoteUpdatedAt = null;
     let isPushing = false;
+    let hasPendingLocalChanges = false;
 
     function normalizeSupabaseUrl(url) {
       return String(url || '').trim().replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
@@ -809,8 +811,8 @@
     function isUserTyping() {
       const el = document.activeElement;
       if (!el) return false;
-      const tag = el.tagName;
-      return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+      const tag = (el.tagName || '').toUpperCase();
+      return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
     }
 
     function loadLocalState() {
@@ -840,7 +842,7 @@
     }
 
     async function pullFromSupabase(silent = true) {
-      if (!hasSupabase() || isPushing) {
+      if (!hasSupabase() || isPushing || (silent && hasPendingLocalChanges)) {
         if (!hasSupabase()) {
           ui.syncStatus = 'local';
           updateSyncDot();
@@ -858,6 +860,7 @@
         }
         const rows = await res.json();
         ui.syncStatus = 'online';
+        ui.lastSyncError = null;
         stampSyncTime();
         updateSyncDot();
 
@@ -871,6 +874,7 @@
             state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), rows[0].payload);
             if (runningLocalTimer) state.activeTimer = runningLocalTimer;
             lastRemoteUpdatedAt = remoteTs;
+            hasPendingLocalChanges = false;
             localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
             renderApp();
           }
@@ -881,28 +885,30 @@
         }
       } catch (e) {
         console.error('Supabase pull error:', e);
-        ui.syncStatus = 'local';
+        ui.syncStatus = 'error';
+        ui.lastSyncError = String(e.message || 'خطا در اتصال به ابر');
         updateSyncDot();
         if (!silent) {
           const hint = String(e.message || '').includes('404')
             ? 'جدول mivi_state در SQL Editor ساخته نشده است'
             : `خطا در اتصال (${e.message || 'بررسی اینترنت و کلید'})`;
           showToast(hint);
+          renderApp();
         }
       }
     }
 
     async function pushToSupabase(silent = true) {
-      if (!hasSupabase()) return;
+      if (!hasSupabase()) return false;
       isPushing = true;
       try {
         const baseUrl = normalizeSupabaseUrl(sbConfig.url);
         const nowIso = new Date().toISOString();
-        const res = await fetch(`${baseUrl}/rest/v1/mivi_state`, {
+        const res = await fetch(`${baseUrl}/rest/v1/mivi_state?on_conflict=id`, {
           method: 'POST',
           headers: getSupabaseHeaders({
             'Content-Type': 'application/json',
-            'Prefer': 'resolution=merge-duplicates'
+            'Prefer': 'resolution=merge-duplicates,return=representation'
           }),
           body: JSON.stringify({
             id: 'main',
@@ -914,28 +920,37 @@
           const errText = await res.text().catch(() => '');
           throw new Error(`HTTP ${res.status}${errText ? ' — ' + errText.slice(0, 80) : ''}`);
         }
-        lastRemoteUpdatedAt = nowIso;
+        const savedRows = await res.json().catch(() => []);
+        lastRemoteUpdatedAt = (savedRows && savedRows[0] && savedRows[0].updated_at) ? savedRows[0].updated_at : nowIso;
+        hasPendingLocalChanges = false;
         ui.syncStatus = 'online';
+        ui.lastSyncError = null;
         stampSyncTime();
         updateSyncDot();
-        if (!silent) showToast('اطلاعات با موفقیت روی ابر ذخیره شد');
+        if (!silent) showToast('روی ابر ذخیره شد');
+        return true;
       } catch (e) {
         console.error('Supabase push error:', e);
-        ui.syncStatus = 'local';
+        ui.syncStatus = 'error';
+        ui.lastSyncError = String(e.message || 'خطا در ارسال به ابر');
         updateSyncDot();
-        if (!silent) showToast(`خطا در ارسال به ابر (${e.message || 'نامشخص'})`);
+        if (!silent) showToast(`ذخیره ابری ناموفق بود (${e.message || 'بررسی تنظیمات'})`);
+        if (ui.isCounselor && ui.counselorTab === 'settings') renderApp();
+        return false;
       } finally {
         isPushing = false;
       }
     }
 
     function saveCloudState() {
+      hasPendingLocalChanges = true;
       try {
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
       if (hasSupabase()) {
-        pushToSupabase(true);
+        return pushToSupabase(true);
       }
+      return Promise.resolve(false);
     }
 
     async function initCloudSync() {
@@ -958,6 +973,7 @@
       localStorage.setItem(SUPABASE_CONFIG_KEY, JSON.stringify(sbConfig));
       if (!hasSupabase()) {
         ui.syncStatus = 'local';
+        ui.lastSyncError = null;
         clearInterval(pollHandle);
         updateSyncDot();
         renderApp();
@@ -973,9 +989,13 @@
     function updateSyncDot() {
       const dot = document.getElementById('syncDot');
       if (!dot) return;
-      dot.className = ui.syncStatus === 'online'
-        ? 'w-2 h-2 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15 shrink-0'
-        : 'w-2 h-2 rounded-full bg-sky-500 ring-4 ring-sky-500/15 shrink-0';
+      if (ui.syncStatus === 'online') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15 shrink-0';
+      } else if (ui.syncStatus === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500 ring-4 ring-rose-500/15 shrink-0';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-sky-500 ring-4 ring-sky-500/15 shrink-0';
+      }
     }
 
     /* =========================================================================
@@ -1011,7 +1031,7 @@
     }
 
     function getActiveExam() {
-      return QALAMCHI_EXAMS.find(e => e.id === state.meta.activeExamId) || QALAMCHI_EXAMS.find(e => e.id === '4dey') || QALAMCHI_EXAMS[0];
+      return QALAMCHI_EXAMS.find(e => e.id === state.meta.activeExamId) || QALAMCHI_EXAMS[6];
     }
 
     function findBookName(bookId) {
@@ -1086,7 +1106,7 @@
     }
 
     /* =========================================================================
-       ۷. موتور تایمر دقیق مبتنی بر Date.now() (بدون صدای باران)
+       ۷. موتور تایمر دقیق مبتنی بر Date.now() (بدون صدای باران، مقاوم در برابر قفل صفحه)
        ========================================================================= */
     let timerTickHandle = null;
 
@@ -1279,7 +1299,7 @@
             <h3 class="text-base font-extrabold text-slate-900 dark:text-white">پنل مشاور</h3>
             <p class="text-xs text-slate-500 mt-1">رمز ورود را وارد کنید</p>
           </div>
-          <input id="pinField" type="password" inputmode="numeric" maxlength="8" placeholder="رمز ورود" onkeydown="if(event.key==='Enter') verifyPin()" class="w-full px-4 py-3 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-center text-lg tracking-widest font-bold focus:outline-none focus:border-blue-500" />
+          <input id="pinField" type="password" inputmode="numeric" maxlength="8" placeholder="رمز ورود" onkeydown="if(event.key==='Enter')verifyPin()" class="w-full px-4 py-3 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-center text-lg tracking-widest font-bold focus:outline-none focus:border-blue-500" />
           <div class="flex gap-2">
             <button onclick="verifyPin()" class="flex-1 py-3 rounded-2xl btn-ocean text-xs font-bold">ورود</button>
             <button onclick="closeSheet()" class="px-5 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold">انصراف</button>
@@ -1355,13 +1375,16 @@
       const exitBtn = document.getElementById('exitCounselorBtn');
       const bottomNav = document.getElementById('bottomNav');
       const main = document.getElementById('mainContent');
+      const iranNow = getIranNowParts();
 
       if (ui.isCounselor) {
         shell.classList.add('counselor-wide');
         document.getElementById('headerTitle').textContent = 'پنل مشاور';
         document.getElementById('headerSub').textContent = ui.syncStatus === 'online'
-          ? `متصل به ابر Supabase • آخرین همگام‌سازی ${ui.lastSyncTime}`
-          : 'ذخیره محلی آفلاین (برای آنلاین‌سازی به تب آخر برو)';
+          ? `${iranNow.formattedDate} • متصل به ابر (${ui.lastSyncTime})`
+          : ui.syncStatus === 'error'
+          ? `${iranNow.formattedDate} • خطا در اتصال ابر (تب تنظیمات را ببین)`
+          : `${iranNow.formattedDate} • ذخیره محلی آفلاین`;
         exitBtn.classList.remove('hidden'); exitBtn.classList.add('inline-flex');
         bottomNav.classList.add('hidden');
         main.innerHTML = renderCounselorPanel();
@@ -1370,11 +1393,10 @@
       }
 
       shell.classList.remove('counselor-wide');
-      const iranNow = getIranNowParts();
       const activeEx = getActiveExam();
-      const examDaysLeft = getDaysUntil(activeEx.isoDate);
+      const examDays = getDaysUntil(activeEx.isoDate);
       document.getElementById('headerTitle').textContent = 'مسیر میوی';
-      document.getElementById('headerSub').textContent = `${iranNow.formattedDate} • ${toFa(examDaysLeft)} روز تا ${activeEx.title} • ${toFa(getKonkurDaysLeft())} روز تا کنکور`;
+      document.getElementById('headerSub').textContent = `${iranNow.formattedDate} • ${toFa(examDays)} روز تا ${activeEx.title}`;
       exitBtn.classList.add('hidden'); exitBtn.classList.remove('inline-flex');
       bottomNav.classList.remove('hidden');
 
@@ -1396,7 +1418,7 @@
     }
 
     /* =========================================================================
-       ۱۱. تب ۱ میوی: «امروز» (نوار ۷ روزه + برنامه مدرسه صفورا + حالت پنج‌شنبه/جمعه + قدم بعدی + تیک ۲ ثانیه‌ای)
+       ۱۱. تب ۱ میوی: «امروز» (نوار ۷ روزه + برنامه صفورا + قدم بعدی + تیک ۲ ثانیه‌ای)
        ========================================================================= */
     function selectDay(dayKey) { ui.selectedDay = dayKey; renderApp(); }
 
@@ -1419,12 +1441,12 @@
     }
 
     function renderTodayTab() {
-      const todayKey = getTodayDayKey();
       const commits = state.fixedCommitments[ui.selectedDay] || [];
       const isExamWeek = state.meta.weekPhase === 'week2';
       const isSpecialThursday = isExamWeek && ui.selectedDay === 'thursday';
       const isSpecialFriday = isExamWeek && ui.selectedDay === 'friday';
       const activeEx = getActiveExam();
+      const todayKey = getTodayDayKey();
 
       const allTasks = state.weeklyPlan[ui.selectedDay] || [];
       const tasks = ui.lowEnergy ? allTasks.filter(t => t.isStarred) : allTasks;
@@ -1444,25 +1466,23 @@
               const isToday = d.key === todayKey;
               const count = (state.weeklyPlan[d.key] || []).length;
               return `
-                <button onclick="selectDay('${d.key}')" class="py-2 rounded-xl flex flex-col items-center gap-1 transition ${isSel ? 'btn-ocean' : isToday ? 'bg-[#EFF6FF] dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 ring-1 ring-blue-300 dark:ring-blue-700' : 'text-slate-500 dark:text-slate-400'}">
+                <button onclick="selectDay('${d.key}')" class="py-2 rounded-xl flex flex-col items-center gap-1 transition relative ${isSel ? 'btn-ocean' : 'text-slate-500 dark:text-slate-400'}">
                   <span class="text-[11px] font-extrabold">${d.short}</span>
                   <span class="w-1.5 h-1.5 rounded-full ${count > 0 ? (isSel ? 'bg-white' : 'bg-blue-400') : 'bg-transparent'}"></span>
+                  ${isToday && !isSel ? `<span class="w-3 h-0.5 rounded-full bg-blue-500 absolute bottom-0.5"></span>` : ''}
                 </button>
               `;
             }).join('')}
           </div>
 
-          <!-- کارت جمع‌وجور برنامه مدرسه و ساعات ثابت روز انتخابی -->
+          <!-- ساعات ثابت مدرسه صفورا و کلاس‌های روز انتخابی -->
           ${commits.length ? `
-            <div class="surface-card px-3.5 py-3 space-y-2">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-1.5 text-[11px] font-extrabold text-blue-600 dark:text-blue-400">
-                  ${ICONS.school}<span>برنامه ثابت ${DAY_LABEL[ui.selectedDay]}</span>
-                </div>
-                ${ui.selectedDay === todayKey ? `<span class="px-2 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 text-[9px] font-bold">امروز</span>` : ''}
+            <div class="surface-card p-3 bg-white/80 dark:bg-[#111B2E] space-y-1.5">
+              <div class="flex items-center gap-1.5 text-[10px] font-extrabold text-blue-600 dark:text-blue-400">
+                ${ICONS.school}<span>برنامه ثابت ${DAY_LABEL[ui.selectedDay]}</span>
               </div>
               <div class="flex flex-wrap gap-1.5">
-                ${commits.map(c => `<span class="px-2.5 py-1 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-[10px] font-semibold text-slate-700 dark:text-slate-200 leading-relaxed">${c}</span>`).join('')}
+                ${commits.map(c => `<span class="px-2.5 py-1 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-[10px] font-semibold text-slate-600 dark:text-slate-300 tabular">${c}</span>`).join('')}
               </div>
             </div>
           ` : ''}
@@ -1653,7 +1673,7 @@
       `;
     }
 
-    /* تیک ۲ ثانیه‌ای و ثبت اختیاری درصد / تست نشان‌دار */
+    /* تیک ۲ ثانیه‌ای و ثبت اختیاری درصد (با برچسب‌های واضح درست/غلط/نزده) و تست نشان‌دار */
     let activeOptionalTaskId = null;
 
     function quickToggleTask(taskId, ev) {
@@ -1704,15 +1724,24 @@
             <h3 class="text-sm font-extrabold text-slate-900 dark:text-white mt-0.5">${task.title}</h3>
           </div>
 
-          <div class="p-3.5 rounded-2xl bg-[#EFF6FF] dark:bg-blue-950/40 border border-blue-200/70 dark:border-blue-900 space-y-2">
+          <div class="p-3.5 rounded-2xl bg-[#EFF6FF] dark:bg-blue-950/40 border border-blue-200/70 dark:border-blue-900 space-y-2.5">
             <div class="flex justify-between text-[11px] font-bold text-blue-700 dark:text-blue-300">
               <span>ثبت درصد کنکوری (اختیاری)</span>
               <span id="livePctVal" class="tabular">${toFa(task.percent ?? 0)}٪</span>
             </div>
             <div class="grid grid-cols-3 gap-2">
-              <input id="optC" type="number" min="0" placeholder="درست" value="${task.correct ?? ''}" oninput="calcLivePct()" class="py-2 rounded-xl bg-white dark:bg-[#111B2E] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold text-center" />
-              <input id="optW" type="number" min="0" placeholder="غلط" value="${task.wrong ?? ''}" oninput="calcLivePct()" class="py-2 rounded-xl bg-white dark:bg-[#111B2E] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold text-center" />
-              <input id="optB" type="number" min="0" placeholder="نزده" value="${task.blank ?? ''}" oninput="calcLivePct()" class="py-2 rounded-xl bg-white dark:bg-[#111B2E] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold text-center" />
+              <div>
+                <label for="optC" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1 text-center">درست</label>
+                <input id="optC" type="number" min="0" placeholder="۰" value="${task.correct ?? ''}" oninput="calcLivePct()" class="w-full py-2 rounded-xl bg-white dark:bg-[#111B2E] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold text-center tabular" />
+              </div>
+              <div>
+                <label for="optW" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1 text-center">غلط</label>
+                <input id="optW" type="number" min="0" placeholder="۰" value="${task.wrong ?? ''}" oninput="calcLivePct()" class="w-full py-2 rounded-xl bg-white dark:bg-[#111B2E] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold text-center tabular" />
+              </div>
+              <div>
+                <label for="optB" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1 text-center">نزده</label>
+                <input id="optB" type="number" min="0" placeholder="۰" value="${task.blank ?? ''}" oninput="calcLivePct()" class="w-full py-2 rounded-xl bg-white dark:bg-[#111B2E] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold text-center tabular" />
+              </div>
             </div>
           </div>
 
@@ -1793,11 +1822,11 @@
       const tests = todayList.reduce((s, t) => s + (t.actualTests || 0), 0);
       const starredTotal = todayList.filter(t => t.isStarred).length;
       const starredDone = todayList.filter(t => t.isStarred && t.completed).length;
-      const liveDate = getIranNowParts().formattedDate;
+      const iranNow = getIranNowParts();
 
       state.checkins.unshift({
         id: 'ck_' + Date.now(),
-        dateLabel: liveDate,
+        dateLabel: iranNow.formattedDate,
         mood: ui.checkinDraft.mood, wake: ui.checkinDraft.wake, sleep: ui.checkinDraft.sleep,
         studyMinutes: mins, testsSolved: tests, starredDone, starredTotal
       });
@@ -1813,6 +1842,7 @@
        ========================================================================= */
     function renderPathTab() {
       const activeEx = getActiveExam();
+      const examDaysLeft = getDaysUntil(activeEx.isoDate);
       const activeTopics = [];
       state.books.forEach(bk => (bk.chapters || []).filter(ch => ch.isExamActive).forEach(ch => activeTopics.push({ book: bk, chapter: ch })));
       const activeCatchups = (state.catchupTopics || []).filter(c => c.activeThisWeek);
@@ -1849,11 +1879,14 @@
 
           <!-- مباحث آزمون پیشِ رو (فقط همین آزمون) -->
           <div class="surface-card p-4 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">مباحث ${activeEx.title}</h3>
-              <span class="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 text-[10px] font-bold">زوج‌کتاب: ${state.meta.zojKetab === 'dahom' ? 'دهم' : 'یازدهم'}</span>
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h3 class="text-xs font-extrabold text-slate-900 dark:text-white truncate">مباحث ${activeEx.title}</h3>
+                <div class="text-[10px] text-slate-500 mt-0.5 tabular">${activeEx.date} • ${toFa(examDaysLeft)} روز مانده</div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 text-[10px] font-bold shrink-0">زوج‌کتاب: ${state.meta.zojKetab === 'dahom' ? 'دهم' : 'یازدهم'}</span>
             </div>
-            ${activeTopics.map(({ book, chapter }) => `
+            ${activeTopics.length === 0 ? `<p class="text-xs text-slate-400 text-center py-2">هنوز فصلی برای این آزمون فعال نشده است</p>` : activeTopics.map(({ book, chapter }) => `
               <div class="p-3 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] flex items-center gap-2.5">
                 <div class="w-8 h-8 rounded-xl bg-white dark:bg-[#111B2E] text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">${ICONS[book.subject]}</div>
                 <div class="min-w-0">
@@ -2016,7 +2049,7 @@
     }
 
     /* =========================================================================
-       ۱۳. تب ۳ میوی: «پیشرفت من» (کارنامه شفاف بدون ریشه‌یابی و بدون کارنامه ۲۰ نهایی)
+       ۱۳. تب ۳ میوی: «پیشرفت من» (کارنامه شفاف قلم‌چی + یادداشت مشاور)
        ========================================================================= */
     function renderProgressTab() {
       const exams = state.exams || [];
@@ -2028,8 +2061,8 @@
 
       const chrono = [...exams].reverse();
       const W = 340, H = 115, px = 28, py = 22;
-      const minT = Math.min(...chrono.map(e => e.taraz)) - 180;
-      const maxT = Math.max(...chrono.map(e => e.taraz)) + 180;
+      const minT = chrono.length ? Math.min(...chrono.map(e => e.taraz)) - 180 : 5000;
+      const maxT = chrono.length ? Math.max(...chrono.map(e => e.taraz)) + 180 : 7000;
       const pts = chrono.map((ex, i) => {
         const x = chrono.length === 1 ? W / 2 : px + (i * (W - 2 * px) / (chrono.length - 1));
         const y = H - py - ((ex.taraz - minT) / (maxT - minT || 1)) * (H - 2 * py);
@@ -2061,39 +2094,43 @@
                 ${ICONS.plus}<span>ثبت کارنامه</span>
               </button>
             </div>
-            <svg viewBox="0 0 ${W} ${H}" class="w-full h-28">
-              <path d="${pathD}" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-              ${pts.map(p => `
-                <g onclick="selectExam('${p.ex.id}')" class="cursor-pointer">
-                  <circle cx="${p.x}" cy="${p.y}" r="${p.ex.id === sel.id ? 5.5 : 4}" fill="${p.ex.id === sel.id ? '#2563EB' : '#FFFFFF'}" stroke="#2563EB" stroke-width="2" />
-                  <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" class="fill-slate-800 dark:fill-slate-100 text-[10px] font-bold">${toFa(p.ex.taraz)}</text>
-                  <text x="${p.x}" y="${H - 2}" text-anchor="middle" class="fill-slate-400 text-[9px]">${p.ex.title.replace('آزمون ', '')}</text>
-                </g>
-              `).join('')}
-            </svg>
+            ${pts.length ? `
+              <svg viewBox="0 0 ${W} ${H}" class="w-full h-28">
+                <path d="${pathD}" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                ${pts.map(p => `
+                  <g onclick="selectExam('${p.ex.id}')" class="cursor-pointer">
+                    <circle cx="${p.x}" cy="${p.y}" r="${sel && p.ex.id === sel.id ? 5.5 : 4}" fill="${sel && p.ex.id === sel.id ? '#2563EB' : '#FFFFFF'}" stroke="#2563EB" stroke-width="2" />
+                    <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" class="fill-slate-800 dark:fill-slate-100 text-[10px] font-bold">${toFa(p.ex.taraz)}</text>
+                    <text x="${p.x}" y="${H - 2}" text-anchor="middle" class="fill-slate-400 text-[9px]">${p.ex.title.replace('آزمون ', '')}</text>
+                  </g>
+                `).join('')}
+              </svg>
+            ` : `<p class="text-xs text-slate-400 text-center py-4">هنوز کارنامه‌ای ثبت نشده است</p>`}
           </div>
 
-          <div class="surface-card p-4 space-y-3">
-            <div class="flex justify-between text-xs">
-              <span class="font-extrabold text-slate-900 dark:text-white">درصد واقعی و هدف (${sel.title})</span>
-              <span class="text-slate-400 text-[11px]">${sel.date}</span>
+          ${sel ? `
+            <div class="surface-card p-4 space-y-3">
+              <div class="flex justify-between text-xs">
+                <span class="font-extrabold text-slate-900 dark:text-white">درصد واقعی و هدف (${sel.title})</span>
+                <span class="text-slate-400 text-[11px]">${sel.date}</span>
+              </div>
+              ${SPECIALTY_KEYS.map(k => {
+                const d = (sel.subjects && sel.subjects[k]) || { actual: 0, target: 60 };
+                return `
+                  <div class="space-y-1.5">
+                    <div class="flex justify-between text-xs tabular">
+                      <span class="font-bold text-slate-700 dark:text-slate-200">${SUB_LABEL[k]}</span>
+                      <span><span class="text-[11px] text-slate-400">هدف ${toFa(d.target)}٪ • </span><strong class="text-blue-600 dark:text-blue-400">${toFa(d.actual)}٪</strong></span>
+                    </div>
+                    <div class="relative h-2 bg-[#EFF6FF] dark:bg-slate-800 rounded-full overflow-hidden">
+                      <div class="h-full bg-blue-600 dark:bg-blue-400 rounded-full" style="width:${Math.max(0, Math.min(100, d.actual))}%"></div>
+                      <div class="absolute top-0 bottom-0 w-0.5 bg-slate-900/40 dark:bg-white/60" style="right:${Math.min(100, d.target)}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
             </div>
-            ${SPECIALTY_KEYS.map(k => {
-              const d = sel.subjects[k] || { actual: 0, target: 60 };
-              return `
-                <div class="space-y-1.5">
-                  <div class="flex justify-between text-xs tabular">
-                    <span class="font-bold text-slate-700 dark:text-slate-200">${SUB_LABEL[k]}</span>
-                    <span><span class="text-[11px] text-slate-400">هدف ${toFa(d.target)}٪ • </span><strong class="text-blue-600 dark:text-blue-400">${toFa(d.actual)}٪</strong></span>
-                  </div>
-                  <div class="relative h-2 bg-[#EFF6FF] dark:bg-slate-800 rounded-full overflow-hidden">
-                    <div class="h-full bg-blue-600 dark:bg-blue-400 rounded-full" style="width:${Math.max(0, Math.min(100, d.actual))}%"></div>
-                    <div class="absolute top-0 bottom-0 w-0.5 bg-slate-900/40 dark:bg-white/60" style="right:${Math.min(100, d.target)}%"></div>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
+          ` : ''}
 
           <div class="surface-card p-4 bg-[#EFF6FF] dark:bg-[#111B2E] border-blue-200/80 dark:border-blue-900/60 space-y-1.5">
             <div class="flex items-center gap-1.5 text-xs font-extrabold text-blue-700 dark:text-blue-400">
@@ -2108,19 +2145,31 @@
     function selectExam(id) { ui.selectedExamId = id; renderApp(); }
 
     function openNewExamSheet() {
+      const activeEx = getActiveExam();
       openSheet(`
         <div class="space-y-3.5">
           <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">ثبت کارنامه آزمون جدید</h3>
           <div class="grid grid-cols-2 gap-2">
-            <input id="neTitle" type="text" placeholder="مثلاً آزمون ۴ دی" class="px-3 py-2.5 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs" />
-            <input id="neTaraz" type="number" placeholder="تراز کل" class="px-3 py-2.5 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs" />
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 mb-1">عنوان آزمون</label>
+              <input id="neTitle" type="text" value="${activeEx.title}" placeholder="مثلاً آزمون ۴ دی" class="w-full px-3 py-2.5 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 mb-1">تراز کل</label>
+              <input id="neTaraz" type="number" placeholder="۶۴۰۰" class="w-full px-3 py-2.5 rounded-2xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold tabular" />
+            </div>
           </div>
           <div class="space-y-2">
+            <div class="grid grid-cols-3 gap-2 text-[10px] font-bold text-slate-400 text-center px-1">
+              <span class="text-right">درس</span>
+              <span>درصد واقعی</span>
+              <span>درصد هدف</span>
+            </div>
             ${SPECIALTY_KEYS.map(k => `
               <div class="grid grid-cols-3 gap-2 items-center">
                 <span class="text-xs font-bold text-slate-700 dark:text-slate-200">${SUB_LABEL[k]}</span>
-                <input id="neAct_${k}" type="number" placeholder="درصد واقعی" class="py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs text-center" />
-                <input id="neTgt_${k}" type="number" value="60" placeholder="هدف" class="py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs text-center" />
+                <input id="neAct_${k}" type="number" placeholder="۰" class="py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs text-center tabular" />
+                <input id="neTgt_${k}" type="number" value="60" placeholder="۶۰" class="py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs text-center tabular" />
               </div>
             `).join('')}
           </div>
@@ -2342,7 +2391,6 @@
 
       return `
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <!-- ستون راست: فرم ساخت پارت متصل به کتاب -->
           <div class="surface-card p-4 space-y-3">
             <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">ساخت پارت جدید متصل به بانک کتاب</h3>
 
@@ -2413,7 +2461,6 @@
             </button>
           </div>
 
-          <!-- ستون چپ: لیست پارت‌های روز انتخابی + ساعات ثابت مدرسه و کلاس -->
           <div class="space-y-4">
             <div class="surface-card p-4 space-y-2.5">
               <div class="flex items-center justify-between">
@@ -2728,6 +2775,10 @@
               <select onchange="updateMeta('activeExamId', this.value)" class="w-full px-3 py-2.5 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-bold">
                 ${QALAMCHI_EXAMS.map(e => `<option value="${e.id}" ${state.meta.activeExamId === e.id ? 'selected' : ''}>${e.title} (${e.date} — ${toFa(getDaysUntil(e.isoDate))} روز مانده)</option>`).join('')}
               </select>
+              <div class="mt-1.5 flex items-center justify-between gap-2 text-[10px] text-slate-500">
+                <span>فصل‌های نمایشی زیر این آزمون در تب «کتابخانه و جبران» تنظیم می‌شوند.</span>
+                <button onclick="setCounselorTab('books')" class="text-blue-600 dark:text-blue-400 font-bold shrink-0">تنظیم فصل‌ها</button>
+              </div>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
@@ -2753,11 +2804,9 @@
               <label class="block text-[11px] font-bold text-slate-500 mb-1">پیام انگیزشی هفتگی میوی</label>
               <textarea rows="3" onchange="updateMeta('counselorNote', this.value)" class="w-full px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs">${state.meta.counselorNote}</textarea>
             </div>
-
-            <button onclick="applyRealSchoolAndDatePreset()" class="w-full py-2.5 rounded-2xl bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-xs font-extrabold inline-flex items-center justify-center gap-1.5">
-              ${ICONS.school}<span>به‌روزرسانی برنامه مدرسه و ایستگاه دی‌ماه روی ابر</span>
+            <button onclick="applySchoolAndDeyUpdate()" class="w-full py-2.5 rounded-2xl bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-xs font-extrabold inline-flex items-center justify-center gap-1.5">
+              ${ICONS.school}<span>به‌روزرسانی برنامه مدرسه صفورا و ایستگاه ۴ دی روی ابر</span>
             </button>
-
             <div class="flex items-center gap-2 pt-2 border-t border-[#E2ECF7] dark:border-[#1E2E4A]">
               <input id="pinChangeInp" type="password" inputmode="numeric" placeholder="رمز جدید مشاور (فعلی: ${state.counselorPin})" class="flex-1 px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs" />
               <button onclick="changeCounselorPin()" class="px-3.5 py-2 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 text-xs font-bold">تغییر رمز</button>
@@ -2767,10 +2816,16 @@
           <div class="surface-card p-4 space-y-3.5 h-fit">
             <div class="flex items-center justify-between">
               <h3 class="text-xs font-extrabold text-slate-900 dark:text-white">همگام‌سازی ابری Supabase</h3>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${ui.syncStatus === 'online' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'}">
-                ${ui.syncStatus === 'online' ? 'آنلاین' : 'محلی'}
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${ui.syncStatus === 'online' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400' : ui.syncStatus === 'error' ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'}">
+                ${ui.syncStatus === 'online' ? 'آنلاین' : ui.syncStatus === 'error' ? 'خطای اتصال' : 'محلی'}
               </span>
             </div>
+
+            ${ui.lastSyncError ? `
+              <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-[11px] font-semibold text-rose-700 dark:text-rose-300" dir="ltr">
+                ${ui.lastSyncError}
+              </div>
+            ` : ''}
 
             <div class="space-y-2">
               <input id="sbUrlInp" type="url" dir="ltr" value="${sbConfig.url || ''}" placeholder="https://xxxx.supabase.co" class="w-full px-3 py-2 rounded-xl bg-[#F4F8FC] dark:bg-[#0B1120] border border-[#E2ECF7] dark:border-[#1E2E4A] text-xs font-mono" />
@@ -2794,17 +2849,34 @@
       `;
     }
 
-    function updateMeta(k, v) { state.meta[k] = v; saveCloudState(); renderApp(); showToast('ذخیره شد'); }
-    function downloadBackupJson() { copyToClipboard(JSON.stringify(state, null, 2), 'بکاپ کامل JSON کپی شد'); }
+    async function updateMeta(k, v) {
+      state.meta[k] = v;
+      hasPendingLocalChanges = true;
+      try { localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      renderApp();
+      if (hasSupabase()) {
+        await pushToSupabase(false);
+      } else {
+        showToast('ذخیره محلی شد');
+      }
+    }
 
-    function applyRealSchoolAndDatePreset() {
+    async function applySchoolAndDeyUpdate() {
       state.fixedCommitments = JSON.parse(JSON.stringify(DEFAULT_SCHOOL_COMMITMENTS));
       state.meta.activeExamId = '4dey';
       state.meta.weekPhase = 'week2';
-      saveCloudState();
+      state.meta.counselorNote = DEFAULT_STATE.meta.counselorNote;
+      hasPendingLocalChanges = true;
+      try { localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       renderApp();
-      showToast('برنامه دبیرستان صفورا و ایستگاه ۴ دی روی ابر ذخیره شد');
+      if (hasSupabase()) {
+        await pushToSupabase(false);
+      } else {
+        showToast('برنامه صفورا و ایستگاه ۴ دی ذخیره شد');
+      }
     }
+
+    function downloadBackupJson() { copyToClipboard(JSON.stringify(state, null, 2), 'بکاپ کامل JSON کپی شد'); }
 
     function changeCounselorPin() {
       const v = (document.getElementById('pinChangeInp')?.value || '').trim();
@@ -2815,7 +2887,7 @@
       showToast('رمز مشاور تغییر کرد');
     }
 
-    /* در دسترس قرار دادن تمام توابع برای رویدادهای HTML */
+    /* در دسترس قرار دادن توابع برای رویدادهای HTML */
     Object.assign(window, {
       handleSecretTap, verifyPin, exitCounselorMode, toggleTheme, closeSheet,
       setStudentTab, selectDay, toggleLowEnergy,
@@ -2828,7 +2900,7 @@
       setCounselorTab, rescheduleBacklog, onBuilderChange, publishBuilderTask, deleteTask, addCommitment, removeCommitment,
       toggleCatchupActive, openAddCatchupSheet, saveNewCatchup, toggleChapterExamActive, openAddBookSheet, saveNewBook,
       setAiMergeMode, copyMasterPrompt, validateAiJson, injectAiJson,
-      updateMeta, downloadBackupJson, applyRealSchoolAndDatePreset, changeCounselorPin,
+      updateMeta, applySchoolAndDeyUpdate, downloadBackupJson, changeCounselorPin,
       saveSupabaseConfig, pullFromSupabase, pushToSupabase
     });
 
